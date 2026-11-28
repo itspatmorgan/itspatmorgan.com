@@ -90,10 +90,12 @@ Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.
 
 Experiments, tools and interaction showcases are built in pm-studio, not on the
 site. `/snapshots` shows the pieces featured there, each as a clip of it in use
-that links to the piece in the Studio. The list comes from pm-studio's Featured
-work module through its published manifest (`src/data/featured.ts`); a build
-falls back to `src/data/featured.json`, which `pnpm sync-featured` refreshes.
-To show a new piece, feature it in pm-studio. Don't build one on the site.
+that links to where the piece goes deeper. The list is pm-studio's featured
+pieces (its Visuals module's `featured.ts`), read from its published manifest as
+`contributions.visuals.featured` (`src/data/featured.ts`); the site shows the ones
+with a recorded clip. A build falls back to `src/data/featured.json`, which
+`pnpm sync-featured` refreshes. To show a new piece, feature it in pm-studio and
+record its clip there. Don't build one on the site.
 
 A writing article can carry a website-owned `note`: plain text with
 Markdown-style links, shown above the article and kept when it resyncs from Obsidian.
