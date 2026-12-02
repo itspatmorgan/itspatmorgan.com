@@ -10,3 +10,6 @@ allowBuilds:
 # `astro check` alongside @emnapi/core 1.x. Drop once both are on 2.x.
 overrides:
   '@emnapi/runtime': ^1.11.3
+# wrangler > miniflare pins ws below 8.23.0, which has a high advisory (GHSA-37g9-w4hg-h9qr) that fails
+# `pnpm audit` in CI. Drop once miniflare ships ws 8.23 or later.
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
