@@ -1,0 +1,59 @@
+---
+// The links page: where a LinkedIn or X bio points. A directory, not a second homepage: the newsletter, the newest writing,
+// Design Studio, interviews and the rest of the site, each one row, on the reading column.
+import PageLayout from "@/layouts/PageLayout.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
+import NewsletterCard from "@/components/NewsletterCard.astro";
+import LinkRow from "@/components/LinkRow.astro";
+import { linksPage, designStudioLinks, watchAndListenLinks, siteLinks } from "@/data/links";
+import { getCollection } from "astro:content";
+
+const newestWriting = (await getCollection("writing", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
+  .slice(0, 3)
+  .map((post) => ({
+    title: post.data.title,
+    line: post.data.publishedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
+    href: `/writing/${post.id}`,
+    mono: true,
+    image: post.data.image ?? "/images/share/writing.jpg",
+  }));
+
+const sections = [
+  { heading: "Newest writing", rows: newestWriting },
+  { heading: "Design Studio", rows: designStudioLinks },
+  { heading: "Watch and listen", rows: watchAndListenLinks },
+  { heading: "More on this site", rows: siteLinks },
+];
+---
+
+<PageLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
+  <div class="mx-auto max-w-3xl px-6 pt-10 pb-20 sm:pt-20 sm:pb-24" data-links-page>
+    <header class="mb-10 sm:mb-12">
+      <img
+        src="/images/brand/profile-living-room-avatar.jpg"
+        alt="Patrick Morgan"
+        width="600"
+        height="600"
+        class="mb-5 h-16 w-16 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
+      />
+      <h1 class="text-3xl font-medium tracking-tight sm:text-4xl">{linksPage.title}</h1>
+      <p class="mt-3 max-w-xl text-base leading-relaxed text-balance text-muted-foreground sm:text-lg">{linksPage.lead}</p>
+      <ContactLinks class="mt-5" />
+    </header>
+
+    <section class="mb-10 sm:mb-12">
+      <h2 class="mb-4 text-lg font-semibold tracking-tight sm:text-xl">Newsletter</h2>
+      <NewsletterCard />
+    </section>
+
+    {sections.map((section) => (
+      <section class="mb-10 last:mb-0 sm:mb-12">
+        <h2 class="mb-1 text-lg font-semibold tracking-tight sm:text-xl">{section.heading}</h2>
+        <div class="divide-y divide-border">
+          {section.rows.map((row) => <LinkRow {...row} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</PageLayout>

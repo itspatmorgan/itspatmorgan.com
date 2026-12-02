@@ -76,6 +76,7 @@ The kit is an ordinary package, shaped the way we'd recommend any team ship shar
 | `/writing`, `/writing/<slug>` | Curated Unknown Arts articles with theme filters |
 | `/lab`, `/lab/<slug>` | Lab experiments |
 | `/community` | Community story, photos and Kind Words |
+| `/links` | Where the LinkedIn and X bios point: the newsletter, newest writing, Design Studio, media and the rest of the site, one row each. Words in `src/data/links.ts`; not in the nav |
 | `/colophon` | How the site is made |
 | `/design-studio` | Design Studio product page |
 | `/design-studio/agent.txt` | Plain-text Design Studio brief for agents, shared with the page's Agent mode |
