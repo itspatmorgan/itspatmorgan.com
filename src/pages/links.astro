@@ -1,10 +1,12 @@
 ---
 // The links page: where the LinkedIn and X bios point. It reads as a link-in-bio page, not a page of the site: no sidebar,
-// one centered phone-width column, a profile, the newsletter card, then a short stack of buttons.
+// one centered phone-width column, a profile, the newsletter card, then a short stack of image cards.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContactLinks from "@/components/ContactLinks.astro";
 import NewsletterCard from "@/components/NewsletterCard.astro";
-import { linksPage, linkButtons, type LinkButton } from "@/data/links";
+import LinkCard from "@/components/LinkCard.astro";
+import { LiveEditorialVisual } from "@itspatmorgan/kit/generative-art/LiveEditorialVisual";
+import { linksPage, pairCards, interviewCard, homeLink, type LinkCard as LinkCardData } from "@/data/links";
 import { getCollection } from "astro:content";
 
 const [newest] = (await getCollection("writing", ({ data }) => !data.draft))
@@ -12,11 +14,12 @@ const [newest] = (await getCollection("writing", ({ data }) => !data.draft))
 if (!newest) throw new Error("The links page shows the newest essay, and the writing collection has none");
 const newestDate = newest.data.publishedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const buttons: LinkButton[] = [
-  { label: newest.data.title, detail: `Newest essay · ${newestDate}`, href: `/writing/${newest.id}` },
-  ...linkButtons,
-];
-const isExternal = (href: string) => /^https?:/.test(href);
+const newestCard: LinkCardData = {
+  label: newest.data.title,
+  detail: `Newest essay · ${newestDate}`,
+  href: `/writing/${newest.id}`,
+  image: newest.data.image ?? "/images/share/writing.jpg",
+};
 ---
 
 <BaseLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
@@ -40,16 +43,21 @@ const isExternal = (href: string) => /^https?:/.test(href);
 
       <div class="mt-8 flex flex-col gap-3">
         <NewsletterCard stacked />
-        {buttons.map((button) => (
-          <a
-            href={button.href}
-            {...(isExternal(button.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            class="links-button block rounded-xl border border-border bg-card px-5 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
-          >
-            <span class="block text-[15px] font-medium leading-snug text-balance">{button.label}</span>
-            <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{button.detail}</span>
-          </a>
-        ))}
+        {/* The newest essay shows its art live, in the page's theme, as the article page does. */}
+        <LinkCard {...newestCard}>
+          {newest.data.visual && <LiveEditorialVisual slot="media" visual={newest.data.visual} client:only="react" />}
+        </LinkCard>
+        <div class="grid grid-cols-2 gap-3">
+          {pairCards.map((card) => <LinkCard {...card} shape="square" />)}
+        </div>
+        <LinkCard {...interviewCard} />
+        <a
+          href={homeLink.href}
+          class="links-button block rounded-xl border border-border bg-card px-5 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
+        >
+          <span class="block text-[15px] font-medium leading-snug">{homeLink.label}</span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{homeLink.detail}</span>
+        </a>
       </div>
 
       <a href="/" class="mx-auto mt-10 opacity-60 transition-opacity hover:opacity-100" aria-label="itspatmorgan.com home">

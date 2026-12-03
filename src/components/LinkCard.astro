@@ -1,0 +1,55 @@
+---
+// An image card on the links page: a real picture of the destination over its label and one line. The wide variant runs the
+// picture at the share card's proportions (or 16:9 for video); the square one sits two to a row.
+import Icon from "@/components/icons/Icon.astro";
+import { ArrowUpRight01Icon, PlayIcon } from "@hugeicons/core-free-icons";
+import type { LinkCard } from "@/data/links";
+
+// A "media" slot replaces the picture, as the newest essay's live art does.
+type Props = Omit<LinkCard, "image"> & { image?: string; shape?: "wide" | "square" };
+const { label, detail, href, image, focus = "center", video = false, shape = "wide" } = Astro.props;
+const external = /^https?:/.test(href);
+const aspect = shape === "square" ? "aspect-square" : video ? "aspect-video" : "aspect-[1200/630]";
+---
+
+<a
+  href={href}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  class="link-card group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
+>
+  <span class:list={["relative block overflow-hidden border-b border-border bg-muted", aspect]}>
+    {Astro.slots.has("media") ? <slot name="media" /> : (
+    <img
+      src={image}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class:list={[
+        "link-card-image block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
+        focus === "right" ? "object-right" : "object-center",
+      ]}
+    />
+    )}
+    {video && (
+      <span class="absolute inset-0 grid place-items-center">
+        <span class="grid size-12 place-items-center rounded-full bg-black/55 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+          <Icon icon={PlayIcon} size={20} strokeWidth={2} class="translate-x-px" />
+        </span>
+      </span>
+    )}
+  </span>
+  <span class="flex items-start gap-3 px-4 py-3">
+    <span class="min-w-0 flex-1">
+      <span class="block text-[15px] font-medium leading-snug text-pretty">{label}</span>
+      <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{detail}</span>
+    </span>
+    {external && <Icon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.75} class="mt-0.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground" />}
+  </span>
+</a>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .link-card, .link-card-image { transition: none; }
+    .link-card:hover, .link-card:hover .link-card-image { transform: none; }
+  }
+</style>

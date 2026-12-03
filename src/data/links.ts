@@ -1,13 +1,19 @@
 // The links page (/links): where the LinkedIn and X bios point. A link-in-bio page, not a second homepage: one phone-width
-// column of buttons to the few things people come for. The newest essay comes from the writing collection and the
-// interview from src/data/media.ts; this file holds the rest of the words and the order.
+// column of image cards to the few things people come for. The newest essay comes from the writing collection and the
+// interview from src/data/media.ts; this file holds the rest of the words, the pictures and the order.
 import { mediaFeatures } from "@/data/media";
 
-export type LinkButton = {
+export type LinkCard = {
   label: string;
   /** One short line under the label. */
   detail: string;
   href: string;
+  /** A real picture of the destination: an article's art, a media cover, or a page's share card. */
+  image: string;
+  /** Which part of the picture the crop keeps. A share card's visual sits on its right. */
+  focus?: "center" | "right";
+  /** Marks a video, with a play badge over the picture. */
+  video?: boolean;
 };
 
 export const linksPage = {
@@ -17,16 +23,16 @@ export const linksPage = {
   description: "Patrick Morgan's newsletter, newest essay, Design Studio and work, in one place.",
 };
 
-const media = (href: string): LinkButton => {
-  const feature = mediaFeatures.find((item) => item.href === href);
-  if (!feature) throw new Error(`The links page lists ${href}, which src/data/media.ts no longer has`);
-  return { label: feature.title, detail: feature.sub, href: feature.href };
-};
+const dive = mediaFeatures.find((item) => item.href === "https://www.youtube.com/watch?v=628c4YuxAEM");
+if (!dive) throw new Error("The links page shows the Dive Club interview, which src/data/media.ts no longer has");
 
-// After the newsletter card and the newest essay, in this order.
-export const linkButtons: LinkButton[] = [
-  { label: "Design Studio", detail: "An open-source prototyping environment", href: "/design-studio" },
-  media("https://www.youtube.com/watch?v=628c4YuxAEM"),
-  { label: "Work", detail: "Case studies from 14+ years of work", href: "/work" },
-  { label: "itspatmorgan.com", detail: "About, writing, Lab and more", href: "/" },
+// Two square cards side by side, under the newest essay.
+export const pairCards: LinkCard[] = [
+  { label: "Design Studio", detail: "Open source", href: "/design-studio", image: "/images/share/design-studio.jpg" },
+  { label: "Work", detail: "Case studies", href: "/work", image: "/images/share/work.jpg", focus: "right" },
 ];
+
+export const interviewCard: LinkCard = { label: dive.title, detail: dive.sub, href: dive.href, image: dive.image, video: true };
+
+// The last link, a plain button: the rest of the site.
+export const homeLink = { label: "itspatmorgan.com", detail: "About, writing, Lab and more", href: "/" };
