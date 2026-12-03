@@ -10,6 +10,8 @@ import type { DemoLoop } from './useDemoLoop';
 // complete one, nothing blank or hidden) back to that last frame, with no fade. It never starts on its own, so a card half on screen as
 // the page loads is never caught mid-animation, and touch devices simply show the last frame. Cards pass a loop made with
 // `useDemoLoop(timings, timings.length - 1, false, true)`, which starts on the last step. Reduced motion shows the last frame only.
+// The card doesn't make itself inert: where it's one link (ProjectDemo, StudioHomeModule), its host wraps it in an inert element, and a
+// studio that reviews it can still hover and select its parts.
 export const CARD_W = 400;
 export const CARD_H = 225;
 
@@ -28,6 +30,6 @@ export function ProjectCardStage({ loop, label, className = '', width = CARD_W, 
     return () => card.removeEventListener('mouseenter', replay);
   }, []);
   return <figure className={`pc ${className}`} ref={loop.ref as RefObject<HTMLElement>} aria-label={label}>
-    <NativeStage width={width} height={height} interactive={false}>{children}</NativeStage>
+    <NativeStage width={width} height={height}>{children}</NativeStage>
   </figure>;
 }
