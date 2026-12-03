@@ -1,59 +1,80 @@
 ---
-// The links page: where a LinkedIn or X bio points. A directory, not a second homepage: the newsletter, the newest writing,
-// Design Studio, interviews and the rest of the site, each one row, on the reading column.
-import PageLayout from "@/layouts/PageLayout.astro";
+// The links page: where the LinkedIn and X bios point. It reads as a link-in-bio page, not a page of the site: no sidebar,
+// one centered phone-width column, a profile, the newsletter card, then a short stack of buttons.
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContactLinks from "@/components/ContactLinks.astro";
 import NewsletterCard from "@/components/NewsletterCard.astro";
-import LinkRow from "@/components/LinkRow.astro";
-import { linksPage, designStudioLinks, watchAndListenLinks, siteLinks } from "@/data/links";
+import { linksPage, linkButtons, type LinkButton } from "@/data/links";
 import { getCollection } from "astro:content";
 
-const newestWriting = (await getCollection("writing", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
-  .slice(0, 3)
-  .map((post) => ({
-    title: post.data.title,
-    line: post.data.publishedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
-    href: `/writing/${post.id}`,
-    mono: true,
-    image: post.data.image ?? "/images/share/writing.jpg",
-  }));
+const [newest] = (await getCollection("writing", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+if (!newest) throw new Error("The links page shows the newest essay, and the writing collection has none");
+const newestDate = newest.data.publishedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const sections = [
-  { heading: "Newest writing", rows: newestWriting },
-  { heading: "Design Studio", rows: designStudioLinks },
-  { heading: "Watch and listen", rows: watchAndListenLinks },
-  { heading: "More on this site", rows: siteLinks },
+const buttons: LinkButton[] = [
+  { label: newest.data.title, detail: `Newest essay · ${newestDate}`, href: `/writing/${newest.id}` },
+  ...linkButtons,
 ];
+const isExternal = (href: string) => /^https?:/.test(href);
 ---
 
-<PageLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
-  <div class="mx-auto max-w-3xl px-6 pt-10 pb-20 sm:pt-20 sm:pb-24" data-links-page>
-    <header class="mb-10 sm:mb-12">
-      <img
-        src="/images/brand/profile-living-room-avatar.jpg"
-        alt="Patrick Morgan"
-        width="600"
-        height="600"
-        class="mb-5 h-16 w-16 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-      />
-      <h1 class="text-3xl font-medium tracking-tight sm:text-4xl">{linksPage.title}</h1>
-      <p class="mt-3 max-w-xl text-base leading-relaxed text-balance text-muted-foreground sm:text-lg">{linksPage.lead}</p>
-      <ContactLinks class="mt-5" />
-    </header>
+<BaseLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
+  <main class="links-page relative isolate min-h-dvh overflow-hidden" data-links-page>
+    <div class="mx-auto flex w-full max-w-md flex-col px-5 pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <header class="flex flex-col items-center text-center">
+        <img
+          src="/images/brand/profile-living-room-avatar.jpg"
+          alt="Patrick Morgan"
+          width="600"
+          height="600"
+          fetchpriority="high"
+          class="size-24 rounded-full object-cover shadow-lg shadow-black/10 ring-4 ring-background dark:shadow-black/40"
+        />
+        <h1 class="mt-5 text-2xl font-medium tracking-tight">{linksPage.name}</h1>
+        <p class="mt-2 max-w-[22rem] text-[15px] leading-relaxed text-muted-foreground">
+          {linksPage.beats.map((beat, i) => <>{i > 0 && " "}<span class="inline-block">{beat}</span></>)}
+        </p>
+        <ContactLinks iconsOnly class="mt-3 justify-center" />
+      </header>
 
-    <section class="mb-10 sm:mb-12">
-      <h2 class="mb-4 text-lg font-semibold tracking-tight sm:text-xl">Newsletter</h2>
-      <NewsletterCard />
-    </section>
+      <div class="mt-8 flex flex-col gap-3">
+        <NewsletterCard stacked />
+        {buttons.map((button) => (
+          <a
+            href={button.href}
+            {...(isExternal(button.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            class="links-button block rounded-xl border border-border bg-card px-5 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
+          >
+            <span class="block text-[15px] font-medium leading-snug text-balance">{button.label}</span>
+            <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{button.detail}</span>
+          </a>
+        ))}
+      </div>
 
-    {sections.map((section) => (
-      <section class="mb-10 last:mb-0 sm:mb-12">
-        <h2 class="mb-1 text-lg font-semibold tracking-tight sm:text-xl">{section.heading}</h2>
-        <div class="divide-y divide-border">
-          {section.rows.map((row) => <LinkRow {...row} />)}
-        </div>
-      </section>
-    ))}
-  </div>
-</PageLayout>
+      <a href="/" class="mx-auto mt-10 opacity-60 transition-opacity hover:opacity-100" aria-label="itspatmorgan.com home">
+        <img src="/favicon.svg" alt="" width="24" height="24" class="size-6 rounded-md" />
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  /* The homepage's phone hero dot field, behind the profile, fading out before the buttons. */
+  .links-page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26rem;
+    z-index: -1;
+    background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    color: var(--foreground);
+    opacity: 0.095;
+    mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 90%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .links-button { transition: none; }
+    .links-button:hover { transform: none; }
+  }
+</style>

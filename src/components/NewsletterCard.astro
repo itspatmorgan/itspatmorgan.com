@@ -2,6 +2,12 @@
 // The Unknown Arts newsletter card: the homepage's Writing section and the links page both show it.
 import { UAMark } from "@itspatmorgan/kit/generative-art/UAMark";
 import { siteConfig } from "@/data/site-config";
+
+interface Props {
+  /** Keep the phone composition (collage above, text below) at every screen size, for a column as narrow as a phone. */
+  stacked?: boolean;
+}
+const { stacked = false } = Astro.props;
 ---
 
 <a
@@ -10,6 +16,7 @@ import { siteConfig } from "@/data/site-config";
   rel="noopener noreferrer"
   class="group block h-full"
   aria-label="Unknown Arts newsletter"
+  data-stacked={stacked || undefined}
 >
   <article class="h-full overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-black/5 dark:group-hover:shadow-black/20">
     <div class="newsletter-paper relative h-full min-h-[260px] w-full overflow-hidden bg-card">
@@ -58,10 +65,10 @@ import { siteConfig } from "@/data/site-config";
   @media (min-width: 40rem) {
     /* Anchored just past the text column, so the collage never runs under the words at any card width; a wide card shows
        more of it and a narrow one crops its right side. */
-    .newsletter-paper {
+    a:not([data-stacked]) .newsletter-paper {
       container-type: inline-size;
     }
-    .newsletter-collage {
+    a:not([data-stacked]) .newsletter-collage {
       top: -17%;
       right: auto;
       left: 14rem;
@@ -69,17 +76,17 @@ import { siteConfig } from "@/data/site-config";
       transform-origin: left center;
       mask-image: linear-gradient(90deg, transparent 4%, #000 26%);
     }
-    .newsletter-text {
+    a:not([data-stacked]) .newsletter-text {
       right: auto;
       max-width: 16rem;
     }
     @container (max-width: 34rem) {
-      .newsletter-collage {
+      a:not([data-stacked]) .newsletter-collage {
         top: -8%;
         left: 14.5rem;
         height: 116%;
       }
-      .newsletter-text {
+      a:not([data-stacked]) .newsletter-text {
         max-width: 14.5rem;
       }
     }
