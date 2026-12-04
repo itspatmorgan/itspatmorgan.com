@@ -11,7 +11,7 @@ interface Props {
 const { snapshots } = Astro.props;
 ---
 
-<ul class="snapshot-row" aria-label="From the studio">
+<ul class="snapshot-row" aria-label="Studio feed">
   {snapshots.map((snapshot, i) => (
     <li class="snapshot-tile" style={`--ratio: ${tileRatio(i)}`} data-project-card-item>
       <a href={snapshot.links[0].href} {...(snapshot.links[0].href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} class="group flex h-full flex-col" data-logo-cycle-trigger>

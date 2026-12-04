@@ -1,12 +1,14 @@
-// Brings the snapshots from Patrick's Design Studio (studio.itspatmorgan.com) into the site: the Featured list its front page
-// board shows, minus the pieces the site already tells as Work case studies. Writes src/data/snapshots.json and copies each
-// snapshot's clip (a looping video and its poster) into public/snapshots/, so the site never depends on Studio being up.
+// Brings Patrick's Design Studio (studio.itspatmorgan.com) onto the site, so the site never depends on Studio being up:
 //
-//   pnpm sync:snapshots [--from <studio url>]
+// - snapshots: the Featured list its front page board shows, minus the pieces Work already tells as case studies, for the
+//   homepage's "Studio feed" row. Each one's clip (a looping video and its poster) is copied into public/snapshots/.
+// - feed: every visual in Studio at its current pick, for /studio. Each is drawn on Studio's own view page at its format's
+//   size, in light and dark, and saved as WebP in public/studio/.
 //
-// Studio publishes the list in its manifest (contributions.visuals.featured), in board order. A snapshot is drawn live when
-// src/components/snapshots/SnapshotVisual.astro has a drawing for its visual ID, and from its clip otherwise; one with
-// neither is left out, with a warning.
+//   pnpm sync:snapshots [--from <studio url>] [--no-stills]
+//
+// Studio publishes both in its manifest (contributions.visuals). Writes src/data/snapshots.json. A snapshot is drawn live
+// when src/data/snapshots.ts names it in `drawings`, and from its clip otherwise.
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +45,91 @@ export function snapshotsFrom(manifest, studio = STUDIO) {
     }));
 }
 
+// A visual is named by its folder, as in Studio, in sentence case: "missed-threats" is "Missed threats".
+export const visualName = (folder) => {
+  const words = folder.split('/').pop().replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+// Every visual at its current pick, featured first (in board order), then the rest taking turns across projects, so the feed
+// moves between kinds of work rather than running through one case study at a time. Each project keeps Studio's order.
+export function feedFrom(manifest, studio = STUDIO) {
+  const { projects, visuals, featured = [] } = manifest.contributions.visuals;
+  const sizes = manifest.artifactDescriptions ?? {};
+  const byId = new Map(visuals.map((v) => [v.id, v]));
+  const pickOf = (visual) => visual.versions.find((v) => v.status === 'selected') ?? visual.versions.at(-1);
+  const projectOf = new Map(projects.map((p) => [p.id, p]));
+  const featuredByVersion = new Map(featured.map((f) => [f.visual, f]));
+  const items = projects.flatMap((p) => p.visuals.map((id) => byId.get(id)).filter(Boolean)).map((visual) => {
+    const pick = pickOf(visual);
+    const project = projectOf.get(visual.project);
+    const entry = visual.versions.map((v) => featuredByVersion.get(v.studioId)).find(Boolean);
+    const size = sizes[pick.studioId]?.size;
+    return {
+      id: pick.studioId,
+      // A project's hero is the project itself, so it takes the project's name and line.
+      title: entry?.title && !isCaseStudy(entry) ? entry.title : visual.folder === 'hero' ? project.title : visualName(visual.folder),
+      project: visual.folder === 'hero' ? project.line : project.title,
+      type: visual.type,
+      href: entry && !isCaseStudy(entry) ? resolveLink(entry.links[0].href, studio) : `${studio}/visuals/${visual.projectStudioId}/artifacts/${pick.studioId}`,
+      width: size?.width ?? 1200,
+      height: size?.height ?? 630,
+      page: { project: project.id, projectId: visual.projectStudioId, artifact: pick.path },
+      summary: entry && !isCaseStudy(entry) ? entry.summary : null,
+      caption: null,
+      featured: featured.findIndex((f) => visual.versions.some((v) => v.studioId === f.visual)),
+    };
+  });
+  const lead = items.filter((i) => i.featured >= 0).sort((a, b) => a.featured - b.featured);
+  const rest = Map.groupBy(items.filter((i) => i.featured < 0), (i) => i.project);
+  const turns = [];
+  for (let round = 0; turns.length < items.length - lead.length; round++) {
+    for (const group of rest.values()) if (group[round]) turns.push(group[round]);
+  }
+  return [...lead, ...turns].map(({ featured: _, ...item }) => item);
+}
+
+// Studio's own page for a view, as its board embeds one: the app draws just the view, at the window's size.
+export function viewPage(item, dark, studio = STUDIO) {
+  const config = {
+    target: { contributor: 'visuals', prototype: item.page.project, prototypeId: item.page.projectId, artifact: item.page.artifact, artifactId: item.id },
+    href: `/prototypes/${item.page.projectId}/artifacts/${item.id}`,
+    dark, surface: 'page', still: false, inert: false,
+  };
+  return `${studio}/?${new URLSearchParams({ 'studio-preview': '1', session: 'site-sync', config: JSON.stringify(config) })}`;
+}
+
+// Draws each feed item in light and dark with reduced motion (so scenes rest on their end state), at most 960px wide.
+async function drawStills(feed, studio, dir) {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const { chromium } = require('playwright');
+  const sharp = (await import('sharp')).default;
+  const browser = await chromium.launch();
+  const queue = feed.flatMap((item) => [[item, false], [item, true]]);
+  const worker = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const [item, dark] = job;
+      const context = await browser.newContext({ viewport: { width: item.width, height: item.height }, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto(viewPage(item, dark, studio), { waitUntil: 'networkidle', timeout: 60000 });
+      await page.waitForTimeout(2500);
+      // A case study scene sits on a page with its caption and step tracker under it; the feed shows the stage alone.
+      const stage = page.locator('.cs-stage').first();
+      const png = (await stage.count()) ? await stage.screenshot() : await page.screenshot();
+      // The scene's caption becomes the feed item's line: what the picture shows, in the case study's own words.
+      const caption = page.locator('.cs-tour-caption').first();
+      if (!dark && (await caption.count())) item.caption = (await caption.innerText()).trim() || null;
+      const { width: drawn } = await sharp(png).metadata();
+      const width = Math.min(drawn, 960);
+      await sharp(png).resize({ width }).webp({ quality: 82 }).toFile(path.join(dir, `${item.id}-${dark ? 'dark' : 'light'}.webp`));
+      await context.close();
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  await browser.close();
+}
+
 async function download(url, file) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
@@ -55,7 +142,9 @@ async function main() {
   const studio = (fromIndex >= 0 ? args[fromIndex + 1] : STUDIO).replace(/\/$/, '');
   const response = await fetch(`${studio}/prototypes/manifest.json`);
   if (!response.ok) throw new Error(`Studio's manifest: ${response.status}`);
-  const snapshots = snapshotsFrom(await response.json(), studio);
+  const manifest = await response.json();
+  const snapshots = snapshotsFrom(manifest, studio);
+  const feed = feedFrom(manifest, studio);
 
   const clipDir = path.join(root, 'public/snapshots');
   await rm(clipDir, { recursive: true, force: true });
@@ -67,10 +156,23 @@ async function main() {
     delete snapshot.clip.from;
   }
 
-  const file = { source: studio, snapshots };
+  if (!args.includes('--no-stills')) {
+    const stillDir = path.join(root, 'public/studio');
+    await rm(stillDir, { recursive: true, force: true });
+    await mkdir(stillDir, { recursive: true });
+    await drawStills(feed, studio, stillDir);
+  }
+  // A still's shape is what was drawn (a scene's stage is smaller than its page), so the feed lays it out from the file.
+  const sharp = (await import('sharp')).default;
+  for (const item of feed) {
+    const still = path.join(root, 'public/studio', `${item.id}-light.webp`);
+    const { width, height } = await sharp(still).metadata().catch(() => ({}));
+    if (width && height) Object.assign(item, { width, height });
+  }
+  const file = { source: studio, snapshots, feed: feed.map(({ page: _, ...item }) => item) };
   await writeFile(path.join(root, 'src/data/snapshots.json'), JSON.stringify(file, null, 2) + '\n');
   console.log(`${snapshots.length} snapshots: ${snapshots.map((s) => s.title).join(', ')}`);
-  console.log(`Clips: ${(await readdir(clipDir)).length / 2}`);
+  console.log(`Clips: ${(await readdir(clipDir)).length / 2}. Feed: ${feed.length} visuals.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

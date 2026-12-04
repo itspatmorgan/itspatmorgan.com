@@ -88,16 +88,21 @@ Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.
 
 ## Studio
 
-Explorations in motion, interaction and visual craft are made in Patrick's own
-Design Studio (studio.itspatmorgan.com, the `itspatmorgan/pm-studio`
-repository), not on the site. The site rolls them up: the homepage's "From the
-studio" row shows the first three, and `/studio` lists them all, each opening
-its piece in Studio. They are Studio's Featured list (its front page board)
-less the case studies Work already shows, synced with `pnpm sync:snapshots`
-into `src/data/snapshots.json` and `public/snapshots/` (clips). To add one,
-feature it in Studio and run the sync. The site draws a snapshot live when
-`drawings` in `src/data/snapshots.ts` names it, and plays its Studio clip
-otherwise.
+Explorations and design work are made in Patrick's own Design Studio
+(studio.itspatmorgan.com, the `itspatmorgan/pm-studio` repository), not on the
+site. The site rolls them up as the **Studio feed**: the homepage section shows
+three of Studio's featured pieces live, and `/studio` is a one-column running
+feed of every visual in Studio at its current pick, featured first, then taking
+turns across projects. Each item is the visual, its name and project, one line
+(the featured summary or the scene's own caption) and "Open in Studio ↗". Let
+the visuals carry it: no intro lines or extra links inside homepage sections,
+and no more text per item than a visitor needs to read the picture.
+
+`pnpm sync:snapshots` pulls it all into `src/data/snapshots.json`, copies the
+featured clips into `public/snapshots/`, and draws a light and dark still of
+each visual from Studio's own view page into `public/studio/`. To add to the
+feed, make or feature it in Studio and run the sync. The site draws a piece
+live when `drawings` in `src/data/snapshots.ts` names it.
 
 "Studio" is Patrick's space; "Design Studio" is the product it runs on. Keep
 them apart in copy: say "my own Design Studio" or "built with Design Studio",

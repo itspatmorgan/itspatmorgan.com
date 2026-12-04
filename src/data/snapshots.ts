@@ -1,5 +1,5 @@
-// The snapshots: pieces of visual and interaction craft from Patrick's Design Studio (studio.itspatmorgan.com), synced from
-// the Featured list on its front page with `pnpm sync:snapshots` (scripts/sync-snapshots.mjs), in Studio's board order.
+// The Studio feed: design work from Patrick's own Design Studio (studio.itspatmorgan.com), synced with `pnpm sync:snapshots`
+// (scripts/sync-snapshots.mjs). `snapshots` are Studio's featured pieces, less the case studies, for the homepage row.
 import file from "@/data/snapshots.json";
 
 export type Snapshot = (typeof file.snapshots)[number];
@@ -15,6 +15,10 @@ export const drawings: Record<string, "pattern-engine" | "pixel-wave" | "pixel-m
 };
 
 export const snapshots: Snapshot[] = file.snapshots.filter((s) => drawings[s.id] || s.clip);
+
+// The Studio feed (/studio): every visual in Studio at its current pick, featured first, as Studio drew it.
+export type FeedItem = (typeof file.feed)[number];
+export const feed: FeedItem[] = file.feed;
 
 // Each tile's shape on the homepage row and the Snapshots page: the lead is wide, the rest square. The row splits its
 // width in proportion, so the tiles share one height.
