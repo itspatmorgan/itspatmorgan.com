@@ -1,5 +1,6 @@
 // The links page (/links): where the LinkedIn and X bios point, and the page a new visitor lands on. A link-in-bio page, not a
-// second homepage: one phone-width column of sections, each led by an image card with a short list of links under it.
+// second homepage: one phone-width column of sections, each led by at most one large image card with up to two smaller
+// links under it.
 // Design Studio leads. Writing and case studies come from their collections and media from src/data/media.ts; this file holds
 // the rest of the words, the pictures and the order.
 import { mediaFeatures } from "@/data/media";
@@ -47,7 +48,6 @@ export const designStudio = {
   } satisfies LinkCard,
   rows: [
     { label: "Source on GitHub", detail: "itspatmorgan/design-studio", href: "https://github.com/itspatmorgan/design-studio", image: "github" },
-    row("https://x.com/itspatmorgan/status/2114742504738443277"),
     { label: "Design Studio case study", detail: "How I designed and built it", href: "/work/design-studio", image: "/images/share/work-design-studio.jpg", focus: "right" },
   ] satisfies LinkRow[],
 };
@@ -56,8 +56,8 @@ const dive = media("https://www.youtube.com/watch?v=628c4YuxAEM");
 export const watchAndListen = {
   card: { label: dive.title, detail: dive.sub, href: dive.href, image: dive.image, video: true } satisfies LinkCard,
   rows: [
+    row("https://x.com/itspatmorgan/status/2114742504738443277"),
     row("https://maven.com/p/0e87f2/build-your-own-ai-design-sandbox"),
-    row("https://designwithai.substack.com/p/design-studio"),
   ] satisfies LinkRow[],
 };
 
@@ -69,7 +69,7 @@ export const workCard: LinkCard = {
   focus: "right",
 };
 // The case studies listed under the Work card, in this order. Design Studio's sits in its own section.
-export const caseStudyOrder = ["sublime-agents", "query-language", "expansion"];
+export const caseStudyOrder = ["sublime-agents", "query-language"];
 
 export const moreRows: LinkRow[] = [
   { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },

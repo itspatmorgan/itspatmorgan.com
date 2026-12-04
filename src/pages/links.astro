@@ -1,31 +1,26 @@
 ---
 // The links page: where the LinkedIn and X bios point. It reads as a link-in-bio page, not a page of the site: no sidebar,
-// one centered phone-width column, a profile, then sections that each lead with an image card, Design Studio first.
+// one centered phone-width column, a profile, then sections that each lead with
+// at most one large image card and up to two smaller links, Design Studio first.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContactLinks from "@/components/ContactLinks.astro";
 import NewsletterCard from "@/components/NewsletterCard.astro";
 import LinkCard from "@/components/LinkCard.astro";
 import LinkList from "@/components/LinkList.astro";
-import { LiveEditorialVisual } from "@itspatmorgan/kit/generative-art/LiveEditorialVisual";
-import { linksPage, designStudio, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkCard as LinkCardData, type LinkRow } from "@/data/links";
+import { linksPage, designStudio, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkRow } from "@/data/links";
 import { getCollection } from "astro:content";
 
 const essayDate = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const [newest, ...earlier] = (await getCollection("writing", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
-if (!newest) throw new Error("The links page shows the newest essay, and the writing collection has none");
-const newestCard: LinkCardData = {
-  label: newest.data.title,
-  detail: `Newest essay · ${essayDate(newest.data.publishedDate)}`,
-  href: `/writing/${newest.id}`,
-  image: newest.data.image ?? "/images/share/writing.jpg",
-};
-const essayRows: LinkRow[] = earlier.slice(0, 2).map((post) => ({
-  label: post.data.title,
-  detail: essayDate(post.data.publishedDate),
-  href: `/writing/${post.id}`,
-  image: post.data.image ?? "/images/share/writing.jpg",
-}));
+// The two newest essays, under the Unknown Arts card.
+const essayRows: LinkRow[] = (await getCollection("writing", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
+  .slice(0, 2)
+  .map((post, i) => ({
+    label: post.data.title,
+    detail: i === 0 ? `Newest essay · ${essayDate(post.data.publishedDate)}` : essayDate(post.data.publishedDate),
+    href: `/writing/${post.id}`,
+    image: post.data.image ?? "/images/share/writing.jpg",
+  }));
 
 const projects = await getCollection("projects", ({ data }) => !data.draft);
 const caseStudyRows: LinkRow[] = caseStudyOrder.map((id) => {
@@ -70,11 +65,7 @@ const heading = "mb-2.5 mt-9 px-1 text-sm font-medium text-muted-foreground";
       <h2 class={heading}>Writing</h2>
       <section class="flex flex-col gap-3">
         <NewsletterCard stacked />
-        {/* The newest essay shows its art live, in the page's theme, as the article page does. */}
-        <LinkCard {...newestCard}>
-          {newest.data.visual && <LiveEditorialVisual slot="media" visual={newest.data.visual} client:only="react" />}
-        </LinkCard>
-        {essayRows.length > 0 && <LinkList rows={essayRows} />}
+        <LinkList rows={essayRows} />
       </section>
 
       <h2 class={heading}>Watch and listen</h2>

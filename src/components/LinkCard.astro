@@ -5,8 +5,7 @@ import Icon from "@/components/icons/Icon.astro";
 import { ArrowUpRight01Icon, PlayIcon } from "@hugeicons/core-free-icons";
 import type { LinkCard } from "@/data/links";
 
-// A "media" slot replaces the picture, as the newest essay's live art does.
-type Props = Omit<LinkCard, "image"> & { image?: string; featured?: boolean };
+type Props = LinkCard & { featured?: boolean };
 const { label, detail, href, image, focus = "center", video = false, featured = false } = Astro.props;
 const external = /^https?:/.test(href);
 const aspect = video ? "aspect-video" : "aspect-[1200/630]";
@@ -18,7 +17,6 @@ const aspect = video ? "aspect-video" : "aspect-[1200/630]";
   class="link-card group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
 >
   <span class:list={["relative block overflow-hidden border-b border-border bg-muted", aspect]}>
-    {Astro.slots.has("media") ? <slot name="media" /> : (
     <img
       src={image}
       alt=""
@@ -29,7 +27,6 @@ const aspect = video ? "aspect-video" : "aspect-[1200/630]";
         focus === "right" && "link-card-zoom",
       ]}
     />
-    )}
     {video && (
       <span class="absolute inset-0 grid place-items-center">
         <span class="grid size-12 place-items-center rounded-full bg-black/55 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
