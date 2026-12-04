@@ -20,7 +20,7 @@ const external = (href: string) => /^https?:/.test(href);
       <span class="relative block size-11 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
         {row.image === "github"
           ? <span class="absolute inset-0 grid place-items-center text-foreground/80"><Icon icon={GithubIcon} size={20} /></span>
-          : <img src={row.image} alt="" loading="lazy" decoding="async" class:list={["block h-full w-full object-cover", row.focus === "right" ? "object-right" : "object-center"]} />}
+          : <img src={row.image} alt="" loading="lazy" decoding="async" class:list={["block h-full w-full", row.focus === "mark" ? "object-contain p-2.5" : "object-cover", row.focus === "right" ? "object-right" : "object-center"]} />}
       </span>
       <span class="min-w-0 flex-1">
         <span class="block line-clamp-2 text-sm font-medium leading-snug transition-colors group-hover:text-accent">{row.label}</span>

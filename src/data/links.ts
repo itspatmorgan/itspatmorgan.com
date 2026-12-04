@@ -12,8 +12,8 @@ export type LinkCard = {
   href: string;
   /** A real picture of the destination: an article's art, a media cover, or a page's share card. */
   image: string;
-  /** "right" shows a share card's visual alone, past its headline. */
-  focus?: "center" | "right";
+  /** "right" shows a share card's visual alone, past its headline. "mark" fits a logo inside a small row picture. */
+  focus?: "center" | "right" | "mark";
   /** Marks a video, with a play badge over the picture. */
   video?: boolean;
 };
@@ -73,6 +73,7 @@ export const caseStudyOrder = ["sublime-agents", "query-language"];
 
 export const moreRows: LinkRow[] = [
   { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },
-  { label: "Lab", detail: "Tools, experiments, and interactions I've built", href: "/lab", image: "/images/share/lab.jpg", focus: "right" },
+  // Patrick's own Design Studio replaces the Lab as the home for experiments.
+  { label: "Studio", detail: "My prototypes and experiments", href: "https://studio.itspatmorgan.com", image: "/images/studio-case/design-studio-mark.svg", focus: "mark" },
   { label: "Community", detail: "Writing, events, and community", href: "/community", image: "/images/share/community.jpg", focus: "right" },
 ];
