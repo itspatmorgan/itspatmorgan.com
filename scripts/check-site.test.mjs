@@ -66,3 +66,11 @@ test('treats Design Studio demo routes as resolved once the demo is there, but s
   });
   assert.deepEqual(checkSite(dist).problems, ['/index.html: broken local link /design-studio-demo/assets/gone.png']);
 });
+
+test('a link a _redirects rule catches resolves', () => {
+  const dist = site({
+    'index.html': `${head()}<a href="/lab/">Lab</a><a href="https://itspatmorgan.com/lab/pixel-wave/">Wave</a><a href="/old/x">Old</a><a href="/labs">Labs</a>`,
+  });
+  writeFileSync(join(dist, '_redirects'), '# moved\n/lab /studio 301\n/lab/pixel-wave https://studio.example.com/w 301\n/old/* /new 301\n');
+  assert.deepEqual(checkSite(dist).problems, ['/index.html: broken local link /labs']);
+});

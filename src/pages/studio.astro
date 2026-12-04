@@ -1,0 +1,63 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/layout/PageHeader.astro";
+import SnapshotVisual from "@/components/snapshots/SnapshotVisual.astro";
+import { snapshots, studioUrl } from "@/data/snapshots";
+
+// Studio: every snapshot from Patrick's own Design Studio, each opening its piece there. The homepage's "From the studio"
+// shows the first three; this page is the whole list, in Studio's board order.
+const external = (href: string) => href.startsWith("http");
+const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+---
+
+<PageLayout
+  title="Studio — Patrick Morgan"
+  description="My working space for explorations in motion, interaction and visual craft, built with Design Studio. Every piece opens there, live."
+  image="/images/share/studio.jpg"
+>
+  <PageHeader>
+    <Fragment slot="title">Studio</Fragment>
+    <Fragment slot="lead">
+      My working space for explorations in motion, interaction and visual craft. It's built with
+      <a href="/work/design-studio" class="text-foreground underline underline-offset-4 transition-colors hover:text-accent">Design Studio, the open-source tool</a>
+      I make, and every piece here opens there, live.
+    </Fragment>
+    <a
+      href={studioUrl}
+      {...linkProps(studioUrl)}
+      class="mt-8 inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary"
+    >Open the studio ↗</a>
+  </PageHeader>
+
+  <section class="mx-auto max-w-3xl px-6 pb-24">
+    <ul class="grid gap-14 sm:gap-16" aria-label="Studio snapshots">
+      {snapshots.map((snapshot) => (
+        <li data-project-card-item>
+          <a href={snapshot.links[0].href} {...linkProps(snapshot.links[0].href)} class="group block" data-logo-cycle-trigger tabindex="-1" aria-hidden="true">
+            <div class="relative aspect-[1200/630] overflow-hidden rounded-xl border border-border bg-card transition-[translate,box-shadow] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-black/5 dark:group-hover:shadow-black/20">
+              <SnapshotVisual id={snapshot.id} title={snapshot.title} clip={snapshot.clip} size="large" />
+            </div>
+          </a>
+          <div class="mt-5 flex flex-wrap items-baseline gap-x-2">
+            <h2 class="text-lg font-semibold tracking-tight">{snapshot.title}</h2>
+            <p class="text-muted-foreground">{snapshot.line}</p>
+          </div>
+          {snapshot.summary && <p class="mt-2 leading-relaxed text-muted-foreground">{snapshot.summary}</p>}
+          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {snapshot.links.map((link) => (
+              <li>
+                <a href={link.href} {...linkProps(link.href)} class="font-medium text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline">
+                  {link.label}{external(link.href) ? " ↗" : " →"}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>
+
+<script>
+  import "@/scripts/snapshots";
+</script>

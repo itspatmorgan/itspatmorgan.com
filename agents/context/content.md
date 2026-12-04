@@ -18,7 +18,7 @@
 
 - Use "Work", not "Projects" or "Experience", for the public portfolio/career section.
 - Use "Writing", not "Blog".
-- Use "Lab", not "Tools", for hosted experiments, utilities, and interaction showcases.
+- Use "Studio" for Patrick's own Design Studio and the explorations shown from it, not "Lab" or "Tools".
 - Use "Kind Words", not "Commendations" or "Testimonials".
 
 The internal content collection for Work is still named `projects`; do not
@@ -86,25 +86,20 @@ writing. Obsidian sync preserves those fields.
 Use `theme` for broad reader-facing grouping, such as `AI`, `Design`, `Systems
 Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.
 
-## Lab
+## Studio
 
-Lab entries live in `src/content/lab/*.mdx` and are hosted under `/lab/<slug>`.
-Start one with `pnpm new lab <slug> "Title"`: a draft entry and a page on
-`LabLayout` (back link, title, description and intro), with the experiment
-below it. Give it a live card preview in `src/components/lab/LabPreview.astro`
-before launch.
+Explorations in motion, interaction and visual craft are made in Patrick's own
+Design Studio (studio.itspatmorgan.com, the `itspatmorgan/pm-studio`
+repository), not on the site. The site rolls them up: the homepage's "From the
+studio" row shows the first three, and `/studio` lists them all, each opening
+its piece in Studio. They are Studio's Featured list (its front page board)
+less the case studies Work already shows, synced with `pnpm sync:snapshots`
+into `src/data/snapshots.json` and `public/snapshots/` (clips). To add one,
+feature it in Studio and run the sync. The site draws a snapshot live when
+`drawings` in `src/data/snapshots.ts` names it, and plays its Studio clip
+otherwise.
 
-Common frontmatter:
+"Studio" is Patrick's space; "Design Studio" is the product it runs on. Keep
+them apart in copy: say "my own Design Studio" or "built with Design Studio",
+never "Design Studio" for his space alone.
 
-```yaml
-title: "Lab Item"
-description: "Short description"
-slug: "lab-item"
-preview: "lab-item"
-experience: "demo"
-draft: false
-```
-
-Use `experience: "app"` for immersive tools and `experience: "demo"` for
-focused interaction showcases. Put implementation code under `src/lab/<slug>/`
-when an item needs dedicated components, React islands, or supporting logic.
