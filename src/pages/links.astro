@@ -1,25 +1,46 @@
 ---
 // The links page: where the LinkedIn and X bios point. It reads as a link-in-bio page, not a page of the site: no sidebar,
-// one centered phone-width column, a profile, the newsletter card, then a short stack of image cards.
+// one centered phone-width column, a profile, then sections that each lead with an image card, Design Studio first.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContactLinks from "@/components/ContactLinks.astro";
 import NewsletterCard from "@/components/NewsletterCard.astro";
 import LinkCard from "@/components/LinkCard.astro";
+import LinkList from "@/components/LinkList.astro";
 import { LiveEditorialVisual } from "@itspatmorgan/kit/generative-art/LiveEditorialVisual";
-import { linksPage, pairCards, interviewCard, homeLink, type LinkCard as LinkCardData } from "@/data/links";
+import { linksPage, designStudio, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkCard as LinkCardData, type LinkRow } from "@/data/links";
 import { getCollection } from "astro:content";
 
-const [newest] = (await getCollection("writing", ({ data }) => !data.draft))
+const essayDate = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const [newest, ...earlier] = (await getCollection("writing", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
 if (!newest) throw new Error("The links page shows the newest essay, and the writing collection has none");
-const newestDate = newest.data.publishedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-
 const newestCard: LinkCardData = {
   label: newest.data.title,
-  detail: `Newest essay · ${newestDate}`,
+  detail: `Newest essay · ${essayDate(newest.data.publishedDate)}`,
   href: `/writing/${newest.id}`,
   image: newest.data.image ?? "/images/share/writing.jpg",
 };
+const essayRows: LinkRow[] = earlier.slice(0, 2).map((post) => ({
+  label: post.data.title,
+  detail: essayDate(post.data.publishedDate),
+  href: `/writing/${post.id}`,
+  image: post.data.image ?? "/images/share/writing.jpg",
+}));
+
+const projects = await getCollection("projects", ({ data }) => !data.draft);
+const caseStudyRows: LinkRow[] = caseStudyOrder.map((id) => {
+  const project = projects.find((p) => p.id === id);
+  if (!project?.data.caseStudy) throw new Error(`The links page lists the ${id} case study, which isn't published`);
+  return {
+    label: project.data.title,
+    detail: project.data.caseStudy.company.name,
+    href: `/work/${id}`,
+    image: project.data.caseStudy.shareImage,
+    focus: "right",
+  };
+});
+
+const heading = "mb-2.5 mt-9 px-1 text-sm font-medium text-muted-foreground";
 ---
 
 <BaseLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
@@ -41,34 +62,46 @@ const newestCard: LinkCardData = {
         <ContactLinks iconsOnly class="mt-3 justify-center" />
       </header>
 
-      <div class="mt-8 flex flex-col gap-3">
+      <section class="mt-8 flex flex-col gap-3" aria-label="Design Studio">
+        <LinkCard {...designStudio.card} featured />
+        <LinkList rows={designStudio.rows} />
+      </section>
+
+      <h2 class={heading}>Writing</h2>
+      <section class="flex flex-col gap-3">
         <NewsletterCard stacked />
         {/* The newest essay shows its art live, in the page's theme, as the article page does. */}
         <LinkCard {...newestCard}>
           {newest.data.visual && <LiveEditorialVisual slot="media" visual={newest.data.visual} client:only="react" />}
         </LinkCard>
-        <div class="grid grid-cols-2 gap-3">
-          {pairCards.map((card) => <LinkCard {...card} shape="square" />)}
-        </div>
-        <LinkCard {...interviewCard} />
-        <a
-          href={homeLink.href}
-          class="links-button block rounded-xl border border-border bg-card px-5 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
-        >
-          <span class="block text-[15px] font-medium leading-snug">{homeLink.label}</span>
-          <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{homeLink.detail}</span>
-        </a>
-      </div>
+        {essayRows.length > 0 && <LinkList rows={essayRows} />}
+      </section>
 
-      <a href="/" class="mx-auto mt-10 opacity-60 transition-opacity hover:opacity-100" aria-label="itspatmorgan.com home">
-        <img src="/favicon.svg" alt="" width="24" height="24" class="size-6 rounded-md" />
+      <h2 class={heading}>Watch and listen</h2>
+      <section class="flex flex-col gap-3">
+        <LinkCard {...watchAndListen.card} />
+        <LinkList rows={watchAndListen.rows} />
+      </section>
+
+      <h2 class={heading}>Work</h2>
+      <section class="flex flex-col gap-3">
+        <LinkCard {...workCard} />
+        <LinkList rows={caseStudyRows} />
+      </section>
+
+      <h2 class={heading}>More</h2>
+      <LinkList rows={moreRows} />
+
+      <a href="/" class="mx-auto mt-10 inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground" aria-label="itspatmorgan.com home">
+        <img src="/favicon.svg" alt="" width="20" height="20" class="size-5 rounded-[5px]" />
+        <span class="font-mono text-xs">itspatmorgan.com</span>
       </a>
     </div>
   </main>
 </BaseLayout>
 
 <style>
-  /* The homepage's phone hero dot field, behind the profile, fading out before the buttons. */
+  /* The homepage's phone hero dot field, behind the profile, fading out before the cards. */
   .links-page::before {
     content: "";
     position: absolute;
@@ -80,9 +113,5 @@ const newestCard: LinkCardData = {
     color: var(--foreground);
     opacity: 0.095;
     mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 90%);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .links-button { transition: none; }
-    .links-button:hover { transform: none; }
   }
 </style>
