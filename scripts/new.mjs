@@ -1,6 +1,6 @@
 // Starts a new case study from the site's own patterns, as a draft: hidden from Work and the homepage, and kept out of search
 // engines, until its entry's `draft` turns false. (Explorations are made in Patrick's own Design Studio, not here; the site shows
-// them under Studio, synced with `pnpm sync:snapshots`.)
+// them under Studio, synced with `pnpm sync:studio`.)
 //
 //   pnpm new case-study <slug> "Title"
 //

@@ -1,5 +1,5 @@
 # The Lab became Studio: its index is /studio, and each experiment lives on in Patrick's own Design Studio
-# (studio.itspatmorgan.com). The addresses match studioPages in src/data/snapshots.ts. A query string carries over, so an
+# (studio.itspatmorgan.com). The addresses match studioPages in src/data/studio-feed.ts. A query string carries over, so an
 # article's Pattern Engine settings still open.
 /lab                  /studio 301
 /lab/                 /studio 301

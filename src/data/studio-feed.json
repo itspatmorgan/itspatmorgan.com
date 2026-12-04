@@ -1,0 +1,38 @@
+{
+  "source": "https://studio.itspatmorgan.com",
+  "feed": [
+    {
+      "id": "z29gs4rdpkeb3kc2",
+      "title": "Pattern Engine",
+      "line": "Tool for Unknown Arts",
+      "summary": "A generative art tool that draws the feature art for every Unknown Arts article I publish. Each article keeps its settings, so its art can be opened, tuned and redrawn.",
+      "caption": null,
+      "type": "feature-art",
+      "href": "https://studio.itspatmorgan.com/prototypes/vjwrvf5t8z1cbwy3/artifacts/tc3b4fm8y98jv6nx",
+      "width": 960,
+      "height": 504
+    },
+    {
+      "id": "kr6jxa701c70653w",
+      "title": "Pixel Wave",
+      "line": "Type study",
+      "summary": "A split-flap text reveal for crafted interfaces. Letters flip through Geist Pixel and settle into Geist Sans, then pixelate again under the pointer.",
+      "caption": null,
+      "type": "identity",
+      "href": "https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/pixel-wave-text",
+      "width": 600,
+      "height": 630
+    },
+    {
+      "id": "egxhnxp9k7qpmsts",
+      "title": "Pixel Mark",
+      "line": "Identity",
+      "summary": "My mark: four pixels that spell P in braille. Its pixels cycle on hover, and it doubles as my site’s sidebar toggle.",
+      "caption": null,
+      "type": "identity",
+      "href": "https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/logo",
+      "width": 800,
+      "height": 450
+    }
+  ]
+}

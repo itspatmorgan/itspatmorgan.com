@@ -1,7 +1,7 @@
 import { pixelWave } from "./pixel-wave";
 
-// Snapshot tiles (src/components/snapshots/): Pixel Wave plays once as it comes into view and again under the pointer, and a
-// clip plays only while it's in view. With reduced motion, the words rest resolved and clips show their poster.
+// Studio feed tiles (src/components/studio-feed/): Pixel Wave plays once as it comes into view and again under the
+// pointer. With reduced motion, the words rest resolved.
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,9 +37,9 @@ function playWave(container: HTMLElement) {
 }
 
 function initPixelWaves() {
-  document.querySelectorAll<HTMLElement>('[data-pixel-wave="snapshot-pixel-wave"]').forEach((container) => {
-    if (container.dataset.snapshotReady === "true") return;
-    container.dataset.snapshotReady = "true";
+  document.querySelectorAll<HTMLElement>('[data-pixel-wave="studio-feed-pixel-wave"]').forEach((container) => {
+    if (container.dataset.feedReady === "true") return;
+    container.dataset.feedReady = "true";
     resolveWave(container);
     if (reducedMotion()) return;
 
@@ -56,22 +56,5 @@ function initPixelWaves() {
   });
 }
 
-function initClips() {
-  document.querySelectorAll<HTMLVideoElement>("[data-snapshot-clip]").forEach((video) => {
-    if (video.dataset.snapshotReady === "true") return;
-    video.dataset.snapshotReady = "true";
-    if (reducedMotion()) return;
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }).observe(video);
-  });
-}
-
-function initSnapshots() {
-  initPixelWaves();
-  initClips();
-}
-
-initSnapshots();
-document.addEventListener("astro:after-swap", initSnapshots);
+initPixelWaves();
+document.addEventListener("astro:after-swap", initPixelWaves);

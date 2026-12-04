@@ -1,20 +1,19 @@
 ---
 import PixelWaveText from "@/components/PixelWaveText.astro";
 import Logo from "@/components/layout/Logo.astro";
-import { drawings } from "@/data/snapshots";
+import { drawings } from "@/data/studio-feed";
 import { GenerativePatternSurface } from "@itspatmorgan/kit/generative-art/GenerativePatternSurface";
 
-// A snapshot drawn live with the site's own components, keyed by the Studio visual it stands for (its ID in Studio's
-// Featured list). A snapshot with no drawing here plays its clip from Studio. It fills the box its tile gives it.
+// A Studio feed item's visual. One the site draws live (`drawings`) uses the site's own components; any other shows the
+// stills the sync drew in Studio, in light and dark. It fills the box its tile gives it.
 interface Props {
   id: string;
   title: string;
-  clip: { video: string; poster: string } | null;
   /** tile: the homepage row. large: the Studio page's full-width frame, where the words and marks grow with it. */
   size?: "tile" | "large";
 }
 
-const { id, title, clip, size = "tile" } = Astro.props;
+const { id, title, size = "tile" } = Astro.props;
 const large = size === "large";
 const preview = drawings[id];
 
@@ -85,7 +84,7 @@ const patternEngineMotion = {
       <PixelWaveText
         text="A tactile text reveal."
         as="p"
-        wave="snapshot-pixel-wave"
+        wave="studio-feed-pixel-wave"
         class={`font-medium leading-[1.05] tracking-tight ${large ? "text-[2rem] sm:text-6xl" : "text-[1.75rem] sm:text-[2rem]"}`}
       />
     </div>
@@ -100,19 +99,12 @@ const patternEngineMotion = {
     </div>
   )}
 
-  {/* ── Anything else: its clip from Studio ─────────────── */}
-  {!preview && clip && (
-    <video
-      class="absolute inset-0 h-full w-full object-cover"
-      src={clip.video}
-      poster={clip.poster}
-      muted
-      loop
-      playsinline
-      preload="none"
-      aria-label={title}
-      data-snapshot-clip
-    ></video>
+  {/* ── Anything else: the stills Studio drew ─────────── */}
+  {!preview && (
+    <>
+      <img src={`/studio/${id}-light.webp`} alt={title} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover dark:hidden" />
+      <img src={`/studio/${id}-dark.webp`} alt={title} loading="lazy" decoding="async" class="absolute inset-0 hidden h-full w-full object-cover dark:block" />
+    </>
   )}
 
 </div>

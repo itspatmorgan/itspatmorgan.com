@@ -4,8 +4,8 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import ProjectDemo from "@/components/ProjectDemo.astro";
 import { liveDemoSlugs } from "@/data/project-demos";
 import PixelWaveText from "@/components/PixelWaveText.astro";
-import SnapshotRow from "@/components/snapshots/SnapshotRow.astro";
-import { snapshots } from "@/data/snapshots";
+import StudioFeedRow from "@/components/studio-feed/StudioFeedRow.astro";
+import { feed } from "@/data/studio-feed";
 import StudioHomeModule from "@/components/design-studio/StudioHomeModule.astro";
 import { UAMark } from "@itspatmorgan/kit/generative-art/UAMark";
 import { siteConfig } from "@/data/site-config";
@@ -213,7 +213,7 @@ const homeWorkGrid = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6";
       <h2 class="text-lg font-semibold tracking-tight sm:text-xl">Studio feed</h2>
       <a href="/studio" class="text-sm text-muted-foreground transition-colors hover:text-foreground">View all →</a>
     </div>
-    <SnapshotRow snapshots={snapshots.slice(0, 3)} />
+    <StudioFeedRow items={feed.slice(0, 3)} />
   </section>
 
   {/* ── Writing ──────────────────────────────────────────── */}
@@ -578,7 +578,7 @@ const homeWorkGrid = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6";
 
   <script>
     import "@/scripts/home-interactions";
-    import "@/scripts/snapshots";
+    import "@/scripts/studio-feed";
 
     function initBuilderPhotos() {
       document.querySelectorAll<HTMLButtonElement>("[data-builder-photo]").forEach((button) => {

@@ -88,22 +88,26 @@ Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.
 
 ## Studio
 
-Explorations and design work are made in Patrick's own Design Studio
+Design work and explorations are made in Patrick's own Design Studio
 (studio.itspatmorgan.com, the `itspatmorgan/pm-studio` repository), not on the
-site. The site rolls them up as the **Studio feed**: the homepage section shows
-three of Studio's featured pieces live, and `/studio` is a one-column running
-feed of every visual in Studio at its current pick, featured first, then taking
-turns across projects. Case studies roll up their own work, so the feed leaves
-out their Studio projects and every case study scene: no duplication with Work. Each item is the visual, its name and project, one line
-(the featured summary or the scene's own caption) and "Open in Studio ↗". Let
-the visuals carry it: no intro lines or extra links inside homepage sections,
-and no more text per item than a visitor needs to read the picture.
+site. Use these words for it, in docs, code and conversation:
 
-`pnpm sync:snapshots` pulls it all into `src/data/snapshots.json`, copies the
-featured clips into `public/snapshots/`, and draws a light and dark still of
-each visual from Studio's own view page into `public/studio/`. To add to the
-feed, make or feature it in Studio and run the sync. The site draws a piece
-live when `drawings` in `src/data/snapshots.ts` names it.
+- **Visuals:** what Patrick makes in Studio's Visuals section.
+- **Featured:** the visuals he pins to Studio's front page board.
+- **Studio feed:** the site's selection from Studio: the featured visuals, in
+  board order, less any a case study already shows (Work rolls those up). The
+  homepage section shows the first three; `/studio` is a one-column feed of
+  them all. Each item is the visual, its title and line, one more line (the
+  featured summary) and "Open in Studio ↗".
+- **Sync the Studio feed:** `pnpm sync:studio`, which writes
+  `src/data/studio-feed.json` and draws a light and dark still of each visual
+  from Studio's own view page into `public/studio/`.
+
+To add to the feed, feature a visual in Studio and sync. The site draws a
+visual live instead of its stills when `drawings` in `src/data/studio-feed.ts`
+names it. Let the visuals carry it: no intro lines or extra links inside
+homepage sections, and no more text per item than a visitor needs to read the
+picture.
 
 "Studio" is Patrick's space; "Design Studio" is the product it runs on. Keep
 them apart in copy: say "my own Design Studio" or "built with Design Studio",

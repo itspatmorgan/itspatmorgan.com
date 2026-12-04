@@ -1,13 +1,12 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
-import SnapshotVisual from "@/components/snapshots/SnapshotVisual.astro";
-import { drawings, feed, studioUrl } from "@/data/snapshots";
+import StudioFeedVisual from "@/components/studio-feed/StudioFeedVisual.astro";
+import { drawings, feed, studioUrl } from "@/data/studio-feed";
 
-// Studio feed: everything in Patrick's own Design Studio, at its current pick, as a running feed. One column, like a
-// timeline: the visual first, then only what a visitor needs to read it (one line and where it's from) and a way into Studio.
-// Synced with `pnpm sync:snapshots`: the featured pieces first, then each Studio project's visuals. A piece the site draws
-// live (`drawings`) plays here as on the homepage, in one wide frame; the rest are stills Studio drew, in light and dark.
+// Studio feed: the visuals featured in Patrick's own Design Studio, less the case studies, as a running feed. One column,
+// like a timeline: the visual first, then only what a visitor needs to read it and a way into Studio. Synced with
+// `pnpm sync:studio`. A visual the site draws live (`drawings`) plays here in one wide frame; the rest are Studio's stills.
 const external = (href: string) => href.startsWith("http");
 const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 ---
@@ -44,7 +43,7 @@ const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "
                   style={drawings[item.id] ? "aspect-ratio: 1200 / 630" : `aspect-ratio: ${item.width} / ${item.height}`}
                 >
                   {drawings[item.id] ? (
-                    <SnapshotVisual id={item.id} title={item.title} clip={null} size="large" />
+                    <StudioFeedVisual id={item.id} title={item.title} size="large" />
                   ) : (
                     <>
                       <img src={`/studio/${item.id}-light.webp`} alt="" loading="lazy" decoding="async" width={item.width} height={item.height} class="absolute inset-0 h-full w-full object-cover dark:hidden" />
@@ -55,7 +54,7 @@ const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "
               </a>
               <div class="mt-4 flex flex-wrap items-baseline gap-x-2">
                 <h2 class="font-medium tracking-tight">{item.title}</h2>
-                <p class="text-sm text-muted-foreground">{item.project}</p>
+                <p class="text-sm text-muted-foreground">{item.line}</p>
               </div>
               {line && <p class="mt-1.5 leading-relaxed text-muted-foreground">{line}</p>}
               <a href={item.href} {...linkProps(item.href)} class="mt-3 inline-block text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline">
@@ -70,5 +69,5 @@ const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "
 </PageLayout>
 
 <script>
-  import "@/scripts/snapshots";
+  import "@/scripts/studio-feed";
 </script>
