@@ -51,7 +51,8 @@ export const visualName = (folder) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-// Every visual at its current pick, featured first (in board order), then the rest taking turns across projects, so the feed
+// Every visual at its current pick that a case study doesn't already show, featured first (in board order), then the rest
+// taking turns across projects, so the feed
 // moves between kinds of work rather than running through one case study at a time. Each project keeps Studio's order.
 export function feedFrom(manifest, studio = STUDIO) {
   const { projects, visuals, featured = [] } = manifest.contributions.visuals;
@@ -60,7 +61,19 @@ export function feedFrom(manifest, studio = STUDIO) {
   const pickOf = (visual) => visual.versions.find((v) => v.status === 'selected') ?? visual.versions.at(-1);
   const projectOf = new Map(projects.map((p) => [p.id, p]));
   const featuredByVersion = new Map(featured.map((f) => [f.visual, f]));
-  const items = projects.flatMap((p) => p.visuals.map((id) => byId.get(id)).filter(Boolean)).map((visual) => {
+  // A case study rolls up its own work, so the feed leaves out its projects (any project with a featured piece that links to a
+  // Work page) and any case study scene.
+  const caseStudyProjects = new Set(
+    visuals.filter((v) => v.versions.some((version) => {
+      const entry = featuredByVersion.get(version.studioId);
+      return entry && isCaseStudy(entry);
+    })).map((v) => v.project),
+  );
+  const items = projects
+    .filter((p) => !caseStudyProjects.has(p.id))
+    .flatMap((p) => p.visuals.map((id) => byId.get(id)).filter(Boolean))
+    .filter((visual) => visual.type !== 'case-study-scene')
+    .map((visual) => {
     const pick = pickOf(visual);
     const project = projectOf.get(visual.project);
     const entry = visual.versions.map((v) => featuredByVersion.get(v.studioId)).find(Boolean);

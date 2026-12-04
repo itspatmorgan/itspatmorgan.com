@@ -56,20 +56,26 @@ test('the old Lab redirects send people to the Studio pages the site links to', 
   for (const p of paths) assert.ok(redirects.includes(`https://studio.itspatmorgan.com${p} 301`), `_redirects should send a /lab page to ${p}`);
 });
 
-test('the feed leads with featured pieces, then takes turns across projects', () => {
+test('the feed leads with featured pieces, then takes turns across projects, and leaves case studies to Work', () => {
   const version = (studioId, status = 'selected') => ({ studioId, path: `${studioId}/v01.tsx`, status });
   const visual = (id, project, versions) => ({ id, project, projectStudioId: `${project}-id`, folder: id.split('/')[1], type: 'scene', versions });
   const feedManifest = {
     artifactDescriptions: {},
     contributions: {
       visuals: {
-        featured: [{ visual: 'b2', title: 'Feature', line: 'L', summary: 'S.', links: [{ label: 'Open', href: '/visuals/b-id' }], clip: null }],
-        projects: [{ id: 'a', title: 'A', visuals: ['a/one', 'a/two'] }, { id: 'b', title: 'B', visuals: ['b/one', 'b/two'] }],
+        featured: [
+          { visual: 'b2', title: 'Feature', line: 'L', summary: 'S.', links: [{ label: 'Open', href: '/visuals/b-id' }], clip: null },
+          { visual: 'c1', title: 'Case', line: 'L', summary: 'S.', links: [{ label: 'Read', href: 'https://itspatmorgan.com/work/c' }], clip: null },
+        ],
+        projects: [{ id: 'a', title: 'A', visuals: ['a/one', 'a/two'] }, { id: 'b', title: 'B', visuals: ['b/one', 'b/two', 'b/scene'] }, { id: 'c', title: 'C', visuals: ['c/card', 'c/more'] }],
         visuals: [
           visual('a/one', 'a', [version('a1')]),
           visual('a/two', 'a', [version('a2', 'rejected'), version('a2b')]),
           visual('b/one', 'b', [version('b1')]),
           visual('b/two', 'b', [version('b2')]),
+          { ...visual('b/scene', 'b', [version('b3')]), type: 'case-study-scene' },
+          visual('c/card', 'c', [version('c1')]),
+          visual('c/more', 'c', [version('c2')]),
         ],
       },
     },

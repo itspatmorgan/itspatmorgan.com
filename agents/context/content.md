@@ -93,7 +93,8 @@ Explorations and design work are made in Patrick's own Design Studio
 site. The site rolls them up as the **Studio feed**: the homepage section shows
 three of Studio's featured pieces live, and `/studio` is a one-column running
 feed of every visual in Studio at its current pick, featured first, then taking
-turns across projects. Each item is the visual, its name and project, one line
+turns across projects. Case studies roll up their own work, so the feed leaves
+out their Studio projects and every case study scene: no duplication with Work. Each item is the visual, its name and project, one line
 (the featured summary or the scene's own caption) and "Open in Studio ↗". Let
 the visuals carry it: no intro lines or extra links inside homepage sections,
 and no more text per item than a visitor needs to read the picture.

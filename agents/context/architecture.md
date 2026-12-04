@@ -74,7 +74,7 @@ The kit is an ordinary package, shaped the way we'd recommend any team ship shar
 | `/work` | Career timeline and case studies |
 | `/work/<slug>` | One case study per page. An entry with `draft: true` is hidden from Work and the homepage and not indexed |
 | `/writing`, `/writing/<slug>` | Curated Unknown Arts articles with theme filters |
-| `/studio` | Studio feed: every visual in Studio at its pick, each opening there. `/lab` and `/lab/<slug>` redirect (`public/_redirects`) |
+| `/studio` | Studio feed: every Studio visual outside the case studies, at its pick, each opening there. `/lab` and `/lab/<slug>` redirect (`public/_redirects`) |
 | `/community` | Community story, photos and Kind Words |
 | `/colophon` | How the site is made |
 | `/design-studio` | Design Studio product page |
