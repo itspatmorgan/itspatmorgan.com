@@ -113,3 +113,9 @@ picture.
 them apart in copy: say "my own Design Studio" or "built with Design Studio",
 never "Design Studio" for his space alone.
 
+
+## Linking Design Studio
+
+When copy names Design Studio as the product (such as "built with Design
+Studio"), link the product page, `/design-studio`. Link the case study,
+`/work/design-studio`, only when pointing at the story of making it.

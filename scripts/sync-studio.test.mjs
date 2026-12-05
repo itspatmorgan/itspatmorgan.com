@@ -74,3 +74,9 @@ test('the old Lab redirects send people to the Studio pages the site links to', 
   assert.equal(paths.length, 3);
   for (const p of paths) assert.ok(redirects.includes(`https://studio.itspatmorgan.com${p} 301`), `_redirects should send a /lab page to ${p}`);
 });
+
+test('the Studio feed page names Design Studio with a link to its product page, not the case study', () => {
+  const page = readFileSync(new URL('../src/pages/studio.astro', import.meta.url), 'utf8');
+  assert.match(page, /href="\/design-studio"/);
+  assert.doesNotMatch(page, /href="\/work\/design-studio"/);
+});
