@@ -1,0 +1,97 @@
+---
+// The Unknown Arts newsletter card: the homepage's Writing section and the links page both show it.
+import { UAMark } from "@itspatmorgan/kit/generative-art/UAMark";
+import { siteConfig } from "@/data/site-config";
+
+interface Props {
+  /** Keep the phone composition (collage above, text below) at every screen size, for a column as narrow as a phone. */
+  stacked?: boolean;
+}
+const { stacked = false } = Astro.props;
+---
+
+<a
+  href={siteConfig.social.newsletter}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group block h-full"
+  aria-label="Unknown Arts newsletter"
+  data-stacked={stacked || undefined}
+>
+  <article class="h-full overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-black/5 dark:group-hover:shadow-black/20">
+    <div class="newsletter-paper relative h-full min-h-[260px] w-full overflow-hidden bg-card">
+      {/* The newsletter's own cover collage, cut out from its paper and laid on a matching paper for each theme. */}
+      <img
+        src="/images/unknown-arts/collage-cutout.webp"
+        alt=""
+        width="1232"
+        height="928"
+        class="newsletter-collage pointer-events-none absolute max-w-none transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+      <div class="pointer-events-none absolute top-6 left-6 text-[#b38b6d] dark:text-[#f7ccab]">
+        <UAMark color="currentColor" height={24} />
+      </div>
+      <div class="newsletter-text pointer-events-none absolute bottom-6 left-6 right-6">
+        <p class="text-2xl font-medium leading-none tracking-tight text-foreground sm:text-[1.75rem] dark:text-[#ede9e3]">
+          Unknown Arts
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground dark:text-[#ede9e3]/70">
+          Essays on how design, craft and building are changing with AI.
+        </p>
+        <p class="mt-2 font-mono text-xs text-muted-foreground/80 dark:text-[#ede9e3]/55">200+ published · 7,700+ readers</p>
+      </div>
+    </div>
+  </article>
+</a>
+
+<style>
+  /* Newsletter card, composed like an editorial page on the cover's own paper: the mark at the top left, the text at the bottom
+     left, and the collage large on the right, bleeding off the card. Its left edge dissolves into the paper, so no band or
+     gradient sits behind the text. On phones the collage moves up and the text takes the full width below it. */
+  .newsletter-paper {
+    background: var(--card) url("/images/unknown-arts/paper-light.webp") center / cover;
+  }
+  :global(.dark) .newsletter-paper {
+    background-image: url("/images/unknown-arts/paper-dark.webp");
+  }
+  .newsletter-collage {
+    top: -14%;
+    right: -22%;
+    height: 78%;
+    width: auto;
+    transform-origin: right top;
+    mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+  }
+  @media (min-width: 40rem) {
+    /* Anchored just past the text column, so the collage never runs under the words at any card width; a wide card shows
+       more of it and a narrow one crops its right side. */
+    a:not([data-stacked]) .newsletter-paper {
+      container-type: inline-size;
+    }
+    a:not([data-stacked]) .newsletter-collage {
+      top: -17%;
+      right: auto;
+      left: 14rem;
+      height: 134%;
+      transform-origin: left center;
+      mask-image: linear-gradient(90deg, transparent 4%, #000 26%);
+    }
+    a:not([data-stacked]) .newsletter-text {
+      right: auto;
+      max-width: 16rem;
+    }
+    @container (max-width: 34rem) {
+      a:not([data-stacked]) .newsletter-collage {
+        top: -8%;
+        left: 14.5rem;
+        height: 116%;
+      }
+      a:not([data-stacked]) .newsletter-text {
+        max-width: 14.5rem;
+      }
+    }
+  }
+  :global(.dark) .newsletter-collage {
+    filter: brightness(0.92);
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+// The links page: where the LinkedIn and X bios point. It reads as a link-in-bio page, not a page of the site: no sidebar,
+// one centered phone-width column, a profile, then sections that each lead with
+// at most one large image card and up to two smaller links, Design Studio first.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
+import NewsletterCard from "@/components/NewsletterCard.astro";
+import LinkCard from "@/components/LinkCard.astro";
+import LinkList from "@/components/LinkList.astro";
+import { linksPage, designStudio, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkRow } from "@/data/links";
+import { getCollection } from "astro:content";
+
+const essayDate = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+// The two newest essays, under the Unknown Arts card.
+const essayRows: LinkRow[] = (await getCollection("writing", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
+  .slice(0, 2)
+  .map((post, i) => ({
+    label: post.data.title,
+    detail: i === 0 ? `Newest essay · ${essayDate(post.data.publishedDate)}` : essayDate(post.data.publishedDate),
+    href: `/writing/${post.id}`,
+    image: post.data.image ?? "/images/share/writing.jpg",
+  }));
+
+const projects = await getCollection("projects", ({ data }) => !data.draft);
+const caseStudyRows: LinkRow[] = caseStudyOrder.map((id) => {
+  const project = projects.find((p) => p.id === id);
+  if (!project?.data.caseStudy) throw new Error(`The links page lists the ${id} case study, which isn't published`);
+  return {
+    label: project.data.title,
+    detail: project.data.caseStudy.company.name,
+    href: `/work/${id}`,
+    image: project.data.caseStudy.shareImage,
+    focus: "right",
+  };
+});
+
+const heading = "mb-2.5 mt-9 px-1 text-sm font-medium text-muted-foreground";
+---
+
+<BaseLayout title="Links — Patrick Morgan" description={linksPage.description} image="/images/share/links.jpg">
+  <main class="links-page relative isolate min-h-dvh overflow-hidden" data-links-page>
+    <div class="mx-auto flex w-full max-w-md flex-col px-5 pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <header class="flex flex-col items-center text-center">
+        <img
+          src="/images/brand/profile-living-room-avatar.jpg"
+          alt="Patrick Morgan"
+          width="600"
+          height="600"
+          fetchpriority="high"
+          class="size-24 rounded-full object-cover shadow-lg shadow-black/10 ring-4 ring-background dark:shadow-black/40"
+        />
+        <h1 class="mt-5 text-2xl font-medium tracking-tight">{linksPage.name}</h1>
+        <p class="mt-2 max-w-[22rem] text-[15px] leading-relaxed text-muted-foreground">
+          {linksPage.beats.map((beat, i) => <>{i > 0 && " "}<span class="inline-block">{beat}</span></>)}
+        </p>
+        <ContactLinks iconsOnly class="mt-3 justify-center" />
+      </header>
+
+      <section class="mt-8 flex flex-col gap-3" aria-label="Design Studio">
+        <LinkCard {...designStudio.card} featured />
+        <LinkList rows={designStudio.rows} />
+      </section>
+
+      <h2 class={heading}>Writing</h2>
+      <section class="flex flex-col gap-3">
+        <NewsletterCard stacked />
+        <LinkList rows={essayRows} />
+      </section>
+
+      <h2 class={heading}>Watch and listen</h2>
+      <section class="flex flex-col gap-3">
+        <LinkCard {...watchAndListen.card} />
+        <LinkList rows={watchAndListen.rows} />
+      </section>
+
+      <h2 class={heading}>Work</h2>
+      <section class="flex flex-col gap-3">
+        <LinkCard {...workCard} />
+        <LinkList rows={caseStudyRows} />
+      </section>
+
+      <h2 class={heading}>More</h2>
+      <LinkList rows={moreRows} />
+
+      <a href="/" class="mx-auto mt-10 inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground" aria-label="itspatmorgan.com home">
+        <img src="/favicon.svg" alt="" width="20" height="20" class="size-5 rounded-[5px]" />
+        <span class="font-mono text-xs">itspatmorgan.com</span>
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  /* The homepage's phone hero dot field, behind the profile, fading out before the cards. */
+  .links-page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26rem;
+    z-index: -1;
+    background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    color: var(--foreground);
+    opacity: 0.095;
+    mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 90%);
+  }
+</style>

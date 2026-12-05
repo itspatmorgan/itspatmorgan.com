@@ -1,0 +1,55 @@
+---
+// An image card on the links page: a real picture of the destination, at the share card's proportions (16:9 for video), over
+// its label and one line. A featured card sets its label larger.
+import Icon from "@/components/icons/Icon.astro";
+import { ArrowUpRight01Icon, PlayIcon } from "@hugeicons/core-free-icons";
+import type { LinkCard } from "@/data/links";
+
+type Props = LinkCard & { featured?: boolean };
+const { label, detail, href, image, focus = "center", video = false, featured = false } = Astro.props;
+const external = /^https?:/.test(href);
+const aspect = video ? "aspect-video" : "aspect-[1200/630]";
+---
+
+<a
+  href={href}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  class="link-card group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:shadow-black/20"
+>
+  <span class:list={["relative block overflow-hidden border-b border-border bg-muted", aspect]}>
+    <img
+      src={image}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class:list={[
+        "link-card-image block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
+        focus === "right" && "link-card-zoom",
+      ]}
+    />
+    {video && (
+      <span class="absolute inset-0 grid place-items-center">
+        <span class="grid size-12 place-items-center rounded-full bg-black/55 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+          <Icon icon={PlayIcon} size={20} strokeWidth={2} class="translate-x-px" />
+        </span>
+      </span>
+    )}
+  </span>
+  <span class="flex items-start gap-3 px-4 py-3">
+    <span class="min-w-0 flex-1">
+      <span class:list={["block font-medium leading-snug text-pretty", featured ? "text-lg tracking-tight" : "text-[15px]"]}>{label}</span>
+      <span class="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{detail}</span>
+    </span>
+    {external && <Icon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.75} class="mt-0.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground" />}
+  </span>
+</a>
+
+<style>
+  /* A share card's visual sits on its right, past the headline: zoom in from the right edge to show it alone. */
+  .link-card-zoom { transform: scale(1.8); transform-origin: 100% 35%; }
+  .link-card:hover .link-card-zoom { transform: scale(1.85); }
+  @media (prefers-reduced-motion: reduce) {
+    .link-card, .link-card-image { transition: none; }
+    .link-card:hover, .link-card:hover .link-card-image { transform: none; }
+  }
+</style>

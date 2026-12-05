@@ -1,0 +1,32 @@
+---
+// A short list of links under a section's image card on the links page: a small square picture, a label and one line per
+// row, in one bordered group.
+import Icon from "@/components/icons/Icon.astro";
+import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons";
+import type { LinkRow } from "@/data/links";
+
+interface Props { rows: LinkRow[] }
+const { rows } = Astro.props;
+const external = (href: string) => /^https?:/.test(href);
+---
+
+<div class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+  {rows.map((row) => (
+    <a
+      href={row.href}
+      {...(external(row.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      class="link-row group flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+    >
+      <span class="relative block size-11 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
+        {row.image === "github"
+          ? <span class="absolute inset-0 grid place-items-center text-foreground/80"><Icon icon={GithubIcon} size={20} /></span>
+          : <img src={row.image} alt="" loading="lazy" decoding="async" class:list={["block h-full w-full", row.focus === "mark" ? "object-contain p-2.5" : "object-cover", row.focus === "right" ? "object-right" : "object-center"]} />}
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block line-clamp-2 text-sm font-medium leading-snug transition-colors group-hover:text-accent">{row.label}</span>
+        <span class="mt-0.5 block truncate text-[13px] leading-snug text-muted-foreground">{row.detail}</span>
+      </span>
+      {external(row.href) && <Icon icon={ArrowUpRight01Icon} size={15} strokeWidth={1.75} class="shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground" />}
+    </a>
+  ))}
+</div>
