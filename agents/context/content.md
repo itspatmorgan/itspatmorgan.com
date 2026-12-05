@@ -18,7 +18,7 @@
 
 - Use "Work", not "Projects" or "Experience", for the public portfolio/career section.
 - Use "Writing", not "Blog".
-- Use "Lab", not "Tools", for hosted experiments, utilities, and interaction showcases.
+- Use "Studio" for Patrick's own Design Studio and the explorations shown from it, not "Lab" or "Tools".
 - Use "Kind Words", not "Commendations" or "Testimonials".
 
 The internal content collection for Work is still named `projects`; do not
@@ -86,25 +86,37 @@ writing. Obsidian sync preserves those fields.
 Use `theme` for broad reader-facing grouping, such as `AI`, `Design`, `Systems
 Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.
 
-## Lab
+## Studio
 
-Lab entries live in `src/content/lab/*.mdx` and are hosted under `/lab/<slug>`.
-Start one with `pnpm new lab <slug> "Title"`: a draft entry and a page on
-`LabLayout` (back link, title, description and intro), with the experiment
-below it. Give it a live card preview in `src/components/lab/LabPreview.astro`
-before launch.
+Design work and explorations are made in Patrick's own Design Studio
+(studio.itspatmorgan.com, the `itspatmorgan/pm-studio` repository), not on the
+site. Use these words for it, in docs, code and conversation:
 
-Common frontmatter:
+- **Visuals:** what Patrick makes in Studio's Visuals section.
+- **Featured:** the visuals he pins to Studio's front page board.
+- **Studio feed:** the nav item, homepage section and `/studio` page title, in
+  sentence case. The site's selection from Studio: the featured visuals, in
+  board order, less any a case study already shows (Work rolls those up). The
+  homepage section shows the first three; `/studio` is a one-column feed of
+  them all. Each item is the visual, its title and line, one more line (the
+  featured summary) and "Open in Studio ↗".
+- **Sync the Studio feed:** `pnpm sync:studio`, which writes
+  `src/data/studio-feed.json` and draws a light and dark still of each visual
+  from Studio's own view page into `public/studio/`.
 
-```yaml
-title: "Lab Item"
-description: "Short description"
-slug: "lab-item"
-preview: "lab-item"
-experience: "demo"
-draft: false
-```
+To add to the feed, feature a visual in Studio and sync. The site draws a
+visual live instead of its stills when `drawings` in `src/data/studio-feed.ts`
+names it. Let the visuals carry it: no intro lines or extra links inside
+homepage sections, and no more text per item than a visitor needs to read the
+picture.
 
-Use `experience: "app"` for immersive tools and `experience: "demo"` for
-focused interaction showcases. Put implementation code under `src/lab/<slug>/`
-when an item needs dedicated components, React islands, or supporting logic.
+"Studio" is Patrick's space; "Design Studio" is the product it runs on. Keep
+them apart in copy: say "my own Design Studio" or "built with Design Studio",
+never "Design Studio" for his space alone.
+
+
+## Linking Design Studio
+
+When copy names Design Studio as the product (such as "built with Design
+Studio"), link the product page, `/design-studio`. Link the case study,
+`/work/design-studio`, only when pointing at the story of making it.

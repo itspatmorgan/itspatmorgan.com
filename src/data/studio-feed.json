@@ -1,0 +1,38 @@
+{
+  "source": "https://studio.itspatmorgan.com",
+  "feed": [
+    {
+      "id": "z29gs4rdpkeb3kc2",
+      "title": "Pattern Engine",
+      "line": "Tool for Unknown Arts",
+      "summary": "Draws the feature art for each Unknown Arts article from settings it keeps.",
+      "caption": null,
+      "type": "feature-art",
+      "href": "https://studio.itspatmorgan.com/prototypes/vjwrvf5t8z1cbwy3/artifacts/tc3b4fm8y98jv6nx",
+      "width": 960,
+      "height": 504
+    },
+    {
+      "id": "kr6jxa701c70653w",
+      "title": "Pixel Wave",
+      "line": "Type study",
+      "summary": "A split-flap reveal: letters flip through Geist Pixel and settle into Geist Sans.",
+      "caption": null,
+      "type": "identity",
+      "href": "https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/pixel-wave-text",
+      "width": 600,
+      "height": 630
+    },
+    {
+      "id": "egxhnxp9k7qpmsts",
+      "title": "Pixel Mark",
+      "line": "Identity",
+      "summary": "My mark: four pixels that spell P in braille and double as my sidebar toggle.",
+      "caption": null,
+      "type": "identity",
+      "href": "https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/logo",
+      "width": 800,
+      "height": 450
+    }
+  ]
+}

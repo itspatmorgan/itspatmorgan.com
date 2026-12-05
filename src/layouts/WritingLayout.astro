@@ -50,7 +50,7 @@ function addParams(params: URLSearchParams, entries: [string, unknown][]): void 
 }
 
 function visualToolHref(visual: Props["visual"]): string {
-  if (!visual) return "/lab/pattern-engine";
+  if (!visual) return studioPages.patternEngine;
   const generator = visual.generator;
   const params = new URLSearchParams();
 
@@ -96,11 +96,12 @@ function visualToolHref(visual: Props["visual"]): string {
   }
 
   const query = params.toString();
-  return query ? `/lab/pattern-engine?${query}` : "/lab/pattern-engine";
+  return query ? `${studioPages.patternEngine}?${query}` : studioPages.patternEngine;
 }
 
 const generatedCaption = visualCaption(visual);
 const generatedToolHref = visualToolHref(visual);
+import { studioPages } from "@/data/studio-feed";
 ---
 
 <PageLayout title={title} description={description} image={image} canonicalUrl={canonicalUrl} type="article">
