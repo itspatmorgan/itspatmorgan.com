@@ -94,7 +94,8 @@ site. Use these words for it, in docs, code and conversation:
 
 - **Visuals:** what Patrick makes in Studio's Visuals section.
 - **Featured:** the visuals he pins to Studio's front page board.
-- **Studio feed:** the site's selection from Studio: the featured visuals, in
+- **Studio feed:** the nav item, homepage section and `/studio` page title, in
+  sentence case. The site's selection from Studio: the featured visuals, in
   board order, less any a case study already shows (Work rolls those up). The
   homepage section shows the first three; `/studio` is a one-column feed of
   them all. Each item is the visual, its title and line, one more line (the
