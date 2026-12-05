@@ -1,0 +1,73 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHeader from "@/components/layout/PageHeader.astro";
+import StudioFeedVisual from "@/components/studio-feed/StudioFeedVisual.astro";
+import { drawings, feed, studioUrl } from "@/data/studio-feed";
+
+// Studio feed: the visuals featured in Patrick's own Design Studio, less the case studies, as a running feed. One column,
+// like a timeline: the visual first, then only what a visitor needs to read it and a way into Studio. Synced with
+// `pnpm sync:studio`. A visual the site draws live (`drawings`) plays here in one wide frame; the rest are Studio's stills.
+const external = (href: string) => href.startsWith("http");
+const linkProps = (href: string) => (external(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+---
+
+<PageLayout
+  title="Studio feed — Patrick Morgan"
+  description="Explorations in motion, interaction and visual craft, picked from my own studio. It runs on Design Studio, and every piece opens there, live."
+  image="/images/share/studio.jpg"
+>
+  <PageHeader>
+    <Fragment slot="title">Studio feed</Fragment>
+    <Fragment slot="lead">
+      Explorations in motion, interaction and visual craft, picked from my own studio. It runs on
+      <a href="/design-studio" class="text-foreground underline underline-offset-4 transition-colors hover:text-accent">Design Studio</a>,
+      the open-source prototyping environment I build, and every piece opens there, live.
+    </Fragment>
+    <a
+      href={studioUrl}
+      {...linkProps(studioUrl)}
+      class="mt-8 inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary"
+    >Open the studio ↗</a>
+  </PageHeader>
+
+  <section class="mx-auto max-w-3xl px-6 pb-24">
+    <ol class="grid gap-12 sm:gap-16" aria-label="Studio feed">
+      {feed.map((item) => {
+        const line = item.summary || item.caption;
+        return (
+          <li data-project-card-item>
+            <article>
+              <a href={item.href} {...linkProps(item.href)} class="group block" data-logo-cycle-trigger tabindex="-1" aria-hidden="true">
+                <div
+                  class="relative overflow-hidden rounded-xl border border-border bg-card transition-[translate,box-shadow] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-black/5 dark:group-hover:shadow-black/20"
+                  style={drawings[item.id] ? "aspect-ratio: 1200 / 630" : `aspect-ratio: ${item.width} / ${item.height}`}
+                >
+                  {drawings[item.id] ? (
+                    <StudioFeedVisual id={item.id} title={item.title} size="large" />
+                  ) : (
+                    <>
+                      <img src={`/studio/${item.id}-light.webp`} alt="" loading="lazy" decoding="async" width={item.width} height={item.height} class="absolute inset-0 h-full w-full object-cover dark:hidden" />
+                      <img src={`/studio/${item.id}-dark.webp`} alt="" loading="lazy" decoding="async" width={item.width} height={item.height} class="absolute inset-0 hidden h-full w-full object-cover dark:block" />
+                    </>
+                  )}
+                </div>
+              </a>
+              <div class="mt-4 flex flex-wrap items-baseline gap-x-2">
+                <h2 class="font-medium tracking-tight">{item.title}</h2>
+                <p class="text-sm text-muted-foreground">{item.line}</p>
+              </div>
+              {line && <p class="mt-1.5 leading-relaxed text-muted-foreground">{line}</p>}
+              <a href={item.href} {...linkProps(item.href)} class="mt-3 inline-block text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline">
+                Open in Studio ↗
+              </a>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</PageLayout>
+
+<script>
+  import "@/scripts/studio-feed";
+</script>

@@ -9,7 +9,8 @@
  * build. The Design Studio demo is added by CI after the Astro build, so a
  * local build skips links into it. The demo is a single-page app: its routes
  * (paths without a file extension) load through the root 404 page, so they
- * only need the demo to be there.
+ * only need the demo to be there. A link that a rule in `_redirects` catches
+ * (such as the old /lab pages, now in Studio) counts as resolving.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
@@ -46,6 +47,23 @@ export function resolves(dist, path) {
   return existsSync(join(target, 'index.html')) || existsSync(`${target.replace(/\/$/, '')}.html`);
 }
 
+/** The source paths of the build's `_redirects` rules: exact paths, or prefixes for rules ending in `/*`. */
+export function redirectSources(dist) {
+  const file = join(dist, '_redirects');
+  if (!existsSync(file)) return [];
+  return readFileSync(file, 'utf8')
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/)[0])
+    .filter((source) => source && source.startsWith('/'));
+}
+
+/** Whether a `_redirects` rule catches a site path, with or without its trailing slash. */
+export function redirected(sources, path) {
+  const bare = path.replace(/\/$/, '') || '/';
+  return sources.some((source) =>
+    source.endsWith('/*') ? path.startsWith(source.slice(0, -1)) : source.replace(/\/$/, '') === bare);
+}
+
 export function metaProblems(html) {
   const problems = [];
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1].trim();
@@ -58,6 +76,7 @@ export function metaProblems(html) {
 export function checkSite(dist) {
   const skipStudio = !existsSync(join(dist, STUDIO_DEMO));
   const problems = [];
+  const sources = redirectSources(dist);
   for (const file of pagesIn(dist)) {
     const html = readFileSync(file, 'utf8');
     const page = '/' + relative(dist, file);
@@ -67,7 +86,7 @@ export function checkSite(dist) {
     }
     for (const url of new Set(localUrls(html))) {
       if (skipStudio && url.startsWith(STUDIO_DEMO)) continue;
-      if (!resolves(dist, url)) problems.push(`${page}: broken local link ${url}`);
+      if (!resolves(dist, url) && !redirected(sources, url)) problems.push(`${page}: broken local link ${url}`);
     }
   }
   return { problems, skipStudio };

@@ -17,7 +17,8 @@
     "image": "node scripts/image.mjs",
     "test": "node --test 'scripts/*.test.mjs'",
     "sync-writing": "node scripts/sync-writing.mjs",
-    "generate:writing-art": "node scripts/generate-writing-art.mjs"
+    "generate:writing-art": "node scripts/generate-writing-art.mjs",
+    "sync:studio": "node scripts/sync-studio.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",
