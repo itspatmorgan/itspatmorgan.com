@@ -47,7 +47,9 @@ unusually good demo, not a new kind of page to learn.
 Plain, specific and true. Sentence case headings in the body font; no
 all-caps labels or eyebrows. A caption appears only when it says something
 the screen and headline don't. Outcomes are concrete, and team decisions say
-"we". Short values in briefs and labels; no orphaned words.
+"we". Short values in briefs and labels; no orphaned words. Fix an orphan by
+rewriting the copy, never with CSS wrapping (`text-wrap: balance`, narrower
+measures), which breaks again as soon as the words or the width change.
 
 ## 7. Feel is part of the design
 
