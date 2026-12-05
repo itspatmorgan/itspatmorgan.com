@@ -9,10 +9,10 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Work", href: "/work" },
-    { label: "Design Studio", href: "/design-studio" },
     { label: "Writing", href: "/writing" },
     { label: "Studio feed", href: "/studio" },
     { label: "Community", href: "/community" },
+    { label: "Design Studio", href: "/design-studio" },
   ],
   social: {
     x: "https://x.com/itspatmorgan",
