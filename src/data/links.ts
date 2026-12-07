@@ -1,7 +1,7 @@
 // The links page (/links): where the LinkedIn and X bios point, and the page a new visitor lands on. A link-in-bio page, not a
 // second homepage: one phone-width column of sections, each led by at most one large image card with up to two smaller
 // links under it.
-// Design Studio leads. Writing and case studies come from their collections and media from src/data/media.ts; this file holds
+// Design Studio leads. Case studies come from their collection and media from src/data/media.ts; this file holds
 // the rest of the words, the pictures and the order.
 import { mediaFeatures } from "@/data/media";
 
@@ -60,6 +60,24 @@ export const watchAndListen = {
     row("https://maven.com/p/0e87f2/build-your-own-ai-design-sandbox"),
   ] satisfies LinkRow[],
 };
+
+// The two newest Unknown Arts essays, under the newsletter card. They link to unknownarts.com, where Patrick wants them read,
+// and show each essay's own cover from Substack, cropped square and saved small in public/images/unknown-arts/essays/.
+// Update these by hand when a new essay goes out; the site's Writing collection only holds some of them.
+export const essays: (Omit<LinkRow, "detail"> & { published: string })[] = [
+  {
+    label: "Design Studio is yours to try",
+    published: "2026-10-21",
+    href: "https://www.unknownarts.com/p/design-studio-is-yours-to-try",
+    image: "/images/unknown-arts/essays/design-studio-is-yours-to-try.webp",
+  },
+  {
+    label: "I set out to write a guide. I built a tool instead.",
+    published: "2026-10-11",
+    href: "https://www.unknownarts.com/p/i-set-out-to-write-a-guide-i-built",
+    image: "/images/unknown-arts/essays/i-set-out-to-write-a-guide-i-built.webp",
+  },
+];
 
 export const workCard: LinkCard = {
   label: "Work",

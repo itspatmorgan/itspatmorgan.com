@@ -7,20 +7,15 @@ import ContactLinks from "@/components/ContactLinks.astro";
 import NewsletterCard from "@/components/NewsletterCard.astro";
 import LinkCard from "@/components/LinkCard.astro";
 import LinkList from "@/components/LinkList.astro";
-import { linksPage, designStudio, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkRow } from "@/data/links";
+import { linksPage, designStudio, essays, watchAndListen, workCard, caseStudyOrder, moreRows, type LinkRow } from "@/data/links";
 import { getCollection } from "astro:content";
 
-const essayDate = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-// The two newest essays, under the Unknown Arts card.
-const essayRows: LinkRow[] = (await getCollection("writing", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
-  .slice(0, 2)
-  .map((post, i) => ({
-    label: post.data.title,
-    detail: i === 0 ? `Newest essay · ${essayDate(post.data.publishedDate)}` : essayDate(post.data.publishedDate),
-    href: `/writing/${post.id}`,
-    image: post.data.image ?? "/images/share/writing.jpg",
-  }));
+const essayDate = (date: string) => new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+// The two newest Unknown Arts essays, under the newsletter card, on unknownarts.com.
+const essayRows: LinkRow[] = essays.map(({ published, ...essay }, i) => ({
+  ...essay,
+  detail: i === 0 ? `Newest essay · ${essayDate(published)}` : essayDate(published),
+}));
 
 const projects = await getCollection("projects", ({ data }) => !data.draft);
 const caseStudyRows: LinkRow[] = caseStudyOrder.map((id) => {
