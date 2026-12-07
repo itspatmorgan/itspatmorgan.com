@@ -6,7 +6,7 @@ import agentGuide from "@/data/design-studio-agent.txt?raw";
 import { setupGuide, publishingGuide, agentHarnesses, installationPrompt, publishingPrompt } from "@/data/design-studio-setup";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/data/site-config";
-import { GithubIcon, UserIcon, Robot01Icon, ArrowUpRight01Icon, ArrowDown01Icon, ArrowRight01Icon, Copy01Icon } from "@hugeicons/core-free-icons";
+import { GithubIcon, StarIcon, UserIcon, Robot01Icon, ArrowUpRight01Icon, ArrowDown01Icon, ArrowRight01Icon, Copy01Icon } from "@hugeicons/core-free-icons";
 import Slide from "@/components/case-study/Slide.astro";
 import StudioHero from "@itspatmorgan/kit/design-studio/StudioHero";
 import StudioAsk from "@itspatmorgan/kit/design-studio/StudioAsk";
@@ -20,6 +20,29 @@ import "@itspatmorgan/kit/design-studio/linework.css";
 
 const repository = "https://github.com/itspatmorgan/design-studio";
 const liveDemo = "https://itspatmorgan.com/design-studio-demo/";
+
+// The repository's star count beside the header's GitHub link, read from GitHub when the site builds. CI passes its own
+// token (the unauthenticated limit is 60 requests an hour) and a daily deploy keeps the number fresh. If GitHub doesn't
+// answer, the link shows without a number rather than failing the build.
+async function repositoryStars(): Promise<number | null> {
+  try {
+    const token = process.env.GITHUB_TOKEN;
+    const response = await fetch(repository.replace("https://github.com/", "https://api.github.com/repos/"), {
+      headers: { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+    const { stargazers_count } = (await response.json()) as { stargazers_count: number };
+    return stargazers_count;
+  } catch (error) {
+    console.warn(`Design Studio star count unavailable: ${error instanceof Error ? error.message : error}`);
+    return null;
+  }
+}
+const stars = await repositoryStars();
+// "1.2k" past a thousand, as GitHub writes it.
+const starLabel = stars === null ? null : new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(stars).toLowerCase();
+const githubLabel = stars === null ? "View Design Studio on GitHub" : `View Design Studio on GitHub, ${stars.toLocaleString("en")} stars`;
 
 
 import StudioPress from "@/components/studio-case/StudioPress.astro";
@@ -52,9 +75,10 @@ const communityTools = [
         </span>
       </a>
       <div class="studio-header-controls ml-auto flex shrink-0 items-center gap-4 sm:gap-6">
-        <a href={repository} aria-label="View Design Studio on GitHub" title="View Design Studio on GitHub" class="studio-github inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+        <a href={repository} aria-label={githubLabel} title={githubLabel} class="studio-github inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
           <span aria-hidden="true"><Icon icon={GithubIcon} size={20} /></span>
           <span class="studio-control-label">GitHub</span>
+          {starLabel && <span class="studio-stars" aria-hidden="true"><Icon icon={StarIcon} size={14} />{starLabel}</span>}
         </a>
         <nav aria-label="Reading mode" class="relative isolate flex rounded-full border border-border p-1" data-studio-modes>
           <span class="mode-indicator" aria-hidden="true" data-mode-indicator></span>
@@ -302,6 +326,7 @@ const communityTools = [
   .studio-text-link:hover { color: var(--accent); }
   .studio-text-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
   .studio-mode-icon { display: none; }
+  .studio-stars { display: inline-flex; align-items: center; gap: 0.25rem; font-variant-numeric: tabular-nums; }
   .studio-mark { display: block; width: 2rem; height: 2rem; flex-shrink: 0; }
   @container studio-page (max-width: 39.999rem) {
     .studio-header { gap: 0.5rem; }
@@ -319,8 +344,9 @@ const communityTools = [
     .studio-header [data-studio-modes] { padding: 3px; }
     .studio-header .mode-indicator { top: 3px; bottom: 3px; }
     .studio-header .studio-mode-icon svg { width: 16px; height: 16px; }
-    .studio-github { width: 2.25rem; }
-    .studio-github svg { width: 18px; height: 18px; }
+    .studio-github { width: auto; min-width: 2.25rem; gap: 0.25rem; padding-inline: 0.25rem; }
+    .studio-github > span:first-child svg { width: 18px; height: 18px; }
+    .studio-stars svg { width: 12px; height: 12px; }
   }
   /* Below about 340px wide the header has no room for the badge; the brand stays on one line without it. */
   @container studio-page (max-width: 18rem) { .studio-beta { display: none; } }

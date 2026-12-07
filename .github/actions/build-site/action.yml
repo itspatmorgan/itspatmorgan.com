@@ -16,7 +16,10 @@ runs:
     # Production deploys don't wait on the checks workflow, so they audit here too.
     - shell: bash
       run: pnpm audit --audit-level=high
+    # The token lets the build read Design Studio's star count without the unauthenticated rate limit.
     - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: pnpm build
 
     - name: Select the latest passing Design Studio source

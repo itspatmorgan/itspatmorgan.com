@@ -3,6 +3,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Daily, so numbers read at build time (Design Studio's star count) stay current between pushes.
+  schedule:
+    - cron: '17 14 * * *'
   workflow_dispatch:
 
 permissions:
