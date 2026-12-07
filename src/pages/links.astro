@@ -11,11 +11,8 @@ import { linksPage, designStudio, essays, watchAndListen, workCard, caseStudyOrd
 import { getCollection } from "astro:content";
 
 const essayDate = (date: string) => new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-// The two newest Unknown Arts essays, under the newsletter card, on unknownarts.com.
-const essayRows: LinkRow[] = essays.map(({ published, ...essay }, i) => ({
-  ...essay,
-  detail: i === 0 ? `Newest essay · ${essayDate(published)}` : essayDate(published),
-}));
+// Two Unknown Arts essays, under the newsletter card, on unknownarts.com.
+const essayRows: LinkRow[] = essays.map(({ published, ...essay }) => ({ ...essay, detail: essayDate(published) }));
 
 const projects = await getCollection("projects", ({ data }) => !data.draft);
 const caseStudyRows: LinkRow[] = caseStudyOrder.map((id) => {

@@ -61,21 +61,20 @@ export const watchAndListen = {
   ] satisfies LinkRow[],
 };
 
-// The two newest Unknown Arts essays, under the newsletter card. They link to unknownarts.com, where Patrick wants them read,
+// Two Unknown Arts essays Patrick picked, under the newsletter card. They link to unknownarts.com, where he wants them read,
 // and show each essay's own cover from Substack, cropped square and saved small in public/images/unknown-arts/essays/.
-// Update these by hand when a new essay goes out; the site's Writing collection only holds some of them.
 export const essays: (Omit<LinkRow, "detail"> & { published: string })[] = [
   {
-    label: "Design Studio is yours to try",
-    published: "2026-10-21",
-    href: "https://www.unknownarts.com/p/design-studio-is-yours-to-try",
-    image: "/images/unknown-arts/essays/design-studio-is-yours-to-try.webp",
+    label: "Build a Design OS",
+    published: "2026-08-30",
+    href: "https://www.unknownarts.com/p/build-a-design-os",
+    image: "/images/unknown-arts/essays/build-a-design-os.webp",
   },
   {
-    label: "I set out to write a guide. I built a tool instead.",
-    published: "2026-10-11",
-    href: "https://www.unknownarts.com/p/i-set-out-to-write-a-guide-i-built",
-    image: "/images/unknown-arts/essays/i-set-out-to-write-a-guide-i-built.webp",
+    label: "How I Rebuilt My Portfolio With Claude Code",
+    published: "2026-05-24",
+    href: "https://www.unknownarts.com/p/how-i-rebuilt-my-portfolio-with-claude",
+    image: "/images/unknown-arts/essays/how-i-rebuilt-my-portfolio-with-claude.webp",
   },
 ];
 
