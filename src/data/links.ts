@@ -1,7 +1,7 @@
 // The links page (/links): where the LinkedIn and X bios point, and the page a new visitor lands on. A link-in-bio page, not a
 // second homepage: one phone-width column of sections, each led by at most one large image card with up to two smaller
 // links under it.
-// Design Studio leads. Writing and case studies come from their collections and media from src/data/media.ts; this file holds
+// Design Studio leads. Case studies come from their collection and media from src/data/media.ts; this file holds
 // the rest of the words, the pictures and the order.
 import { mediaFeatures } from "@/data/media";
 
@@ -61,6 +61,23 @@ export const watchAndListen = {
   ] satisfies LinkRow[],
 };
 
+// Two Unknown Arts essays Patrick picked, under the newsletter card. They link to unknownarts.com, where he wants them read,
+// and show each essay's own cover from Substack, cropped square and saved small in public/images/unknown-arts/essays/.
+export const essays: (Omit<LinkRow, "detail"> & { published: string })[] = [
+  {
+    label: "Build a Design OS",
+    published: "2026-08-30",
+    href: "https://www.unknownarts.com/p/build-a-design-os",
+    image: "/images/unknown-arts/essays/build-a-design-os.webp",
+  },
+  {
+    label: "How I Rebuilt My Portfolio With Claude Code",
+    published: "2026-05-24",
+    href: "https://www.unknownarts.com/p/how-i-rebuilt-my-portfolio-with-claude",
+    image: "/images/unknown-arts/essays/how-i-rebuilt-my-portfolio-with-claude.webp",
+  },
+];
+
 export const workCard: LinkCard = {
   label: "Work",
   detail: "Case studies from 14+ years of work",
@@ -72,8 +89,8 @@ export const workCard: LinkCard = {
 export const caseStudyOrder = ["sublime-agents", "query-language"];
 
 export const moreRows: LinkRow[] = [
-  { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },
   // Patrick's own Design Studio replaces the Lab as the home for experiments.
   { label: "Studio", detail: "My prototypes and experiments", href: "https://studio.itspatmorgan.com", image: "/images/studio-case/design-studio-mark.svg", focus: "mark" },
+  { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },
   { label: "Community", detail: "Writing, events, and community", href: "/community", image: "/images/share/community.jpg", focus: "right" },
 ];
