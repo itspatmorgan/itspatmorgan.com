@@ -5,7 +5,10 @@ automation stay safe. Checks and commands are in `AGENTS.md`.
 
 ## Build and hosting
 
-Pushes to `main` and manual dispatches trigger `.github/workflows/deploy.yml`.
+Pushes to `main`, manual dispatches and a daily schedule trigger
+`.github/workflows/deploy.yml`. The daily run refreshes numbers the build reads
+from GitHub: the /design-studio header's star count, fetched with the workflow's
+own token. If GitHub doesn't answer, the page builds without the number.
 Design Studio's `Publish demo` workflow also dispatches it after successful source
 checks. The Studio repository owns the `WEBSITE_DEPLOY_TOKEN` secret: a fine-grained
 token with Actions read/write access to this website repository only.
