@@ -89,8 +89,8 @@ export const workCard: LinkCard = {
 export const caseStudyOrder = ["sublime-agents", "query-language"];
 
 export const moreRows: LinkRow[] = [
-  { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },
   // Patrick's own Design Studio replaces the Lab as the home for experiments.
   { label: "Studio", detail: "My prototypes and experiments", href: "https://studio.itspatmorgan.com", image: "/images/studio-case/design-studio-mark.svg", focus: "mark" },
+  { label: "About", detail: "I've never been easy to put in a box.", href: "/about", image: "/images/share/about.jpg", focus: "right" },
   { label: "Community", detail: "Writing, events, and community", href: "/community", image: "/images/share/community.jpg", focus: "right" },
 ];
