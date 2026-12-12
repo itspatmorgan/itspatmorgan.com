@@ -19,6 +19,7 @@
     "./generative-art/generators/noise": "./src/generative-art/generators/noise.ts",
     "./generative-art/generators/voronoi": "./src/generative-art/generators/voronoi.ts",
     "./pattern-engine": "./src/pattern-engine/index.ts",
+    "./pattern-engine/PatternCanvas": "./src/pattern-engine/PatternCanvas.tsx",
     "./pattern-engine/*": "./src/pattern-engine/*.ts",
     "./*.css": "./src/*.css",
     "./*": "./src/*.tsx"
