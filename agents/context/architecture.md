@@ -48,7 +48,7 @@ The kit is an ordinary package, shaped the way we'd recommend any team ship shar
 - Kit code is React and TypeScript under strict settings (`verbatimModuleSyntax`, no unused locals or parameters),
   set in `packages/kit/tsconfig.json`. It ships its source, which both consumers compile with Vite. It imports only
   itself, React, Motion, Hugeicons and the fonts it declares, never `@/`. A `.ts` module needs its own line in the
-  kit's exports. The tests check all of this.
+  kit's exports, or a folder pattern such as `./pattern-engine/*`. The tests check all of this.
 - Each component imports the stylesheets it uses, by relative path, so a page never has to remember them. Tokens
   are plain CSS variables on `:root`, with dark values on `.dark`, in `tokens.css`, which the site's
   `global.css` imports.
@@ -63,6 +63,10 @@ The kit is an ordinary package, shaped the way we'd recommend any team ship shar
 - The generative art engine's core (`generative-art/themes.ts` and `generative-art/generators/`) stays free of the DOM
   and React and imports with `.ts` extensions, so Node scripts run it as is. Article art comes from this one engine,
   live on the page and as share images; never copy a generator.
+- The pattern engine (`pattern-engine/`) is the WebGL2 successor to it: every pattern draws with one GPU engine, has
+  a still and a motion, answers the pointer and can be set in ASCII. Read its
+  [README](../../packages/kit/src/pattern-engine/README.md) before adding a pattern; each one is measured before it
+  ships. Article art still comes from `generative-art/` until the theme mapping moves over.
 - Words stay in `src/content/`; Studio snapshots them separately.
 
 ## Routes

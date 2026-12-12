@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.0.0",
-  "description": "The pieces itspatmorgan.com and Patrick's Design Studio share: theme hooks, the case study scene player, the case study demos and the generative art engine.",
+  "description": "The pieces itspatmorgan.com and Patrick's Design Studio share: theme hooks, the case study scene player, the case study demos, the generative art engine and the WebGL pattern engine.",
   "exports": {
     "./hooks": "./src/hooks.ts",
     "./case-study/motion": "./src/case-study/motion.ts",
@@ -18,6 +18,9 @@
     "./generative-art/generators/isoline": "./src/generative-art/generators/isoline.ts",
     "./generative-art/generators/noise": "./src/generative-art/generators/noise.ts",
     "./generative-art/generators/voronoi": "./src/generative-art/generators/voronoi.ts",
+    "./pattern-engine": "./src/pattern-engine/index.ts",
+    "./pattern-engine/PatternCanvas": "./src/pattern-engine/PatternCanvas.tsx",
+    "./pattern-engine/*": "./src/pattern-engine/*.ts",
     "./*.css": "./src/*.css",
     "./*": "./src/*.tsx"
   },

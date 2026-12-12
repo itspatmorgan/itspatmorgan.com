@@ -26,7 +26,9 @@ test('kit code imports only itself and its declared packages', () => {
 test('every kit module can be imported by path', () => {
   const exports = Object.values(JSON.parse(readFileSync(path.join(kit, 'package.json'), 'utf8')).exports);
   const modules = readdirSync(path.join(kit, 'src'), { recursive: true }).filter(f => /\.ts$/.test(f) && !f.endsWith('.d.ts'));
-  for (const file of modules) assert.ok(exports.includes(`./src/${file}`), `add "./${file.replace(/\.ts$/, '')}" to the kit's exports: only .tsx files match "./*"`);
+  // a folder can export all its modules with one pattern, such as "./pattern-engine/*"
+  const covered = (target) => exports.some((e) => e === target || (e.includes('*') && new RegExp(`^${e.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.+')}$`).test(target)));
+  for (const file of modules) assert.ok(covered(`./src/${file}`), `add "./${file.replace(/\.ts$/, '')}" to the kit's exports: only .tsx files match "./*"`);
 });
 
 test("kit code type checks under its own strict settings", () => {
