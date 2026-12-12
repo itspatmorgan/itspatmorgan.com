@@ -14,9 +14,11 @@ interface Props {
   visual?: CollectionEntry<"writing">["data"]["visual"];
   image?: string;
   canonicalUrl?: string;
+  /** An archive copy: its back link returns to the archive list. */
+  archive?: boolean;
 }
 
-const { title, description, publishedDate, theme, visual, image, canonicalUrl } = Astro.props;
+const { title, description, publishedDate, theme, visual, image, canonicalUrl, archive = false } = Astro.props;
 
 function generatorLabel(type: string): string {
   return type.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
@@ -108,11 +110,11 @@ import { studioPages } from "@/data/studio-feed";
   <article class="mx-auto max-w-3xl px-6 py-16">
     {/* Back link */}
     <a
-      href="/writing"
+      href={archive ? "/writing/archive" : "/writing"}
       class="mb-8 inline-flex items-center gap-1 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
     >
       <Icon icon={ArrowLeft01Icon} size={16} class="h-4 w-4" />
-      Writing
+      {archive ? "Archive" : "Writing"}
     </a>
 
     {/* Header */}
@@ -170,5 +172,11 @@ import { studioPages } from "@/data/studio-feed";
     <div class="prose">
       <slot />
     </div>
+    {archive && canonicalUrl && (
+      <p class="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+        First published in
+        <a href={canonicalUrl} class="underline underline-offset-4 transition-colors hover:text-foreground">Unknown Arts</a>.
+      </p>
+    )}
   </article>
 </PageLayout>

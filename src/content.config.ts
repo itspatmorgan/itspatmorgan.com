@@ -114,6 +114,9 @@ const writing = defineCollection({
     image: z.string().optional(),
     canonicalUrl: z.url().optional(),
     draft: z.boolean().default(false),
+    // The rest of the Unknown Arts back catalogue: on the site, listed only on /writing/archive,
+    // never on the Writing page or the homepage. Text only, synced with `sync-writing --archive`.
+    archive: z.boolean().default(false),
   }),
 });
 

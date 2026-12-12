@@ -1,8 +1,10 @@
 # Publishing
 
-Writing on the site is a curated copy of selected Unknown Arts articles.
-Obsidian owns each article's body; the website owns its `theme`, `visual` and
-generated `image`. The `publish-article` skill runs the normal workflow.
+Writing on the site is a curated copy of selected Unknown Arts articles, plus
+a text-only archive of the rest. Obsidian owns each article's body; the website
+owns its `theme`, `visual` and generated `image`. The `publish-article` skill
+runs the normal workflow. Substack stays the official archive of every send, so
+every copy here keeps its `canonicalUrl` pointing at unknownarts.com.
 
 ## Writing sync
 
@@ -29,6 +31,29 @@ pnpm sync-writing -- --title "Article Title" --theme AI --with-art
 - Source notes can start with a blank line before the H1; the article's only
   H1 comes from `WritingLayout`.
 - Articles may have no `image`.
+
+## Archive
+
+The vault's `Newsletters/` folder holds one note per unique article; superseded
+sends sit in `Archive/Newsletters/` with `supersededBy`. Every note without
+`website: true` comes over as an archive copy:
+
+```bash
+node scripts/sync-writing.mjs --archive --dry-run
+node scripts/sync-writing.mjs --archive
+```
+
+- Archive copies carry `archive: true`. They're listed only on
+  `/writing/archive`, never on the Writing page or the homepage, and their back
+  link returns to the archive.
+- They're text only: images, captions and Substack embeds are dropped, so the
+  archive adds no image weight. Links to other issues are rewritten to their
+  site copy, through `supersededBy` for old sends.
+- An issue with no description borrows its opening sentence.
+- Existing files are kept unless `--overwrite` is given, and curated articles
+  are never replaced by an archive copy.
+- Promoting an archive article to Writing: set `website: true` in the vault,
+  delete its archive copy, then run the targeted sync.
 
 ## Editorial art
 

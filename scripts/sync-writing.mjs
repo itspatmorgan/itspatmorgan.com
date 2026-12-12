@@ -4,8 +4,11 @@
  * Run from the repo root:
  *   node scripts/sync-writing.mjs [--dry-run]
  *   node scripts/sync-writing.mjs --title "Article Title" --theme AI --with-art
+ *   node scripts/sync-writing.mjs --archive [--dry-run]
  *
- * Picks up published source files with 'website: true'.
+ * Picks up published source files with 'website: true'. With --archive it
+ * instead imports every other issue as a text-only archive copy
+ * ('archive: true'), never touching the curated articles.
  * Strips Obsidian-only fields (created, website), slugifies the title,
  * and writes to src/content/writing/<slug>.md.
  *
@@ -13,8 +16,8 @@
  * Fails loudly if required fields (title, description, publishedDate) are missing.
  */
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
-import { join, resolve } from 'path';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'fs';
+import { dirname, join, resolve } from 'path';
 import { spawnSync } from 'child_process';
 import YAML from 'yaml';
 
@@ -26,6 +29,7 @@ const TARGET = TARGET_TITLE || TARGET_SLUG;
 const THEME = CLI.options.theme;
 const WITH_ART = CLI.flags.has('with-art');
 const OVERWRITE = CLI.flags.has('overwrite');
+const ARCHIVE = CLI.flags.has('archive');
 
 if (CLI.flags.has('help')) {
   printHelp();
@@ -37,7 +41,12 @@ if (TARGET_TITLE && TARGET_SLUG) {
   process.exit(1);
 }
 
-if ((THEME || WITH_ART || OVERWRITE) && !TARGET) {
+if (ARCHIVE && (TARGET || THEME || WITH_ART)) {
+  console.error('--archive imports every non-website issue; it does not take --title, --slug, --theme or --with-art.');
+  process.exit(1);
+}
+
+if ((THEME || WITH_ART || OVERWRITE) && !TARGET && !ARCHIVE) {
   console.error('--theme, --with-art, and --overwrite are only supported with --title or --slug.');
   process.exit(1);
 }
@@ -109,6 +118,9 @@ Options:
   --theme <theme>     Assign the website writing theme during targeted sync.
   --with-art          Generate deterministic visual metadata and feature image for the target.
   --overwrite         Allow targeted sync to update an existing website article.
+  --archive           Import every issue without 'website: true' as a text-only
+                      archive copy (archive: true). Existing files are kept
+                      unless --overwrite is also given.
   --dry-run           Show what would change without writing files.
 
 Source configuration (shell or .env.local):
@@ -165,7 +177,7 @@ function slugify(title) {
 function serializeFrontmatter(fields) {
   const ORDER = [
     'title', 'description', 'publishedDate', 'categories', 'theme', 'tags',
-    'visual', 'image', 'canonicalUrl', 'draft',
+    'visual', 'image', 'canonicalUrl', 'draft', 'archive',
   ];
   const lines = [];
   // Known fields in order
@@ -229,6 +241,162 @@ function cleanBody(body) {
     .trim() + '\n';
 }
 
+// Old addresses of Unknown Arts issues, on every domain the newsletter has used.
+const ISSUE_LINK = /\]\(https?:\/\/(?:www\.)?(?:unknownarts\.com|unknownarts\.co|betterbydesign\.cc|itspatmorgan\.substack\.com)\/p\/([a-z0-9-]+)[^)\s]*\)/g;
+
+function issueSlug(url) {
+  return String(url ?? '').match(/\/p\/([a-z0-9-]+)/)?.[1] ?? null;
+}
+
+// Maps each issue's Substack slug to its slug on the site. Superseded sends in
+// the vault's Archive/Newsletters point at the version that replaced them.
+function buildIssueLinks() {
+  const links = new Map();
+  const titles = new Map();
+  for (const fileName of readdirSync(NEWSLETTERS_DIR).filter((f) => f.endsWith('.md'))) {
+    const parsed = parseFrontmatter(readFileSync(join(NEWSLETTERS_DIR, fileName), 'utf8'));
+    if (!parsed) continue;
+    const fields = parseYaml(parsed.raw);
+    if (!fields.title) continue;
+    titles.set(fields.title.trim(), slugify(fields.title));
+    const from = issueSlug(fields.canonicalUrl);
+    if (from) links.set(from, slugify(fields.title));
+  }
+  const archived = join(dirname(NEWSLETTERS_DIR), 'Archive', 'Newsletters');
+  if (existsSync(archived)) {
+    for (const fileName of readdirSync(archived).filter((f) => f.endsWith('.md'))) {
+      const parsed = parseFrontmatter(readFileSync(join(archived, fileName), 'utf8'));
+      if (!parsed) continue;
+      const fields = parseYaml(parsed.raw);
+      const from = issueSlug(fields.canonicalUrl);
+      const to = String(fields.supersededBy ?? '').replace(/^\[\[|\]\]$/g, '').trim();
+      if (from && titles.has(to) && !links.has(from)) links.set(from, titles.get(to));
+    }
+  }
+  return links;
+}
+
+// The archive is text only: images, their captions and Substack's embeds go.
+function cleanArchiveBody(body, issueLinks) {
+  return body
+    // Substack post embeds: a link whose text is a blank-line-wrapped excerpt
+    .replace(/^\[\n\n[\s\S]*?\n\n\]\([^)]*\)(\[[^\]]*\]\([^)]*\))?\n?/gm, '')
+    // Linked images, then plain images
+    .replace(/^\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\n?/gm, '')
+    .replace(/^[ \t]*!\[[^\]]*\]\([^)]*\)\n?/gm, '')
+    // Video embeds become a plain link, so no player loads; Substack's audio and blob videos go
+    .replace(/<iframe[^>]*src="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]+)[^"]*"[^>]*>\s*(?:<\/iframe>)?/g,
+      (_, id) => `[Watch on YouTube](https://www.youtube.com/watch?v=${id})`)
+    .replace(/<iframe[^>]*src="https:\/\/player\.vimeo\.com\/video\/(\d+)[^"]*"[^>]*>\s*(?:<\/iframe>)?/g,
+      (_, id) => `[Watch on Vimeo](https://vimeo.com/${id})`)
+    .replace(/<(audio|video)\b[^>]*>[\s\S]*?<\/\1>\n?/g, '')
+    // Captions of the dropped images, and leftovers of tweet embeds
+    .replace(/^(Made (with|by me with|by the author with) Midjourney\.?|View on X\/Twitter)\s*\n?/gm, '')
+    // Subscribe asks, and the headings Substack's related-post embeds leave behind
+    .replace(/^\*{1,3}If you (got|found) (a little|some) value (from|in) this post, consider subscribing[^\n]*\n?/gm, '')
+    .replace(/^\*{1,3}Follow me on \[X\][^\n]*\n?/gm, '')
+    .replace(/^\s*Get essays every Sunday[^\n]*\n?/gm, '')
+    .replace(/^\*{1,3}Enjoyed this? Share it with a friend\.\*{1,3}\s*\n?/gm, '')
+    .replace(/^#{2,4} (Recent|Recently|Related|Similar)\b[^\n]*\]\([^)]*\)\s*$\n?/gim, '')
+    // Old availability lines (the site never says "hire me")
+    .replace(/^> \*Interested in working together\?[^\n]*\n?/gm, '')
+    // Links to other issues point at their site copy
+    .replace(ISSUE_LINK, (match, slug) => (issueLinks.has(slug) ? `](/writing/${issueLinks.get(slug)})` : match))
+    .replace(/\n{3,}/g, '\n\n')
+    // Dividers left with nothing between them, or nothing after them
+    .replace(/^---\n\n(?=---$)/gm, '')
+    .replace(/(\n+---\s*)+$/, '')
+    .trim() + '\n';
+}
+
+let issueLinks = null;
+
+// Archive images. The header art and banners are left out; images inside the story come over,
+// as compressed WebP beside the article, sized to the reading column at 2x. One that can't be
+// fetched is dropped and listed at the end.
+const ARCHIVE_IMAGE = /(?:\[)?!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)(?:\]\([^)]*\))?/g;
+const IMAGE_WIDTH = 1440;
+const archiveImages = new Map();
+const missingImages = [];
+
+function originalImageUrl(url) {
+  const nested = url.match(/https%3A%2F%2F[^/\s)]+$/);
+  return nested ? decodeURIComponent(nested[0]) : url;
+}
+
+function storyImages(body) {
+  const found = [];
+  for (const match of body.matchAll(ARCHIVE_IMAGE)) {
+    const url = originalImageUrl(match[2]);
+    const dims = url.match(/_(\d+)x(\d+)\.\w+$/);
+    const header = found.length === 0 && match.index < 400 && !body.slice(0, match.index).includes('\n## ');
+    const banner = dims && Number(dims[1]) / Number(dims[2]) > 4;
+    found.push({ match: match[0], alt: match[1], url, story: !header && !banner });
+  }
+  return found;
+}
+
+async function fetchArchiveImage(url, slug) {
+  const name = (url.match(/images\/([0-9a-f]{8})/)?.[1] ?? Buffer.from(url).toString('base64url').slice(-12)) + '.webp';
+  const dir = resolve('public/images/writing', slug);
+  const file = join(dir, name);
+  const sharp = (await import('sharp')).default;
+  if (!existsSync(file)) {
+    if (DRY_RUN) return { src: `/images/writing/${slug}/${name}`, width: 0, height: 0 };
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const input = Buffer.from(await response.arrayBuffer());
+    mkdirSync(dir, { recursive: true });
+    await sharp(input).rotate().resize({ width: IMAGE_WIDTH, withoutEnlargement: true }).webp({ quality: 75 }).toFile(file);
+  }
+  const { width, height } = await sharp(file).metadata();
+  return { src: `/images/writing/${slug}/${name}`, width, height };
+}
+
+async function prepareArchiveImages(files) {
+  for (const { filePath } of files) {
+    const parsed = parseFrontmatter(readFileSync(filePath, 'utf8'));
+    if (!parsed) continue;
+    const fields = parseYaml(parsed.raw);
+    if (!fields.title || fields.website === true || fields.website === 'true') continue;
+    const slug = slugify(fields.title);
+    for (const image of storyImages(parsed.body)) {
+      if (!image.story || archiveImages.has(image.url)) continue;
+      try {
+        archiveImages.set(image.url, await fetchArchiveImage(image.url, slug));
+      } catch (err) {
+        archiveImages.set(image.url, null);
+        missingImages.push(`${slug}: ${image.url} (${err.message})`);
+      }
+    }
+  }
+}
+
+function escapeAttr(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+// Story images become local <img> tags with their size, so the page doesn't shift as they load.
+function placeArchiveImages(body) {
+  let out = body;
+  for (const image of storyImages(body)) {
+    const local = image.story ? archiveImages.get(image.url) : null;
+    const tag = local
+      ? `<img src="${local.src}" alt="${escapeAttr(image.alt)}" width="${local.width}" height="${local.height}" loading="lazy" decoding="async" />`
+      : '';
+    out = out.replace(image.match, tag);
+  }
+  return out;
+}
+
+// The first sentence of the first plain paragraph, for issues that never had a description.
+function openingSentence(body) {
+  const paragraph = body.split(/\n{2,}/).find((block) => /^[A-Za-z0-9"“‘']/.test(block.trim())) ?? '';
+  const plain = paragraph.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+  const sentence = plain.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? plain;
+  return sentence.length <= 160 ? sentence : `${sentence.slice(0, 157).replace(/\s+\S*$/, '')}…`;
+}
+
 function syncFile(filePath, fileName) {
   const content = readFileSync(filePath, 'utf8');
   const parsed = parseFrontmatter(content);
@@ -236,10 +404,13 @@ function syncFile(filePath, fileName) {
 
   const fields = parseYaml(parsed.raw);
   const websiteVal = fields.website;
-  if (websiteVal !== 'true' && websiteVal !== true) return null;
+  const isWebsite = websiteVal === 'true' || websiteVal === true;
+  if (!ARCHIVE && !isWebsite) return null;
+  if (ARCHIVE && (fields.draft === true || fields.draft === 'true')) return null;
 
   // Validate required fields
-  const missing = REQUIRED.filter(k => !fields[k] || fields[k] === '');
+  // An archive copy without a description borrows its opening sentence (below).
+  const missing = REQUIRED.filter(k => !(ARCHIVE && k === 'description') && (!fields[k] || fields[k] === ''));
   if (missing.length > 0) {
     console.error(`  ERROR: ${fileName} — missing required fields: ${missing.join(', ')}`);
     errors++;
@@ -258,13 +429,32 @@ function syncFile(filePath, fileName) {
   const outPath = join(OUTPUT_DIR, `${slug}.md`);
   const existingFields = readExistingFields(outPath);
 
+  // The vault's own image field is Substack's header art, which the archive leaves out.
+  if (ARCHIVE) delete fields.image;
   for (const key of WEBSITE_OWNED) {
     if (existingFields[key] !== undefined) fields[key] = existingFields[key];
   }
   if (THEME) fields.theme = THEME;
 
+  if (ARCHIVE) {
+    // Curated articles are never replaced by an archive copy.
+    if (existsSync(outPath) && !existingFields.archive) {
+      skipped++;
+      return null;
+    }
+    fields.archive = true;
+    if (fields.canonicalUrl) fields.canonicalUrl = String(fields.canonicalUrl).replace('://www.unknownarts.co/', '://www.unknownarts.com/');
+  }
+
+  let body = cleanBody(ARCHIVE ? placeArchiveImages(parsed.body) : parsed.body);
+  if (ARCHIVE) body = cleanArchiveBody(body, issueLinks ??= buildIssueLinks());
+  if (ARCHIVE && !fields.description) fields.description = openingSentence(body);
+  // Substack subtitles often open the body as a heading that repeats the description.
+  if (ARCHIVE && fields.description) {
+    const lead = body.match(/^#{1,6}\s+(.+)\n+/);
+    if (lead && lead[1].trim() === String(fields.description).trim()) body = body.slice(lead[0].length);
+  }
   const newFrontmatter = serializeFrontmatter(fields);
-  const body = cleanBody(parsed.body);
   const newContent = `---\n${newFrontmatter}\n---\n${body}`;
   const outputExists = existsSync(outPath);
 
@@ -273,7 +463,11 @@ function syncFile(filePath, fileName) {
     return slug;
   }
 
-  if (TARGET && outputExists && !OVERWRITE) {
+  if ((TARGET || ARCHIVE) && outputExists && !OVERWRITE) {
+    if (ARCHIVE) {
+      skipped++;
+      return slug;
+    }
     console.error(`  ERROR: ${fileName} — ${slug}.md already exists. Re-run with --overwrite to update it.`);
     errors++;
     return null;
@@ -367,6 +561,8 @@ const files = readdirSync(NEWSLETTERS_DIR).filter(f => f.endsWith('.md'));
 const targetFiles = findTargetFiles(files);
 console.log(`Scanning ${targetFiles.length} newsletter${targetFiles.length === 1 ? '' : 's'}${TARGET ? ' (targeted)' : ''}${DRY_RUN ? ' (dry run)' : ''}...\n`);
 
+if (ARCHIVE) await prepareArchiveImages(targetFiles);
+
 for (const file of targetFiles) {
   try {
     const slug = syncFile(file.filePath, file.fileName);
@@ -379,5 +575,9 @@ for (const file of targetFiles) {
 
 generateArtForTarget(syncedSlug);
 
+if (missingImages.length > 0) {
+  console.log(`\n${missingImages.length} story image${missingImages.length === 1 ? '' : 's'} couldn't be fetched and were left out:`);
+  for (const line of missingImages) console.log(`  ${line}`);
+}
 console.log(`\nDone. ${synced} synced, ${skipped} unchanged, ${errors} errors.`);
 if (errors > 0) process.exit(1);

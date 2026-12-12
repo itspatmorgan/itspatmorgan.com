@@ -5,7 +5,7 @@ import ArticleListItem from "@/components/ArticleListItem.astro";
 import { siteConfig } from "@/data/site-config";
 import { getCollection } from "astro:content";
 
-const posts = (await getCollection("writing", ({ data }) => !data.draft))
+const posts = (await getCollection("writing", ({ data }) => !data.draft && !data.archive))
   .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
 const themeCounts = posts.reduce((counts, post) => {
   if (!post.data.theme) return counts;
@@ -26,13 +26,17 @@ const filterThemes = [
   <PageHeader data-writing-hero>
     <Fragment slot="title">Writing</Fragment>
     <Fragment slot="lead">
-      A sample of articles focused on AI, design, and systems thinking. Subscribe to
+      A sample of articles focused on AI, design, and systems thinking. Browse
+      <a
+        href="/writing/archive"
+        class="text-foreground underline underline-offset-4 transition-colors hover:text-accent"
+      >the archive</a> for everything since 2022, or subscribe to
       <a
         href={siteConfig.social.newsletter}
         target="_blank"
         rel="noopener noreferrer"
         class="text-foreground underline underline-offset-4 transition-colors hover:text-accent"
-      >Unknown Arts</a> for my entire catalog of 200+ articles.
+      >Unknown Arts</a> for new issues.
     </Fragment>
     {filterThemes.length > 0 && (
       <div

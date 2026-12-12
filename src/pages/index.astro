@@ -17,7 +17,7 @@ import { getCollection } from "astro:content";
 const allProjects = await getCollection("projects", ({ data }) => !data.draft);
 // The homepage's writing list drops a title's closing aside, like "(And That's Okay)", so each title fits on one line.
 const shortTitle = (title: string) => title.replace(/\s*\([^)]*\)$/, "");
-const writingPosts = (await getCollection("writing", ({ data }) => !data.draft))
+const writingPosts = (await getCollection("writing", ({ data }) => !data.draft && !data.archive))
   .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
 const professionalProjects = allProjects
   .filter((p) => p.data.type === "professional")
