@@ -24,6 +24,7 @@ visual:
 image: /images/writing/when-work-stopped-being-a-place/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/when-work-stopped-being-a-place"
 draft: false
+featured: true
 ---
 I’ve worked remotely for years now, and in many ways, it suits me. I can design my days, live where I want, travel when I need to, avoid LA traffic… All great things.
 

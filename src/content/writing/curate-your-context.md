@@ -26,6 +26,7 @@ visual:
 image: /images/writing/curate-your-context/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/context-is-your-creative-leverage"
 draft: false
+featured: true
 ---
 Your AI is only as good as the context you give it.
 

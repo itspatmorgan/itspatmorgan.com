@@ -24,6 +24,7 @@ visual:
 image: /images/writing/50-principles-of-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/50-principles-of-unknown-arts"
 draft: false
+featured: true
 ---
 I've been quiet the past couple of weeks as [I started a new job](https://www.unknownarts.com/p/the-end-of-my-sabbatical-and-whats), and honestly, it's given me some much-needed space to reflect. During this pause, I found myself thinking about the threads that run through my work on Unknown Arts.
 

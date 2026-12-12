@@ -24,6 +24,7 @@ visual:
 image: /images/writing/be-a-skill-surfer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/skill-surfer"
 draft: false
+featured: true
 ---
 Creative career paths aren’t linear.
 

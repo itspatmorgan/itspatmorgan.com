@@ -24,6 +24,7 @@ visual:
 image: /images/writing/24-things-i-know-after-10-years-in-tech-i-wish-i-d-known-in-year-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/24-things-i-know-after-10-years-in"
 draft: false
+featured: true
 ---
 
 Two years ago, I took a leap of faith and published my first article online.

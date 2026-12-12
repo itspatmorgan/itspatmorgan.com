@@ -14,9 +14,11 @@ interface Props {
   visual?: CollectionEntry<"writing">["data"]["visual"];
   image?: string;
   canonicalUrl?: string;
+  crossPost?: CollectionEntry<"writing">["data"]["crossPost"];
 }
 
-const { title, description, publishedDate, theme, visual, image, canonicalUrl } = Astro.props;
+const { title, description, publishedDate, theme, visual, image, canonicalUrl, crossPost } = Astro.props;
+const linkClass = "underline underline-offset-4 transition-colors hover:text-foreground";
 
 function generatorLabel(type: string): string {
   return type.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
@@ -170,5 +172,16 @@ import { studioPages } from "@/data/studio-feed";
     <div class="prose">
       <slot />
     </div>
+    {crossPost ? (
+      <p class="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+        First published in <a href={crossPost.url} class={linkClass}>{crossPost.publication}</a>, {crossPost.author}'s
+        newsletter, and cross-posted to
+        <a href={crossPost.unknownArtsUrl ?? "https://www.unknownarts.com"} class={linkClass}>Unknown Arts</a>.
+      </p>
+    ) : canonicalUrl && (
+      <p class="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+        First published in <a href={canonicalUrl} class={linkClass}>Unknown Arts</a>.
+      </p>
+    )}
   </article>
 </PageLayout>

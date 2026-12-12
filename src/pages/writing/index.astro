@@ -7,18 +7,12 @@ import { getCollection } from "astro:content";
 
 const posts = (await getCollection("writing", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
-const themeCounts = posts.reduce((counts, post) => {
-  if (!post.data.theme) return counts;
-  counts.set(post.data.theme, (counts.get(post.data.theme) ?? 0) + 1);
-  return counts;
-}, new Map<string, number>());
-const filterThemes = [
-  "AI",
-  "Design",
-  "Systems Thinking",
-  "Creative Practice",
-  "Career",
-].filter((theme) => themeCounts.has(theme));
+// Ways into the full list. Themes are only set on the featured articles so far, so they wait until
+// the whole back catalogue has collections of its own.
+const filters = [
+  { id: "all", label: "All", count: posts.length },
+  { id: "featured", label: "Featured", count: posts.filter((post) => post.data.featured).length },
+];
 ---
 
 <PageLayout title="Writing — Patrick Morgan" description="A sample of articles on AI, design, and systems thinking from my newsletter, Unknown Arts." image="/images/share/writing.jpg">
@@ -26,39 +20,26 @@ const filterThemes = [
   <PageHeader data-writing-hero>
     <Fragment slot="title">Writing</Fragment>
     <Fragment slot="lead">
-      A sample of articles focused on AI, design, and systems thinking. Subscribe to
+      Every article from my newsletter since 2022, on AI, design, and systems thinking. Subscribe to
       <a
         href={siteConfig.social.newsletter}
         target="_blank"
         rel="noopener noreferrer"
         class="text-foreground underline underline-offset-4 transition-colors hover:text-accent"
-      >Unknown Arts</a> for my entire catalog of 200+ articles.
+      >Unknown Arts</a> for new ones.
     </Fragment>
-    {filterThemes.length > 0 && (
-      <div
-        class="mt-8 flex flex-wrap gap-2"
-        aria-label="Filter articles by theme"
-      >
+    <div class="mt-8 flex flex-wrap gap-2" aria-label="Filter articles">
+      {filters.map((filter, index) => (
         <button
           type="button"
           class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-          data-theme-filter="all"
-          aria-pressed="true"
+          data-writing-filter={filter.id}
+          aria-pressed={index === 0 ? "true" : "false"}
         >
-          All <span class="text-muted-foreground/70">{posts.length}</span>
+          {filter.label} <span class="text-muted-foreground/70">{filter.count}</span>
         </button>
-        {filterThemes.map((theme) => (
-          <button
-            type="button"
-            class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-            data-theme-filter={theme}
-            aria-pressed="false"
-          >
-            {theme} <span class="text-muted-foreground/70">{themeCounts.get(theme)}</span>
-          </button>
-        ))}
-      </div>
-    )}
+      ))}
+    </div>
   </PageHeader>
 
   {/* Articles */}
@@ -71,6 +52,7 @@ const filterThemes = [
           description={post.data.description}
           publishedDate={post.data.publishedDate}
           theme={post.data.theme}
+          featured={post.data.featured}
         />
       ))}
     </div>
@@ -79,7 +61,7 @@ const filterThemes = [
 
 <script>
   function init() {
-    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-filter]");
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-writing-filter]");
     const articles = document.querySelectorAll<HTMLElement>("[data-article-item]");
 
     function setActiveButton(activeButton: HTMLButtonElement) {
@@ -91,10 +73,10 @@ const filterThemes = [
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const filter = button.dataset.themeFilter;
+        const filter = button.dataset.writingFilter;
         setActiveButton(button);
         articles.forEach((article) => {
-          article.hidden = Boolean(filter && filter !== "all" && article.dataset.theme !== filter);
+          article.hidden = filter === "featured" && article.dataset.featured !== "true";
         });
       });
     });

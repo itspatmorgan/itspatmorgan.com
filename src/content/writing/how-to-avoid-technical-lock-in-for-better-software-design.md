@@ -30,6 +30,7 @@ visual:
 image: /images/writing/how-to-avoid-technical-lock-in-for-better-software-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-subtle-art-of-keeping-your-options"
 draft: false
+featured: true
 ---
 ## Introducing “Lock-in”
 

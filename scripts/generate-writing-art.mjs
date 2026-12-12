@@ -164,10 +164,48 @@ function deriveVisual(fields, slug) {
   const visual = structuredClone(defaults.visual);
   visual.theme = theme;
   visual.generator.seed = ((slugSeed(slug) + defaults.seedOffset - 1) % 999) + 1;
+  varySettings(visual.generator, slug);
+  if (visual.generator.type === 'strange-attractor') visual.generator.seed = fullAttractorSeed(visual.generator.seed);
   return {
     version: 1,
     ...visual,
   };
+}
+
+// Each article's own settings inside its theme's ranges, so articles on one topic
+// read as siblings rather than copies. Deterministic: the same slug always draws the same art.
+const settingRanges = {
+  'flow-field': { density: [100, 220], steps: [60, 140], scale: [180, 480], curl: [10, 60], strokeWidth: [0.7, 1.3, 0.1] },
+  isoline: { levels: [8, 18], scale: [220, 520], strokeWidth: [0.7, 1.0, 0.1] },
+  voronoi: { count: [30, 120], jitter: [30, 90], strokeWidth: [0.5, 0.8, 0.1] },
+  'dot-grid': { spacing: [16, 30], scale: [200, 420], dotSize: [50, 90] },
+};
+
+// Some attractor seeds collapse to a few dots or one thin curve. Step to the next seed
+// until the shape covers enough of the canvas to read as a picture.
+function fullAttractorSeed(seed) {
+  for (let candidate = seed, tries = 0; tries < 50; candidate = (candidate % 999) + 1, tries++) {
+    const { density } = attractorDensity(generateAttractor({ seed: candidate }));
+    let lit = 0;
+    for (const value of density) if (value > 0) lit++;
+    if (lit / (W * H) >= 0.06) return candidate;
+  }
+  return seed;
+}
+
+function varySettings(generator, slug) {
+  const ranges = settingRanges[generator.type];
+  if (!ranges) return;
+  let state = slugSeed(`${slug}:settings`) * 2654435761;
+  const next = () => {
+    state = Math.imul(state ^ (state >>> 15), 2246822519) + 0x9e3779b9;
+    return ((state >>> 0) % 10000) / 10000;
+  };
+  for (const [key, [min, max, step = 1]] of Object.entries(ranges)) {
+    const value = min + next() * (max - min);
+    generator[key] = Math.round(value / step) * step;
+    if (step < 1) generator[key] = Number(generator[key].toFixed(2));
+  }
 }
 
 function generatedImagePath(slug) {

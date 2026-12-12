@@ -22,6 +22,7 @@ visual:
 image: /images/writing/10-heuristics-to-simplify-design-decision-making/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-heuristics-to-simplify-design-d17"
 draft: false
+featured: true
 ---
 
 I designed a lot of software from scratch in the last decade.

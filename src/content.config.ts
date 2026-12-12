@@ -113,7 +113,20 @@ const writing = defineCollection({
     visual: writingVisual.optional(),
     image: z.string().optional(),
     canonicalUrl: z.url().optional(),
+    // A piece first published in someone else's newsletter (an interview) and cross-posted to
+    // Unknown Arts. Its canonicalUrl is the original.
+    crossPost: z
+      .object({
+        publication: z.string(),
+        author: z.string(),
+        url: z.url(),
+        unknownArtsUrl: z.url().optional(),
+      })
+      .optional(),
     draft: z.boolean().default(false),
+    // Hand-picked articles, the homepage's entry point into the writing. Every article is on the
+    // Writing page; the rest of the back catalogue comes in with `sync-writing --archive`.
+    featured: z.boolean().default(false),
   }),
 });
 

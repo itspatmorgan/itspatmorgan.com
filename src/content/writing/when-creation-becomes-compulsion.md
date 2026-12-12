@@ -24,6 +24,7 @@ visual:
 image: /images/writing/when-creation-becomes-compulsion/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/when-creation-becomes-compulsion"
 draft: false
+featured: true
 ---
 For most of my life, I’ve created things.
 

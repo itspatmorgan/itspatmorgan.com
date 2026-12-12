@@ -30,6 +30,7 @@ visual:
 image: /images/writing/turn-your-portfolio-into-a-laboratory/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/turn-your-portfolio-into-a-laboratory"
 draft: false
+featured: true
 ---
 > We shape our tools, and thereafter our tools shape us.
 > — John Culkin
