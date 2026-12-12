@@ -30,7 +30,8 @@ void main() { o = vec4(vWeight, 0.0, 0.0, 1.0); }`);
       gl.bindVertexArray(vao);
       gl.drawArrays(primitive === 'points' ? gl.POINTS : gl.LINE_STRIP, 0, count);
       gl.bindVertexArray(null);
-      density.end(frame, exposure, curve);
+      // Small canvases pack more of the curve into each pixel, so they expose less to keep the same tones.
+      density.end(frame, exposure * Math.min(1, ctx.scale), curve);
     },
     dispose() {
       density.dispose();
@@ -93,7 +94,8 @@ export const attractor: Pattern = {
   stillAt: 0,
   create(ctx) {
     const params = cliffordParams(ctx.seed), bounds = cliffordBounds(params);
-    const count = 300_000;
+    // enough points for a smooth exposure; each iterates 30 times, so the cost stays small on phone GPUs
+    const count = 200_000;
     const index = new Float32Array(count).map((_, i) => i);
     const lens = follower(0);
     const lensY = follower(0);
@@ -106,7 +108,7 @@ float hash(uint n) { n = n * 747796405u + 2891336453u + uint(uSeed) * 2654435769
 void main() {
   vec2 q = vec2(hash(uint(aIndex) * 2u), hash(uint(aIndex) * 2u + 1u)) * 4.0 - 2.0;
   float a = uParams.x, b = uParams.y, c = uParams.z, d = uParams.w;
-  for (int i = 0; i < 40; i++) q = vec2(sin(a * q.y) + c * cos(a * q.x), sin(b * q.x) + d * cos(b * q.y));
+  for (int i = 0; i < 30; i++) q = vec2(sin(a * q.y) + c * cos(a * q.x), sin(b * q.x) + d * cos(b * q.y));
   vec2 size = uBounds.zw - uBounds.xy;
   float fit = min(uArt.x * 0.86 / size.x, uArt.y * 0.86 / size.y);
   vec2 art = uArt * 0.5 + (q - (uBounds.xy + uBounds.zw) * 0.5) * fit;
