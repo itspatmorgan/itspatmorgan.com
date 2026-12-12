@@ -30,7 +30,8 @@ void main() { o = vec4(vWeight, 0.0, 0.0, 1.0); }`);
       gl.bindVertexArray(vao);
       gl.drawArrays(primitive === 'points' ? gl.POINTS : gl.LINE_STRIP, 0, count);
       gl.bindVertexArray(null);
-      density.end(frame, exposure, curve);
+      // Small canvases pack more of the curve into each pixel, so they expose less to keep the same tones.
+      density.end(frame, exposure * Math.min(1, ctx.scale), curve);
     },
     dispose() {
       density.dispose();
@@ -122,8 +123,7 @@ void main() {
         const px = lens(ptr.active ? (ptr.x / ctx.width - 0.5) * 0.12 : 0, frame.still);
         const py = lensY(ptr.active ? (ptr.y / ctx.height - 0.5) * 0.12 : 0, frame.still);
         const [a, b, c, dd] = params;
-        // Small canvases pack more points into each pixel, so they expose less to keep the same tones.
-        d.draw(frame, ((0.5 * ctx.width * ctx.height) / count) * Math.min(1, ctx.scale), (p) => {
+        d.draw(frame, (0.5 * ctx.width * ctx.height) / count, (p) => {
           ctx.gl.uniform4f(p.u.uParams, a + 0.045 * Math.sin(t * 0.11) + px, b - 0.045 * Math.sin(t * 0.11 + 1.3) + py, c, dd);
           ctx.gl.uniform4f(p.u.uBounds, bounds[0], bounds[1], bounds[2], bounds[3]);
         }, 0.55);
