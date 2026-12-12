@@ -17,7 +17,7 @@
  */
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'fs';
-import { dirname, join, resolve } from 'path';
+import { basename, dirname, join, resolve } from 'path';
 import { spawnSync } from 'child_process';
 import YAML from 'yaml';
 
@@ -312,8 +312,10 @@ let issueLinks = null;
 
 // Archive images. The header art and banners are left out; images inside the story come over,
 // as compressed WebP beside the article, sized to the reading column at 2x. One that can't be
-// fetched is dropped and listed at the end.
-const ARCHIVE_IMAGE = /(?:\[)?!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)(?:\]\([^)]*\))?/g;
+// fetched is dropped and listed at the end. Images saved in the vault's Attachments folder
+// were placed there on purpose, so they always come over.
+const ARCHIVE_IMAGE = /(?:\[)?!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\.\.\/Attachments\/[^)\s]+)\)(?:\]\([^)]*\))?/g;
+const isVaultImage = (url) => url.startsWith('../Attachments/');
 const IMAGE_WIDTH = 1440;
 const archiveImages = new Map();
 const missingImages = [];
@@ -330,21 +332,30 @@ function storyImages(body) {
     const dims = url.match(/_(\d+)x(\d+)\.\w+$/);
     const header = found.length === 0 && match.index < 400 && !body.slice(0, match.index).includes('\n## ');
     const banner = dims && Number(dims[1]) / Number(dims[2]) > 4;
-    found.push({ match: match[0], alt: match[1], url, story: !header && !banner });
+    found.push({ match: match[0], alt: match[1], url, story: isVaultImage(url) || (!header && !banner) });
   }
   return found;
 }
 
 async function fetchArchiveImage(url, slug) {
-  const name = (url.match(/images\/([0-9a-f]{8})/)?.[1] ?? Buffer.from(url).toString('base64url').slice(-12)) + '.webp';
+  const name = isVaultImage(url)
+    ? `${basename(url).replace(/\.\w+$/, '')}.webp`
+    : (url.match(/images\/([0-9a-f]{8})/)?.[1] ?? Buffer.from(url).toString('base64url').slice(-12)) + '.webp';
   const dir = resolve('public/images/writing', slug);
   const file = join(dir, name);
   const sharp = (await import('sharp')).default;
   if (!existsSync(file)) {
     if (DRY_RUN) throw new Error('not downloaded in a dry run');
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const input = Buffer.from(await response.arrayBuffer());
+    let input;
+    if (isVaultImage(url)) {
+      const source = resolve(NEWSLETTERS_DIR, decodeURIComponent(url));
+      if (!existsSync(source)) throw new Error('not in the vault');
+      input = readFileSync(source);
+    } else {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      input = Buffer.from(await response.arrayBuffer());
+    }
     mkdirSync(dir, { recursive: true });
     await sharp(input).rotate().resize({ width: IMAGE_WIDTH, withoutEnlargement: true }).webp({ quality: 75 }).toFile(file);
   }

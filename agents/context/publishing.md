@@ -83,3 +83,13 @@ Keep the visual schema stable before adding new variants.
 Use `theme` for broad reader-facing groups (AI, Design, Systems Thinking,
 Creative Practice, Career) and `tags` for finer metadata. Frontmatter is in
 `content.md`.
+
+## Cross-posts
+
+An interview first published in someone else's newsletter and cross-posted to
+Unknown Arts carries `crossPost` (publication, author, original `url`,
+`unknownArtsUrl`) in the vault, and its `canonicalUrl` is the original. Its
+description says it's an interview and with whom, so the Writing index shows
+it; the article ends with "First published in <publication>, <author>'s
+newsletter, and cross-posted to Unknown Arts." Trim the host's own promotions
+(events, courses, sign-offs) from the body in the vault.

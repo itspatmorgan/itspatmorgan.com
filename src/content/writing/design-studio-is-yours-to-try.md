@@ -26,6 +26,8 @@ canonicalUrl: "https://www.unknownarts.com/p/design-studio-is-yours-to-try"
 draft: false
 project: Design Studio
 ---
+<img src="/images/writing/design-studio-is-yours-to-try/design-studio-newsletter-hero.webp" alt="Design Studio. Design with intent. Build with an agent. A prototype sandbox for designers and product managers who build." width="1200" height="630" loading="lazy" decoding="async" />
+
 Hello friend,
 
 Today I'm releasing **[Design Studio](https://itspatmorgan.com/design-studio/): an open-source prototype sandbox for designers and product managers who build with AI.** It brings code prototypes, design systems, and product context together into an environment you can make your own.
@@ -52,8 +54,10 @@ You'll work with the coding agent you already use, like Codex, Claude Code, or C
 
 Three ideas sit at the center. **Systems** hold your libraries, components, visual styles, product knowledge, and guidance. **Prototypes** are the explorations you build with them. **Modules** add capabilities as your needs grow.
 
+<img src="/images/writing/design-studio-is-yours-to-try/design-studio-newsletter-system-framed.webp" alt="The Product system in Design Studio showing button variants, sizes, and usage guidance alongside its component library." width="1408" height="892" loading="lazy" decoding="async" />
 *A System brings together the components and guidance your agent can build with.*
 
+<img src="/images/writing/design-studio-is-yours-to-try/design-studio-newsletter-canvas-framed.webp" alt="The Feedback Inbox prototype’s canvas page, connecting screens with flow arrows and handoff notes." width="1408" height="892" loading="lazy" decoding="async" />
 *A Prototype keeps working screens, flows, and handoff notes together.*
 
 Everything in your environment is yours. Your screens, documents, diagrams, and canvases live in a folder on your computer as React, Markdown, Mermaid, and Excalidraw files. Moving them to another environment may take some adaptation, but you have the source, including the thinking behind the work.
