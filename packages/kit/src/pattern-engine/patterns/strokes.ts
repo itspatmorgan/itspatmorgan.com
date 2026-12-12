@@ -1,0 +1,276 @@
+import { ease, rng, type Pattern } from '../core';
+import { createInk, createLines, polylineSegments } from '../ink';
+import { createNoise } from '../noise';
+
+// Line patterns: geometry is built once; each frame only the shader moves, reveals or lights it.
+
+const HASH = `float hash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }`;
+
+// ── Noise sphere ──────────────────────────────────────────────────────────────
+
+export const sphere: Pattern = {
+  id: 'sphere',
+  label: 'Noise sphere',
+  motion: 'A lumpy globe of latitude lines turns; the pointer tilts and turns it.',
+  stillAt: 0,
+  create(ctx) {
+    const { noise } = createNoise(ctx.seed);
+    const lats = 40, steps = 180, segments: number[] = [];
+    for (let i = 1; i < lats; i++) {
+      const phi = (i / lats) * Math.PI;
+      let prev: number[] | null = null;
+      for (let j = 0; j <= steps; j++) {
+        const th = (j / steps) * Math.PI * 2;
+        const x = Math.sin(phi) * Math.cos(th), y = Math.cos(phi), z = Math.sin(phi) * Math.sin(th);
+        // a 2D noise read on two projections stands in for 3D noise: enough to make the surface uneven
+        const d = 1 + 0.08 * (noise(x * 1.1 + 3, y * 1.1) + noise(z * 1.1, y * 1.1 + 7)) * 0.7;
+        const point = [x * d, y * d, z * d, 0];
+        if (prev) segments.push(...prev, ...point, i, 0, 0, 0);
+        prev = point;
+      }
+    }
+    const ink = createInk(ctx);
+    const lines = createLines(ctx, {
+      segments: new Float32Array(segments),
+      extra: 'uniform float uTurn; uniform float uTilt;',
+      place: `vec3 place(vec4 p) {
+  float cr = cos(uTurn), sr = sin(uTurn), ct = cos(uTilt), st = sin(uTilt);
+  float x1 = p.x * cr - p.z * sr, z1 = p.x * sr + p.z * cr, y1 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct;
+  float k = 3.0 / (3.0 - z2), r = uArt.y * 0.36;
+  return vec3(uArt.x * 0.64 + x1 * r * k, uArt.y * 0.5 - y1 * r * k, z2);
+}`,
+      style: `
+float lineWidth(vec4 data, float depth) { return depth > 0.0 ? 1.1 : 0.7; }
+float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) { return mix(0.14, 0.85, smoothstep(-0.08, 0.08, depth)); }`,
+    });
+    let turn = 0, tilt = 0.4;
+    return {
+      draw(frame) {
+        const ptr = frame.pointer, rate = frame.still ? 1 : 0.08;
+        tilt += ((ptr.active ? 0.4 + (ptr.y / ctx.height - 0.5) * 0.9 : 0.4) - tilt) * rate;
+        turn += ((ptr.active ? ptr.x / ctx.width - 0.5 : 0) - turn) * rate;
+        ink.begin();
+        lines.draw(frame, (gl) => {
+          gl.uniform1f(lines.program.u.uTurn, frame.time * 0.3 + turn);
+          gl.uniform1f(lines.program.u.uTilt, tilt);
+        });
+        ink.end(frame);
+      },
+      dispose() {
+        ink.dispose();
+        lines.dispose();
+      },
+    };
+  },
+};
+
+// ── Streamlines ───────────────────────────────────────────────────────────────
+// Evenly spaced flow lines (Jobard and Lefer), traced once. Light travels along them as short comets.
+
+function traceStreamlines(W: number, H: number, seed: number) {
+  const random = rng(seed), { fbm } = createNoise(seed);
+  const fs = 0.0012 + random() * 0.0012, sep = 9, cell = sep, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
+  const grid: number[][] = Array.from({ length: gw * gh }, () => []);
+  const angle = (x: number, y: number) => fbm(x * fs, y * fs, 3) * Math.PI * 2.2;
+  const free = (x: number, y: number, d: number) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return false;
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    for (let j = Math.max(0, gy - 1); j <= Math.min(gh - 1, gy + 1); j++)
+      for (let i = Math.max(0, gx - 1); i <= Math.min(gw - 1, gx + 1); i++) {
+        const c = grid[j * gw + i];
+        for (let k = 0; k < c.length; k += 2) if ((c[k] - x) ** 2 + (c[k + 1] - y) ** 2 < d * d) return false;
+      }
+    return true;
+  };
+  const trace = (x0: number, y0: number) => {
+    const line: [number, number][] = [[x0, y0]];
+    for (const dir of [1, -1]) {
+      let x = x0, y = y0;
+      for (let s = 0; s < 600; s++) {
+        const a = angle(x, y);
+        x += Math.cos(a) * 2 * dir;
+        y += Math.sin(a) * 2 * dir;
+        if (!free(x, y, sep * 0.5)) break;
+        if (dir > 0) line.push([x, y]);
+        else line.unshift([x, y]);
+      }
+    }
+    return line;
+  };
+  const lines: [number, number][][] = [], queue: [number, number][][] = [];
+  const commit = (line: [number, number][]) => {
+    lines.push(line);
+    queue.push(line);
+    for (const [x, y] of line) grid[Math.floor(y / cell) * gw + Math.floor(x / cell)]?.push(x, y);
+  };
+  commit(trace(W * random(), H * random()));
+  while (queue.length) {
+    const line = queue.shift()!;
+    for (let k = 0; k < line.length; k += 4) {
+      const [x, y] = line[k], [nx, ny] = line[Math.min(k + 1, line.length - 1)], a = Math.atan2(ny - y, nx - x);
+      for (const side of [1, -1]) {
+        const sx = x + Math.cos(a + (side * Math.PI) / 2) * sep, sy = y + Math.sin(a + (side * Math.PI) / 2) * sep;
+        if (free(sx, sy, sep)) {
+          const next = trace(sx, sy);
+          if (next.length > 8) commit(next);
+        }
+      }
+    }
+  }
+  return lines;
+}
+
+export const streamlines: Pattern = {
+  id: 'streamlines',
+  label: 'Streamlines',
+  motion: 'Points of light run along the flow lines like traffic at night; lines near the pointer brighten.',
+  stillAt: 3,
+  create(ctx) {
+    const traced = traceStreamlines(ctx.width, ctx.height, ctx.seed);
+    const ink = createInk(ctx);
+    const lines = createLines(ctx, {
+      // value: the line's point count, which sets its weight and its comet's speed
+      segments: polylineSegments(traced.map((points) => ({ points, value: points.length }))),
+      extra: HASH,
+      style: `
+float comet(vec4 data, float along) {
+  float n = data.w; if (n < 30.0) return 0.0;
+  float head = fract(hash(data.x) + uTime * (0.12 + hash(data.x + 7.0) * 0.1) * 300.0 / n);
+  float behind = head - along; behind += behind < 0.0 ? 1.0 : 0.0;
+  return 1.0 - smoothstep(0.0, 10.0 / n, behind);
+}
+float lineWidth(vec4 data, float depth) { return mix(min(1.4, 0.5 + data.w / 230.0), 1.7, comet(data, (data.y + data.z) * 0.5)); }
+float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
+  float base = 0.4 + min(0.4, data.w / 500.0);
+  base += uPointer.z * 0.35 * exp(-dot(pos - uPointer.xy, pos - uPointer.xy) / 9000.0);
+  return max(min(base, 0.9), 0.95 * comet(data, mix(data.y, data.z, along)));
+}`,
+    });
+    return {
+      draw(frame) {
+        ink.begin();
+        lines.draw(frame);
+        ink.end(frame);
+      },
+      dispose() {
+        ink.dispose();
+        lines.dispose();
+      },
+    };
+  },
+};
+
+// ── Cracks ────────────────────────────────────────────────────────────────────
+// Substrate-style cracks: straight lines that grow, branch at right angles and stop where they meet another.
+// The growth is simulated once on the CPU; each crack keeps the moments it started and stopped,
+// so the shader can draw any moment of the growth without simulating again.
+
+function growCracks(W: number, H: number, seed: number) {
+  const random = rng(seed);
+  const w = Math.ceil(W), h = Math.ceil(H);
+  const grid = new Float32Array(w * h).fill(10001);
+  const filled: number[] = [];
+  for (let k = 0; k < 16; k++) {
+    const i = Math.floor(random() * w * h);
+    grid[i] = Math.floor(random() * 360);
+    filled.push(i);
+  }
+  type Crack = { x0: number; y0: number; x: number; y: number; a: number; born: number };
+  const active: Crack[] = [], finished: (Crack & { died: number })[] = [];
+  const most = 140 + Math.floor(random() * 80);
+  let total = 0, tick = 0;
+  const spawn = () => {
+    for (let t = 0; t < 50; t++) {
+      const i = filled[Math.floor(random() * filled.length)], x = i % w, y = Math.floor(i / w), a = grid[i];
+      if (a < 10000) {
+        const na = a + (random() < 0.5 ? 90 : -90) + (random() * 4 - 2);
+        const sx = x + 0.61 * Math.cos((na * Math.PI) / 180), sy = y + 0.61 * Math.sin((na * Math.PI) / 180);
+        active.push({ x0: sx, y0: sy, x: sx, y: sy, a: na, born: tick });
+        total++;
+        return;
+      }
+    }
+  };
+  for (let k = 0; k < 3; k++) spawn();
+  while (active.length && tick < 200_000) {
+    tick++;
+    for (let c = active.length - 1; c >= 0; c--) {
+      const k = active[c], rad = (k.a * Math.PI) / 180;
+      k.x += 0.42 * Math.cos(rad);
+      k.y += 0.42 * Math.sin(rad);
+      const cx = Math.floor(k.x + (random() - 0.5) * 0.66), cy = Math.floor(k.y + (random() - 0.5) * 0.66);
+      let done = cx < 0 || cy < 0 || cx >= w || cy >= h;
+      if (!done) {
+        const g = grid[cy * w + cx];
+        if (g > 10000 || Math.abs(g - k.a) < 5) {
+          if (g > 10000) filled.push(cy * w + cx);
+          grid[cy * w + cx] = k.a;
+        } else if (Math.abs(g - k.a) > 2) done = true;
+      }
+      if (done) {
+        active.splice(c, 1);
+        finished.push({ ...k, died: tick });
+        if (total < most) {
+          spawn();
+          spawn();
+        }
+      }
+    }
+  }
+  return { cracks: finished, ticks: tick };
+}
+
+export const cracks: Pattern = {
+  id: 'cracks',
+  label: 'Cracks',
+  motion: 'Cracks grow across the surface and branch until it settles; the pointer lights the cracks near it.',
+  grows: true,
+  stillAt: 8,
+  create(ctx) {
+    const { cracks: grown, ticks } = growCracks(ctx.width, ctx.height, ctx.seed);
+    const segments = new Float32Array(grown.length * 12);
+    // data: born and died as fractions of the whole growth, and a random number for the sand's spread
+    const random = rng(ctx.seed + 3);
+    grown.forEach((k, i) => segments.set([k.x0, k.y0, 0, 0, k.x, k.y, 0, 0, k.born / ticks, k.died / ticks, random(), 0], i * 12));
+    const reveal = `uniform float uGrowth;
+float grown(vec4 data) { return clamp((uGrowth - data.x) / max(data.y - data.x, 1e-5), 0.0, 1.0); }`;
+    const place = `vec3 place(vec4 p) { return vec3(p.xy, 0.0); }`;
+    const ink = createInk(ctx);
+    // the crack itself
+    const lines = createLines(ctx, {
+      segments,
+      extra: reveal,
+      style: `
+float lineWidth(vec4 data, float depth) { return 1.0; }
+float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
+  float lit = uPointer.z * exp(-dot(pos - uPointer.xy, pos - uPointer.xy) / 6000.0);
+  return step(along, grown(data)) * (0.85 + 0.15 * lit);
+}`,
+    });
+    // sand: a soft wash on one side of each crack, fading away from it
+    const sand = createLines(ctx, {
+      segments,
+      extra: reveal,
+      place,
+      style: `
+float lineWidth(vec4 data, float depth) { return 8.0 + 28.0 * data.z; }
+float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
+  float lit = uPointer.z * exp(-dot(pos - uPointer.xy, pos - uPointer.xy) / 6000.0);
+  return step(along, grown(data)) * step(0.0, across) * pow(1.0 - across, 3.0) * (0.11 + 0.12 * lit);
+}`,
+    });
+    return {
+      draw(frame) {
+        const growth = ease(Math.min(1, frame.time / 7));
+        ink.begin();
+        for (const l of [sand, lines]) l.draw(frame, (gl) => gl.uniform1f(l.program.u.uGrowth, growth));
+        ink.end(frame);
+      },
+      dispose() {
+        ink.dispose();
+        lines.dispose();
+        sand.dispose();
+      },
+    };
+  },
+};

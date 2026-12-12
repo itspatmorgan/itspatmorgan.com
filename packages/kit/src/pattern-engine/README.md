@@ -1,0 +1,40 @@
+# Pattern engine
+
+Generative patterns drawn with WebGL2. Every pattern has a still and a motion, answers the pointer, and can be drawn
+standard or as ASCII. It succeeds the Canvas engine in `../generative-art/`, which article art still uses until the
+theme mapping moves over.
+
+```ts
+import { createPatternRenderer, patternById } from '@itspatmorgan/kit/pattern-engine';
+
+const renderer = createPatternRenderer(canvas, { pattern: patternById('contours')!, seed: 207, theme: 'dark' });
+renderer.set({ mode: 'ascii' });
+renderer.dispose();
+```
+
+## How it runs
+
+- **Art space.** A pattern draws in units where the canvas is 630 tall and as wide as its shape allows, y down. The
+  renderer maps that to device pixels, so patterns never handle screens or pixel density. Line widths are in art
+  units and stay one device pixel or wider, fading below that, so weight holds at any size.
+- **The renderer** (`renderer.ts`) sizes the canvas to its box at up to 2× pixel density, plays at up to 60 frames per
+  second, pauses when the canvas is off screen or the tab is hidden, shows the still when motion is off or the reader
+  prefers reduced motion, maps the pointer into art space, and reports frames per second, main-thread and GPU time
+  per frame (`onStats`).
+- **Palettes** (`core.ts`) carry a weight and a gain: light mode draws lines heavier and lifts faint ink more than
+  strong ink, so marks on paper hold the weight they have on dark.
+- **Shared layers.** Line and tile patterns draw coverage into an ink layer with MAX blending, so crossings read like
+  a pen plotter's (`ink.ts`). Long-exposure patterns add hits into a float density layer that maps to ink
+  (`density.ts`). Field patterns are one full-screen shader (`fieldPattern` in `core.ts`).
+- **ASCII** (`ascii.ts`) is one pass over any pattern's finished image: tone picks a character, and a cell holding a
+  clear line gets a line character that follows it. Tone patterns (planet, field) set their own type instead.
+
+## Adding a pattern
+
+1. Pick a foundation that is cheap by nature: geometry built once on the CPU, then moved, revealed or lit by the
+   shader. Per-frame CPU work stays well under a millisecond.
+2. Write it in `patterns/` as a `Pattern`: an id, a label, one sentence on its motion, the moment its still is drawn
+   at (`stillAt`), and `create`, which returns `draw(frame)` and `dispose()`. Patterns that build up (`grows`)
+   catch up at once when `frame.still` is set.
+3. Add it to `patterns` in `index.ts`, then check it on Pattern Engine in Studio in both themes, standard and ASCII,
+   still and moving, and read its meter before it ships.
