@@ -4,21 +4,20 @@ description: "What worked and didn't work this year, and what's next for 2026."
 publishedDate: 2025-12-28
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 898
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 155
+    spacing: 28
+    scale: 256
+    dotSize: 66
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/2025-year-end-letter/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/2025-year-end-letter"

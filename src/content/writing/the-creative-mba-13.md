@@ -4,21 +4,20 @@ description: "Mental models, simplicity in code, the 4 P's of marketing, modal v
 publishedDate: 2023-04-20
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 476
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 293
+    count: 56
+    jitter: 70
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-13/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-13"

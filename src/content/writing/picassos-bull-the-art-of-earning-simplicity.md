@@ -4,21 +4,20 @@ description: The iterative path from complex to essential
 publishedDate: 2025-09-08
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 327
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    type: isoline
+    seed: 208
+    levels: 9
+    scale: 417
     strokeWidth: 1
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/picassos-bull-the-art-of-earning-simplicity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/picassos-bull-the-art-of-earning"

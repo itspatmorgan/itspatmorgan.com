@@ -4,21 +4,20 @@ description: The importance of quality, craftsmanship, and aspiration for design
 publishedDate: 2022-07-31
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 127
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    type: isoline
+    seed: 8
+    levels: 17
+    scale: 264
     strokeWidth: 1
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/aim-for-best-in-the-world-bar-none/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/aim-for-best-in-the-world-bar-none"

@@ -14,9 +14,9 @@ visual:
   generator:
     type: dot-grid
     seed: 952
-    spacing: 22
-    scale: 300
-    dotSize: 70
+    spacing: 24
+    scale: 375
+    dotSize: 80
     opacity: 70
     color: copper
   texture: 0

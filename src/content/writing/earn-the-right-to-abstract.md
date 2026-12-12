@@ -4,21 +4,20 @@ description: "Learning from Picasso's bull to avoid empty minimalism"
 publishedDate: 2024-03-31
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 199
-    density: 150
-    steps: 100
+    type: isoline
+    seed: 80
+    levels: 12
     scale: 320
-    curl: 30
-    strokeWidth: 1
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/earn-the-right-to-abstract/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/earn-the-right-to-abstract"

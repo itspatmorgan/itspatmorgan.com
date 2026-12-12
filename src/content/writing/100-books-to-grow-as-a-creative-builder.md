@@ -4,18 +4,19 @@ description: A community-vetted library to inspire design growth and innovation 
 publishedDate: 2023-11-19
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 873
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 196
+    steps: 91
+    scale: 236
+    curl: 31
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

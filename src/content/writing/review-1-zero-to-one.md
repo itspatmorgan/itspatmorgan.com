@@ -4,18 +4,19 @@ description: "\"Going pro\", creating momentum, and collecting small wins"
 publishedDate: 2022-09-04
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 533
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 138
+    steps: 124
+    scale: 293
+    curl: 38
+    strokeWidth: 0.8
     opacity: 75
     color: copper
   texture: 20

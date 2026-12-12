@@ -4,21 +4,20 @@ description: A UI tutorial showing my process, including a video recording you c
 publishedDate: 2023-10-22
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 31
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 911
+    levels: 16
+    scale: 435
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/how-i-make-an-aesthetic-figma-thumbnail-component-that-scales/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-make-an-aesthetic-figma-thumbnail"

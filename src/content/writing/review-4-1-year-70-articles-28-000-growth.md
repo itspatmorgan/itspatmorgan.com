@@ -4,17 +4,18 @@ description: Lessons from writing 100,000+ words in my first year on Substack an
 publishedDate: 2023-05-08
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 546
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    density: 106
+    steps: 64
+    scale: 416
+    curl: 33
     strokeWidth: 1
     opacity: 75
     color: copper

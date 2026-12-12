@@ -4,21 +4,20 @@ description: "Q&A: How I'm balancing business and design in a tech startup"
 publishedDate: 2024-06-02
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 421
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 677
+    spacing: 17
+    scale: 279
+    dotSize: 67
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-design-founders-juggling-act/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-design-founders-juggling-act"

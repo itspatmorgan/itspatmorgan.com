@@ -4,21 +4,20 @@ description: Balancing productization with other work models for business succes
 publishedDate: 2024-06-09
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 184
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 1
+    count: 31
+    jitter: 67
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/improvise-processize-productize/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/improvise-processize-productize"

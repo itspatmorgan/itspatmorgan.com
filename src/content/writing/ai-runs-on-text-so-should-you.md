@@ -4,23 +4,19 @@ description: Why plain text is where human thinking and AI capability meet.
 publishedDate: 2026-02-02
 categories:
   - Newsletter
+theme: AI
 tags:
   - AI
   - Markdown
   - Knowledge Management
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 546
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 334
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

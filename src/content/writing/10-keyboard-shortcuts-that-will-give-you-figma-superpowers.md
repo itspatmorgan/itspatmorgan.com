@@ -4,21 +4,20 @@ description: As shared by over 85 designers in 225+ responses.
 publishedDate: 2022-08-14
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 730
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 611
+    levels: 11
+    scale: 495
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/10-keyboard-shortcuts-that-will-give-you-figma-superpowers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-keyboard-shortcuts-that-will"

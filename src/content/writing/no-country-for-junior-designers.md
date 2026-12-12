@@ -4,21 +4,20 @@ description: The structural reality behind disappearing entry-level design roles
 publishedDate: 2025-05-18
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 53
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 309
+    spacing: 25
+    scale: 225
+    dotSize: 66
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/no-country-for-junior-designers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/no-country-for-junior-designers"

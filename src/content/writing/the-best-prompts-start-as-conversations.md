@@ -4,19 +4,15 @@ description: Using the SNAP method to unlock creative flow and richer ideas with
 publishedDate: 2024-10-30
 categories:
   - Newsletter
+theme: AI
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 215
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 1
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

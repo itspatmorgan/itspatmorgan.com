@@ -4,21 +4,20 @@ description: "Making an impact when org structures aren't in your favor."
 publishedDate: 2022-11-21
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 604
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 860
+    spacing: 21
+    scale: 379
+    dotSize: 51
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/how-to-flex-the-soft-power-of-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-flex-the-soft-power-of-design"

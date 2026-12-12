@@ -4,18 +4,19 @@ description: Harnessing the power of variety in creative work without losing foc
 publishedDate: 2023-05-15
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 16
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 153
+    steps: 76
+    scale: 269
+    curl: 57
+    strokeWidth: 0.9
     opacity: 75
     color: copper
   texture: 20

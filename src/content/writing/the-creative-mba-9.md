@@ -4,21 +4,20 @@ description: The Middle Way, modularity, product-market fit, responsive design, 
 publishedDate: 2023-03-23
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 190
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 7
+    count: 108
+    jitter: 49
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-9/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-9"

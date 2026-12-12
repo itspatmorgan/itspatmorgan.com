@@ -4,21 +4,20 @@ description: The appeal to novelty, aesthetics, the 7 powers of business, box sh
 publishedDate: 2023-03-16
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 776
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 593
+    count: 46
+    jitter: 48
+    strokeWidth: 0.6
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-8/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-8"

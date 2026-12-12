@@ -4,21 +4,20 @@ description: Lessons from Both Sides of the Enterprise B2B Sales-Product Divide
 publishedDate: 2024-05-05
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 60
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 876
+    count: 56
+    jitter: 37
+    strokeWidth: 0.5
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/selling-the-vision-building-the-reality/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/selling-the-vision-building-the-reality"

@@ -4,21 +4,20 @@ description: Emerging opportunities for entrepreneurial designers in the new age
 publishedDate: 2023-07-19
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 54
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 310
+    spacing: 17
+    scale: 293
+    dotSize: 90
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-era-of-design-entrepreneurship/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-era-of-design-entrepreneurship"

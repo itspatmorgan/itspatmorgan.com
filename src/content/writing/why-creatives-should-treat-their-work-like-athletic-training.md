@@ -4,20 +4,21 @@ description: Replacing the 40hr grind with deliberate cycles of focus and rest
 publishedDate: 2023-10-01
 categories:
   - Newsletter
+theme: Creative Practice
 tags:
   - Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 677
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 185
+    steps: 95
+    scale: 441
+    curl: 19
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

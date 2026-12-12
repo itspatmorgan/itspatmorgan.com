@@ -4,18 +4,19 @@ description: "Don't overlook the mathematical edge that powers creative breakthr
 publishedDate: 2024-09-29
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 55
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 200
+    steps: 74
+    scale: 343
+    curl: 13
+    strokeWidth: 1.2
     opacity: 75
     color: copper
   texture: 20

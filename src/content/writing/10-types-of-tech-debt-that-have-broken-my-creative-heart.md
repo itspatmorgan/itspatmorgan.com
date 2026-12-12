@@ -4,21 +4,20 @@ description: A lighthearted breakdown of scenarios I’ve experienced to help yo
 publishedDate: 2023-01-30
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 700
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 517
+    count: 86
+    jitter: 60
+    strokeWidth: 0.5
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/10-types-of-tech-debt-that-have-broken-my-creative-heart/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-types-of-tech-debt-that-will"

@@ -4,18 +4,19 @@ description: Using zone-based training to boost your creativity and unlock your 
 publishedDate: 2023-04-03
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 223
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 170
+    steps: 63
+    scale: 359
+    curl: 34
+    strokeWidth: 1.1
     opacity: 75
     color: copper
   texture: 20

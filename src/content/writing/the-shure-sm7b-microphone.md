@@ -4,21 +4,20 @@ description: "Taste of Quality #6:"
 publishedDate: 2022-08-31
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 92
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 972
+    levels: 11
+    scale: 336
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-shure-sm7b-microphone/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-6-the-shure-sm7b"

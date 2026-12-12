@@ -4,21 +4,20 @@ description: Finding balance in the endless quest for breakthrough design
 publishedDate: 2023-03-13
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 267
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 148
+    levels: 8
+    scale: 513
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-enduring-power-of-the-maya-rule/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-maya-rule-for-design-impact"

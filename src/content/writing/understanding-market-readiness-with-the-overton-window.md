@@ -4,21 +4,20 @@ description: Exploring how shifts in public perception shape tech innovation and
 publishedDate: 2024-01-21
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 592
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 409
+    count: 53
+    jitter: 85
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/understanding-market-readiness-with-the-overton-window/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/understanding-market-readiness-with"

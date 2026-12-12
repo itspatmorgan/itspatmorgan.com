@@ -4,21 +4,20 @@ description: "Taste of Quality #10"
 publishedDate: 2022-10-30
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 354
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 235
+    levels: 11
+    scale: 488
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-nyc-subway-map/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-10-the-nyc-subway"

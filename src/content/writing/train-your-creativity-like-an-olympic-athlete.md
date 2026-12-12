@@ -4,18 +4,19 @@ description: How I use intentional training cycles to achieve peak creative perf
 publishedDate: 2024-10-13
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 360
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 158
+    steps: 82
+    scale: 378
+    curl: 37
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

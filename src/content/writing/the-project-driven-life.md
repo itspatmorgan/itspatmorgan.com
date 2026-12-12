@@ -4,18 +4,19 @@ description: For creative builders, life is a series of projects, not a career p
 publishedDate: 2025-03-02
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 411
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 136
+    steps: 108
+    scale: 181
+    curl: 59
+    strokeWidth: 0.8
     opacity: 75
     color: copper
   texture: 20

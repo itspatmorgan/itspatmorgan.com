@@ -4,18 +4,19 @@ description: "Slow, steady growth, new strategies, and fighting \"The Dip\""
 publishedDate: 2024-03-17
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 416
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 121
+    steps: 83
+    scale: 277
+    curl: 15
+    strokeWidth: 1.2
     opacity: 75
     color: copper
   texture: 20

@@ -4,18 +4,19 @@ description: "The world of improv has much more to offer than just \"yes, and\""
 publishedDate: 2023-02-27
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 830
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 149
+    steps: 135
+    scale: 210
+    curl: 16
+    strokeWidth: 0.7
     opacity: 75
     color: copper
   texture: 20

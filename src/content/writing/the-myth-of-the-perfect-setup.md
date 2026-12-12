@@ -4,18 +4,19 @@ description: Why Gear Acquisition Syndrome makes creators busy, but not better.
 publishedDate: 2025-11-23
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 560
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 117
+    steps: 123
+    scale: 460
+    curl: 40
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

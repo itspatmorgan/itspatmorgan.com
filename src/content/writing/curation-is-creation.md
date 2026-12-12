@@ -4,18 +4,19 @@ description: ‘Curation is Creation’ is the name of a book I picked up last w
 publishedDate: 2022-02-07
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 670
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 197
+    steps: 138
+    scale: 444
+    curl: 43
+    strokeWidth: 0.8
     opacity: 75
     color: copper
   texture: 20

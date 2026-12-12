@@ -4,21 +4,20 @@ description: Tried and true guidelines for crafting great quality, high impact d
 publishedDate: 2023-08-20
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 819
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 700
+    levels: 12
+    scale: 301
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/5-proven-sets-of-design-principles-and-how-i-use-them/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/5-proven-sets-of-design-principles"

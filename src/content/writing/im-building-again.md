@@ -4,23 +4,19 @@ description: "Building with code is central to my work again—and I'm documenti
 publishedDate: 2026-08-09
 categories:
   - Newsletter
+theme: AI
 tags:
   - ai
   - design
   - software
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 527
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 314
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

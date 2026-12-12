@@ -4,18 +4,19 @@ description: Practice the art of focus and prioritization with the help of a sim
 publishedDate: 2023-08-27
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 117
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 175
+    steps: 106
+    scale: 191
+    curl: 40
+    strokeWidth: 0.7
     opacity: 75
     color: copper
   texture: 20

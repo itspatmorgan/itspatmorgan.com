@@ -4,18 +4,19 @@ description: Navigating the Grief and Excitement of Personal Evolution
 publishedDate: 2024-05-12
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 233
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 185
+    steps: 99
+    scale: 440
+    curl: 40
+    strokeWidth: 1.1
     opacity: 75
     color: copper
   texture: 20

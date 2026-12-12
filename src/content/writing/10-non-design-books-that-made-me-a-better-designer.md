@@ -4,21 +4,20 @@ description: "Design insights don't have to come from design books"
 publishedDate: 2022-12-19
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 695
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 576
+    levels: 18
+    scale: 430
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/10-non-design-books-that-made-me-a-better-designer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-non-design-books-that-made-me"

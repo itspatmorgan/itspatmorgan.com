@@ -4,17 +4,18 @@ description: Plus, 5 strategies for increasing your creative output
 publishedDate: 2023-01-23
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 523
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    density: 114
+    steps: 90
+    scale: 402
+    curl: 56
     strokeWidth: 1
     opacity: 75
     color: copper

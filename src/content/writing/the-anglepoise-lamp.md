@@ -4,21 +4,20 @@ description: "Taste of Quality #20"
 publishedDate: 2023-06-11
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 959
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 840
+    levels: 12
+    scale: 292
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-anglepoise-lamp/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-20-the-anglepoise"

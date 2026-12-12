@@ -4,21 +4,20 @@ description: Shipping a successful system takes more than aesthetics - it takes 
 publishedDate: 2025-06-01
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 888
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 705
+    count: 111
+    jitter: 30
+    strokeWidth: 0.6
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/i-tried-three-ways-to-ship-a-design-system-heres-what-actually-worked/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-systems-fail-because-of-strategy"

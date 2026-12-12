@@ -4,21 +4,20 @@ description: Where is a design technology hybrid supposed to go?
 publishedDate: 2023-07-26
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 509
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 765
+    spacing: 20
+    scale: 284
+    dotSize: 68
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/embracing-life-as-a-creative-technology-misfit/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/embracing-life-as-a-design-misfit"

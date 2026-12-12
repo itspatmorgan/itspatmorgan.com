@@ -4,21 +4,20 @@ description: The Social Me, A11y understandability, profit centers v. cost cente
 publishedDate: 2023-03-30
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 716
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 533
+    count: 52
+    jitter: 67
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-10/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-10"

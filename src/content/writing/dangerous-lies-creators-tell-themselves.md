@@ -4,17 +4,18 @@ description: "Using Sahil Bloom's framework as a jumping-off point for talking a
 publishedDate: 2023-02-13
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 89
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    density: 123
+    steps: 119
+    scale: 391
+    curl: 58
     strokeWidth: 1
     opacity: 75
     color: copper

@@ -15,11 +15,11 @@ visual:
   generator:
     type: flow-field
     seed: 748
-    density: 150
-    steps: 100
-    scale: 320
+    density: 121
+    steps: 120
+    scale: 329
     curl: 30
-    strokeWidth: 1
+    strokeWidth: 1.2
     opacity: 75
     color: copper
   texture: 20

@@ -4,21 +4,20 @@ description: A new article by me on making hit products. Out now on Every.
 publishedDate: 2023-09-14
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 997
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 878
+    levels: 9
+    scale: 469
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/special-edition-the-most-advanced-yet-acceptable-products-win/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/special-edition-the-most-advanced"

@@ -4,18 +4,19 @@ description: Navigating the S-Curve in a year of experimentation and slow growth
 publishedDate: 2024-12-29
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 368
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 103
+    steps: 74
+    scale: 312
+    curl: 56
+    strokeWidth: 0.9
     opacity: 75
     color: copper
   texture: 20

@@ -4,21 +4,20 @@ description: The double diamond, A11y principle 1, 5 interdependent processes of
 publishedDate: 2023-02-20
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 151
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 967
+    count: 110
+    jitter: 54
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-5/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-5"

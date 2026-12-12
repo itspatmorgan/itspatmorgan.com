@@ -4,18 +4,19 @@ description: A business check-in on growing from 1,000 to 2,000 subscribers
 publishedDate: 2023-07-30
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 505
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 107
+    steps: 139
+    scale: 356
+    curl: 17
+    strokeWidth: 1.1
     opacity: 75
     color: copper
   texture: 20

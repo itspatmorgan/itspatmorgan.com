@@ -4,21 +4,20 @@ description: The power of exploring the fringes to unleash creative progress and
 publishedDate: 2024-03-10
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 873
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 690
+    count: 34
+    jitter: 40
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-extremes-inform-the-mean/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-extremes-inform-the-mean"

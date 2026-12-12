@@ -4,21 +4,20 @@ description: 7 tactics that turn Figma into my presentation tool of choice
 publishedDate: 2023-12-10
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 195
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    type: isoline
+    seed: 76
+    levels: 18
+    scale: 309
     strokeWidth: 1
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/how-i-elevate-my-presentations-with-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-elevate-my-presentations-with"

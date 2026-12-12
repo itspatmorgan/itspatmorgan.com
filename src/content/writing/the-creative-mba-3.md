@@ -4,21 +4,20 @@ description: The Golden Mean, wrangling scope, hex codes, and more
 publishedDate: 2023-01-16
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 324
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 141
+    count: 102
+    jitter: 64
+    strokeWidth: 0.5
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-3/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-3"

@@ -4,21 +4,20 @@ description: Embracing multidisciplinary skills at the frontier of innovation
 publishedDate: 2023-12-31
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 85
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 341
+    spacing: 17
+    scale: 223
+    dotSize: 52
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-dawn-of-the-tech-generalist-renaissance/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-dawn-of-the-tech-generalist-renaissance"

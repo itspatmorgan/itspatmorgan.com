@@ -4,18 +4,19 @@ description: "Lessons from the past 6 months, handling slower growth, and what's
 publishedDate: 2024-09-08
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 130
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 160
+    steps: 136
+    scale: 411
+    curl: 19
+    strokeWidth: 0.8
     opacity: 75
     color: copper
   texture: 20

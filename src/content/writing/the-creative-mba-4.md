@@ -4,21 +4,20 @@ description: "Divergent/convergent thinking, type scales, NN/g heuristic #1, and
 publishedDate: 2023-02-06
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 737
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 554
+    count: 91
+    jitter: 31
+    strokeWidth: 0.6
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-4/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-4"

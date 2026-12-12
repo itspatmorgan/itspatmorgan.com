@@ -4,21 +4,20 @@ description: "If you work in-house in product design right now I bet you’ve co
 publishedDate: 2022-02-15
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 144
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 400
+    spacing: 23
+    scale: 367
+    dotSize: 81
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-junior-product-designer-dilemma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-junior-product-designer-dilemma"

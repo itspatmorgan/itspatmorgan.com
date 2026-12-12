@@ -4,21 +4,20 @@ description: "How a liberal arts kid becomes a brand strategist, an engineer, a 
 publishedDate: 2023-04-17
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 58
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 314
+    spacing: 25
+    scale: 327
+    dotSize: 66
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/my-pathless-path-into-technology-design-and-beyond/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/my-pathless-path-into-technology"

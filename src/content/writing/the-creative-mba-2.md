@@ -4,21 +4,20 @@ description: The Seinfeld strategy, Gestalt similarity, color harmonies, and mor
 publishedDate: 2023-01-09
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 910
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 727
+    count: 119
+    jitter: 34
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-creative-mba-2/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-2"

@@ -4,21 +4,20 @@ description: Why I’m building a software business in my quest for freedom
 publishedDate: 2024-05-19
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 97
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 353
+    spacing: 25
+    scale: 356
+    dotSize: 69
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/escaping-the-creator-trap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/escaping-the-creator-trap"

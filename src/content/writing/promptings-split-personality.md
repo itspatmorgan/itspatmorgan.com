@@ -15,7 +15,7 @@ visual:
   background: warm-dark-gray
   generator:
     type: strange-attractor
-    seed: 583
+    seed: 586
     opacity: 85
     color: copper
   texture: 20

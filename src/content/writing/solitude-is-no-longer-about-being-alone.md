@@ -4,18 +4,19 @@ description: Solitude used to be a place. Now it’s a practice.
 publishedDate: 2025-11-02
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 37
     density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    steps: 66
+    scale: 283
+    curl: 13
+    strokeWidth: 0.9
     opacity: 75
     color: copper
   texture: 20

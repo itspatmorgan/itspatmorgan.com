@@ -4,8 +4,8 @@ Writing on the site holds every Unknown Arts article, one per unique piece.
 Articles synced with `website: true` are featured (`featured: true`): the
 homepage shows the newest of those as its entry point. Obsidian owns each
 article's body; the website owns its `theme`, `visual` and generated `image`.
-The `publish-article` skill runs the normal workflow. Substack stays the official archive of every send, so
-every copy here keeps its `canonicalUrl` pointing at unknownarts.com.
+The `publish-article` skill runs the normal workflow. Substack stays the
+official archive of every send, so every copy here keeps its `canonicalUrl` pointing at unknownarts.com.
 
 ## Writing sync
 
@@ -52,6 +52,11 @@ node scripts/sync-writing.mjs --archive
   machine, through Substack's CDN. Links to other issues are rewritten to their
   site copy, through `supersededBy` for old sends. Feature art comes from
   `generate-writing-art.mjs`, as for featured articles.
+- Every article has one of the five themes, which picks its art's pattern, so
+  the index shows all five. Give a newly imported article its theme before
+  generating art; without one it falls back to the default flow field. The
+  slug varies the pattern's settings within its theme's ranges, so articles on
+  one topic look related but not alike.
 - An issue with no description borrows its opening sentence.
 - Existing files are kept unless `--overwrite` is given, and featured articles
   are never replaced by an archive copy.

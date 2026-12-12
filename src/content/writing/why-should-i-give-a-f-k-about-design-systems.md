@@ -4,21 +4,20 @@ description: Directly answering the question your stakeholders will think but no
 publishedDate: 2022-06-12
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 257
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 74
+    count: 95
+    jitter: 82
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/why-should-i-give-a-f-k-about-design-systems/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-should-i-give-a-fk-about-design"

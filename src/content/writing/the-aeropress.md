@@ -4,21 +4,20 @@ description: "Taste of Quality #2"
 publishedDate: 2022-08-03
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 30
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 910
+    levels: 18
+    scale: 505
+    strokeWidth: 0.7
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-aeropress/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/digest-2"

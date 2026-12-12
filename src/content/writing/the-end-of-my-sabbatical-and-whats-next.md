@@ -4,21 +4,20 @@ description: My 18-month sabbatical from product design is coming to a close
 publishedDate: 2025-03-09
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 477
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 733
+    spacing: 18
+    scale: 206
+    dotSize: 90
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-end-of-my-sabbatical-and-whats-next/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-end-of-my-sabbatical-and-whats"

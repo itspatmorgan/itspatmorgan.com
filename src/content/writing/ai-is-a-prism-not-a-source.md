@@ -4,19 +4,15 @@ description: Exploring the new dynamics of creative flow
 publishedDate: 2025-02-23
 categories:
   - Newsletter
+theme: AI
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 650
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 436
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

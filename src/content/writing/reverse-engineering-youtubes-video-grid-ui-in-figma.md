@@ -4,21 +4,20 @@ description: A step-by-step video walkthrough reverse engineering YouTube’s vi
 publishedDate: 2023-11-05
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 62
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 942
+    levels: 17
+    scale: 299
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/reverse-engineering-youtubes-video-grid-ui-in-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/reverse-engineering-youtubes-video"

@@ -4,18 +4,19 @@ description: "The story and the data behind the journey so far, and what's next"
 publishedDate: 2023-02-23
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 455
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 111
+    steps: 101
+    scale: 472
+    curl: 28
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

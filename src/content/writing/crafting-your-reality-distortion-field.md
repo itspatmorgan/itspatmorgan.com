@@ -4,18 +4,19 @@ description: "Why feeling 'crazy' might just be your greatest asset as an innova
 publishedDate: 2024-07-21
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 49
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 168
+    steps: 104
+    scale: 464
+    curl: 13
+    strokeWidth: 1.3
     opacity: 75
     color: copper
   texture: 20

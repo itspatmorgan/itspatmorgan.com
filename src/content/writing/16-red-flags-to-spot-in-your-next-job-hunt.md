@@ -4,21 +4,20 @@ description: Navigate your career path wisely by spotting these early warning si
 publishedDate: 2023-12-17
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 446
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 702
+    spacing: 16
+    scale: 338
+    dotSize: 90
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/16-red-flags-to-spot-in-your-next-job-hunt/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/16-red-flags-to-consider-when-job"

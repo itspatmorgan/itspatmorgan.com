@@ -4,21 +4,20 @@ description: A practical guide to how I restructured my portfolio around video p
 publishedDate: 2025-06-08
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 390
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 646
+    spacing: 20
+    scale: 227
+    dotSize: 52
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/why-i-went-video-first-with-my-design-portfolio-and-how-you-can-too/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-went-video-first"

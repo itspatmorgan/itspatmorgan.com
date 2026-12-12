@@ -4,21 +4,20 @@ description: "Taste of Quality #5"
 publishedDate: 2022-08-24
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 178
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 59
+    levels: 16
+    scale: 273
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-nintendo-switch/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-5-the-nintendo-switch"

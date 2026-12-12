@@ -4,21 +4,20 @@ description: "Uncovering the key elements that define the sports car's timeless 
 publishedDate: 2023-03-06
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 649
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 530
+    levels: 13
+    scale: 439
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/porsche-911-a-dream-in-the-shape-of-a-sports-car/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-the-porsche-911-is-better-by"

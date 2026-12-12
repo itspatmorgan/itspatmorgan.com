@@ -4,21 +4,20 @@ description: A 6-step process for taking action and driving change in restrictiv
 publishedDate: 2023-12-03
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 955
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 772
+    count: 58
+    jitter: 67
+    strokeWidth: 0.6
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-design-impact-framework/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-impact-framework"

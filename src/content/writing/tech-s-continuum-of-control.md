@@ -4,21 +4,20 @@ description: Centralization, decentralization, and the creators stuck in the mid
 publishedDate: 2024-02-18
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 454
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 271
+    count: 84
+    jitter: 48
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/tech-s-continuum-of-control/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/techs-continuum-of-control"

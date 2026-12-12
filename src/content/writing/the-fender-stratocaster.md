@@ -4,21 +4,20 @@ description: "Exploring the iconic guitar's timeless design"
 publishedDate: 2024-06-16
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 607
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 488
+    levels: 16
+    scale: 351
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-fender-stratocaster/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-fender-stratocaster"

@@ -4,21 +4,20 @@ description: My story of professional loss and finding my way in a changing indu
 publishedDate: 2024-01-14
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 402
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 658
+    spacing: 28
+    scale: 227
+    dotSize: 56
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/from-equity-to-awakening/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/from-equity-to-awakening"

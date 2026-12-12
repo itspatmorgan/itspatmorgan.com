@@ -4,21 +4,20 @@ description: "Taste of Quality #21"
 publishedDate: 2023-06-25
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 138
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 19
+    levels: 9
+    scale: 312
+    strokeWidth: 0.8
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-sonicare-toothbrush/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-21-sonicare-toothbrush"

@@ -4,21 +4,20 @@ description: "Don't fear rejection. Become fluent in it."
 publishedDate: 2025-10-27
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 942
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 199
+    spacing: 27
+    scale: 388
+    dotSize: 62
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/the-school-of-rejection/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-school-of-rejection"

@@ -4,19 +4,15 @@ description: First impressions from the week AI took over my feed.
 publishedDate: 2022-10-16
 categories:
   - Newsletter
+theme: AI
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 107
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 892
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

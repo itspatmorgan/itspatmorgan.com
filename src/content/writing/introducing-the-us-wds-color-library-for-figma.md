@@ -4,21 +4,20 @@ description: A robust, multi-purpose color system for web UI projects
 publishedDate: 2022-07-25
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 963
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: isoline
+    seed: 844
+    levels: 11
+    scale: 386
+    strokeWidth: 0.9
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/introducing-the-us-wds-color-library-for-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/introducing-the-us-wds-color-library"

@@ -4,21 +4,20 @@ description: Using media and code to thrive in the new age of digital leverage
 publishedDate: 2024-02-11
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 154
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 410
+    spacing: 19
+    scale: 370
+    dotSize: 51
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/staking-my-claim-in-the-scalable-class/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/staking-my-claim-in-the-scalable"

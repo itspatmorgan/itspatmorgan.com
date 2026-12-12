@@ -4,21 +4,20 @@ description: "A look at how Liquid Death is 'Murdering Your Thirst' and industry
 publishedDate: 2023-10-08
 categories:
   - Newsletter
+theme: Systems Thinking
 visual:
   version: 1
-  theme: default
+  theme: Systems Thinking
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 981
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    type: voronoi
+    seed: 798
+    count: 78
+    jitter: 75
+    strokeWidth: 0.6
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/liquid-death-selling-rebellion-one-sip-at-a-time/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/liquid-death-selling-rebellion-one"

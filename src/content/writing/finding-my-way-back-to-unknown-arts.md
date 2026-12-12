@@ -4,18 +4,19 @@ description: "Why I'm choosing curiosity and authenticity over career content"
 publishedDate: 2025-06-30
 categories:
   - Newsletter
+theme: Creative Practice
 visual:
   version: 1
-  theme: default
+  theme: Creative Practice
   background: warm-dark-gray
   generator:
     type: flow-field
     seed: 840
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
+    density: 155
+    steps: 77
+    scale: 333
+    curl: 27
+    strokeWidth: 1.2
     opacity: 75
     color: copper
   texture: 20

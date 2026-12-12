@@ -4,6 +4,7 @@ description: How the open-source Design Studio came together, plus your invitati
 publishedDate: 2026-10-11
 categories:
   - Newsletter
+theme: AI
 tags:
   - ai
   - design
@@ -11,17 +12,12 @@ tags:
   - prototyping
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 485
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 271
+    opacity: 85
     color: copper
   texture: 20
   grain: 24

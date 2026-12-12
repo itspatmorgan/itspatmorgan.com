@@ -4,21 +4,20 @@ description: "A CEO's candid response shakes Figma's conference"
 publishedDate: 2024-07-07
 categories:
   - Newsletter
+theme: Design
 visual:
   version: 1
-  theme: default
+  theme: Design
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 920
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
+    type: isoline
+    seed: 801
+    levels: 15
+    scale: 367
     strokeWidth: 1
     opacity: 75
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/outside-the-ux-echo-chamber/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/outside-the-ux-echo-chamber"

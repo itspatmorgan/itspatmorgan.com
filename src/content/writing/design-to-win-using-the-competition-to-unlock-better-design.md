@@ -15,9 +15,9 @@ visual:
   generator:
     type: isoline
     seed: 659
-    levels: 12
-    scale: 350
-    strokeWidth: 0.7
+    levels: 17
+    scale: 257
+    strokeWidth: 0.8
     opacity: 75
     color: copper
   texture: 0

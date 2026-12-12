@@ -4,21 +4,20 @@ description: How to build bridges, not barriers, with your words.
 publishedDate: 2023-08-13
 categories:
   - Newsletter
+theme: Career
 visual:
   version: 1
-  theme: default
+  theme: Career
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 816
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: dot-grid
+    seed: 73
+    spacing: 20
+    scale: 312
+    dotSize: 87
+    opacity: 70
     color: copper
-  texture: 20
+  texture: 0
   grain: 24
 image: /images/writing/4-tips-for-clear-communication/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/tips-for-clear-communication"

@@ -4,23 +4,19 @@ description: How speaking bridges the gap from thinking to text to AI.
 publishedDate: 2026-02-09
 categories:
   - Newsletter
+theme: AI
 tags:
   - AI
   - Voice
   - Productivity
 visual:
   version: 1
-  theme: default
+  theme: AI
   background: warm-dark-gray
   generator:
-    type: flow-field
-    seed: 531
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
+    type: strange-attractor
+    seed: 317
+    opacity: 85
     color: copper
   texture: 20
   grain: 24
