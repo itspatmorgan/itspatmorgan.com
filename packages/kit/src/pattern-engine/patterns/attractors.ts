@@ -93,7 +93,8 @@ export const attractor: Pattern = {
   stillAt: 0,
   create(ctx) {
     const params = cliffordParams(ctx.seed), bounds = cliffordBounds(params);
-    const count = 300_000;
+    // enough points for a smooth exposure; each iterates 30 times, so the cost stays small on phone GPUs
+    const count = 200_000;
     const index = new Float32Array(count).map((_, i) => i);
     const lens = follower(0);
     const lensY = follower(0);
@@ -106,7 +107,7 @@ float hash(uint n) { n = n * 747796405u + 2891336453u + uint(uSeed) * 2654435769
 void main() {
   vec2 q = vec2(hash(uint(aIndex) * 2u), hash(uint(aIndex) * 2u + 1u)) * 4.0 - 2.0;
   float a = uParams.x, b = uParams.y, c = uParams.z, d = uParams.w;
-  for (int i = 0; i < 40; i++) q = vec2(sin(a * q.y) + c * cos(a * q.x), sin(b * q.x) + d * cos(b * q.y));
+  for (int i = 0; i < 30; i++) q = vec2(sin(a * q.y) + c * cos(a * q.x), sin(b * q.x) + d * cos(b * q.y));
   vec2 size = uBounds.zw - uBounds.xy;
   float fit = min(uArt.x * 0.86 / size.x, uArt.y * 0.86 / size.y);
   vec2 art = uArt * 0.5 + (q - (uBounds.xy + uBounds.zw) * 0.5) * fit;
@@ -121,7 +122,8 @@ void main() {
         const px = lens(ptr.active ? (ptr.x / ctx.width - 0.5) * 0.12 : 0, frame.still);
         const py = lensY(ptr.active ? (ptr.y / ctx.height - 0.5) * 0.12 : 0, frame.still);
         const [a, b, c, dd] = params;
-        d.draw(frame, (0.5 * ctx.width * ctx.height) / count, (p) => {
+        // Small canvases pack more points into each pixel, so they expose less to keep the same tones.
+        d.draw(frame, ((0.5 * ctx.width * ctx.height) / count) * Math.min(1, ctx.scale), (p) => {
           ctx.gl.uniform4f(p.u.uParams, a + 0.045 * Math.sin(t * 0.11) + px, b - 0.045 * Math.sin(t * 0.11 + 1.3) + py, c, dd);
           ctx.gl.uniform4f(p.u.uBounds, bounds[0], bounds[1], bounds[2], bounds[3]);
         }, 0.55);
