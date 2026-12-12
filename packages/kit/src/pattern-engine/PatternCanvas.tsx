@@ -48,5 +48,5 @@ export default function PatternCanvas({ pattern, seed = 1, theme = 'dark', mode 
     if (found) running.current?.set({ pattern: found, seed, theme, mode, motion, pointer });
   }, [pattern, seed, theme, mode, motion, pointer]);
 
-  return <canvas ref={canvas} className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ display: 'block', width: '100%', height: '100%'}} />;
+  return <canvas ref={canvas} className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ display: 'block', width: '100%', height: '100%' }} />;
 }
