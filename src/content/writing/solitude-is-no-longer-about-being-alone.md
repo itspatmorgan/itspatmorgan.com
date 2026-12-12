@@ -23,7 +23,6 @@ visual:
 image: /images/writing/solitude-is-no-longer-about-being-alone/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/solitude-is-no-longer-about-being"
 draft: false
-archive: true
 ---
 The room is quiet, but my mind isn’t.
 

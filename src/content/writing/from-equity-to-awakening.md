@@ -23,7 +23,6 @@ visual:
 image: /images/writing/from-equity-to-awakening/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/from-equity-to-awakening"
 draft: false
-archive: true
 ---
 ## The Loss
 

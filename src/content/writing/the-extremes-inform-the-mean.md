@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-extremes-inform-the-mean/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-extremes-inform-the-mean"
 draft: false
-archive: true
 ---
 > *"What we really need to do, to design, is look at the extremes.  
 >   

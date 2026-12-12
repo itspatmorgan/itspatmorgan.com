@@ -23,7 +23,6 @@ visual:
 image: /images/writing/embracing-life-as-a-creative-technology-misfit/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/embracing-life-as-a-design-misfit"
 draft: false
-archive: true
 ---
 Rudolph knows what’s up
 

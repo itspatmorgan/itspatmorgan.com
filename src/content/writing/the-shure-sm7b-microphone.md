@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-shure-sm7b-microphone/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-6-the-shure-sm7b"
 draft: false
-archive: true
 ---
 ## Hey friends! 👋
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/reverse-engineering-youtubes-video-grid-ui-in-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/reverse-engineering-youtubes-video"
 draft: false
-archive: true
 ---
 [Watch on YouTube](https://www.youtube.com/watch?v=-72o4Yuu8tA)
 

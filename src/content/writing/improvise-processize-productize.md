@@ -23,7 +23,6 @@ visual:
 image: /images/writing/improvise-processize-productize/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/improvise-processize-productize"
 draft: false
-archive: true
 ---
 I was on a call with a key customer when they mentioned a problem we hadn't anticipated. My first instinct was to build a new software feature to address their needs.
 

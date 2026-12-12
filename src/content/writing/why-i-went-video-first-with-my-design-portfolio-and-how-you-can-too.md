@@ -23,7 +23,6 @@ visual:
 image: /images/writing/why-i-went-video-first-with-my-design-portfolio-and-how-you-can-too/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-went-video-first"
 draft: false
-archive: true
 ---
 A design portfolio is like a first date.
 

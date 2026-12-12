@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-to-find-balance-as-a-maker-and-manager/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creatives-conundrum-being-the"
 draft: false
-archive: true
 ---
 If you caught my article “ [Why creatives should treat their work like athletic training](/writing/why-creatives-should-treat-their-work-like-athletic-training) ”, you know I'm partial to the idea of intentionally designing your creative workflow. Doing great work isn’t about losing yourself to the grind; it's about finding the rhythm—the cyclical ebbs and flows between intense focus and necessary rest. Today, I want to hone in on a dilemma that many of us face in the pursuit of structuring our time for the highest creative output: the delicate dance between being the Maker and the Manager.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/tech-s-continuum-of-control/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/techs-continuum-of-control"
 draft: false
-archive: true
 ---
 A battle is underway.
 

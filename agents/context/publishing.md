@@ -1,9 +1,10 @@
 # Publishing
 
-Writing on the site is a curated copy of selected Unknown Arts articles, plus
-a text-only archive of the rest. Obsidian owns each article's body; the website
-owns its `theme`, `visual` and generated `image`. The `publish-article` skill
-runs the normal workflow. Substack stays the official archive of every send, so
+Writing on the site holds every Unknown Arts article, one per unique piece.
+Articles synced with `website: true` are featured (`featured: true`): the
+homepage shows the newest of those as its entry point. Obsidian owns each
+article's body; the website owns its `theme`, `visual` and generated `image`.
+The `publish-article` skill runs the normal workflow. Substack stays the official archive of every send, so
 every copy here keeps its `canonicalUrl` pointing at unknownarts.com.
 
 ## Writing sync
@@ -43,17 +44,19 @@ node scripts/sync-writing.mjs --archive --dry-run
 node scripts/sync-writing.mjs --archive
 ```
 
-- Archive copies carry `archive: true`. They're listed only on
-  `/writing/archive`, never on the Writing page or the homepage, and their back
-  link returns to the archive.
-- They're text only: images, captions and Substack embeds are dropped, so the
-  archive adds no image weight. Links to other issues are rewritten to their
-  site copy, through `supersededBy` for old sends.
+- Archive copies aren't featured: they're on the Writing page with everything
+  else, never on the homepage.
+- Substack's header art, banners, embeds, subscribe asks and audio are
+  dropped. Images inside the story come over as WebP beside the article;
+  2022-era ones in Substack's retired bucket can only be fetched from Patrick's
+  machine, through Substack's CDN. Links to other issues are rewritten to their
+  site copy, through `supersededBy` for old sends. Feature art comes from
+  `generate-writing-art.mjs`, as for featured articles.
 - An issue with no description borrows its opening sentence.
-- Existing files are kept unless `--overwrite` is given, and curated articles
+- Existing files are kept unless `--overwrite` is given, and featured articles
   are never replaced by an archive copy.
-- Promoting an archive article to Writing: set `website: true` in the vault,
-  delete its archive copy, then run the targeted sync.
+- Featuring an archive article: set `website: true` in the vault, then run the
+  targeted sync with `--overwrite`.
 
 ## Editorial art
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-concorde-jet/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-16-the-concorde"
 draft: false
-archive: true
 ---
 ## Today I’m grateful for…
 

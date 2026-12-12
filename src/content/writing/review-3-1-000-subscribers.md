@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-3-1-000-subscribers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-3-1000-subscribers"
 draft: false
-archive: true
 ---
 Nothing is simpler than greatness; indeed, to be simple is to be great.
 

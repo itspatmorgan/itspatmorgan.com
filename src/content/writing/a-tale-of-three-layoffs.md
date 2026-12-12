@@ -23,7 +23,6 @@ visual:
 image: /images/writing/a-tale-of-three-layoffs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/a-tale-of-three-layoffs"
 draft: false
-archive: true
 ---
 ## Hello friends,
 

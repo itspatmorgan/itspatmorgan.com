@@ -23,7 +23,6 @@ visual:
 image: /images/writing/turn-ai-conversations-into-creative-capital/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/turn-ai-conversations-into-creative"
 draft: false
-archive: true
 ---
 I used to treat every AI interaction like a Google search - quick question, quick answer, move on. But after months of working with tools like ChatGPT and Claude, I realized something fundamental: **some conversations aren't just fleeting exchanges; they're foundational building blocks of my creative process.**
 

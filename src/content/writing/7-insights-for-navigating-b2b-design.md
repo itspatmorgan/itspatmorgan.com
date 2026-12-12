@@ -30,6 +30,7 @@ visual:
 image: /images/writing/7-insights-for-navigating-b2b-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/7-insights-for-navigating-b2b-design"
 draft: false
+featured: true
 ---
 
 Shifting from B2C to B2B software design isn't just a change of audience — it's a whole new playing field.

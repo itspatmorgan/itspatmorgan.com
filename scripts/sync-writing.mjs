@@ -6,9 +6,9 @@
  *   node scripts/sync-writing.mjs --title "Article Title" --theme AI --with-art
  *   node scripts/sync-writing.mjs --archive [--dry-run]
  *
- * Picks up published source files with 'website: true'. With --archive it
- * instead imports every other issue as a text-only archive copy
- * ('archive: true'), never touching the curated articles.
+ * Picks up published source files with 'website: true' as featured articles
+ * ('featured: true', the homepage's picks). With --archive it imports every
+ * other issue as well, never touching the featured ones.
  * Strips Obsidian-only fields (created, website), slugifies the title,
  * and writes to src/content/writing/<slug>.md.
  *
@@ -118,9 +118,8 @@ Options:
   --theme <theme>     Assign the website writing theme during targeted sync.
   --with-art          Generate deterministic visual metadata and feature image for the target.
   --overwrite         Allow targeted sync to update an existing website article.
-  --archive           Import every issue without 'website: true' as a text-only
-                      archive copy (archive: true). Existing files are kept
-                      unless --overwrite is also given.
+  --archive           Import every other issue (not featured). Existing files
+                      are kept unless --overwrite is also given.
   --dry-run           Show what would change without writing files.
 
 Source configuration (shell or .env.local):
@@ -177,7 +176,7 @@ function slugify(title) {
 function serializeFrontmatter(fields) {
   const ORDER = [
     'title', 'description', 'publishedDate', 'categories', 'theme', 'tags',
-    'visual', 'image', 'canonicalUrl', 'draft', 'archive',
+    'visual', 'image', 'canonicalUrl', 'draft', 'featured',
   ];
   const lines = [];
   // Known fields in order
@@ -276,7 +275,7 @@ function buildIssueLinks() {
   return links;
 }
 
-// The archive is text only: images, their captions and Substack's embeds go.
+// Archive copies drop Substack's header art, embeds, subscribe asks and audio; story images are placed first.
 function cleanArchiveBody(body, issueLinks) {
   return body
     // Substack post embeds: a link whose text is a blank-line-wrapped excerpt
@@ -342,7 +341,7 @@ async function fetchArchiveImage(url, slug) {
   const file = join(dir, name);
   const sharp = (await import('sharp')).default;
   if (!existsSync(file)) {
-    if (DRY_RUN) return { src: `/images/writing/${slug}/${name}`, width: 0, height: 0 };
+    if (DRY_RUN) throw new Error('not downloaded in a dry run');
     const response = await fetch(url);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const input = Buffer.from(await response.arrayBuffer());
@@ -435,14 +434,14 @@ function syncFile(filePath, fileName) {
     if (existingFields[key] !== undefined) fields[key] = existingFields[key];
   }
   if (THEME) fields.theme = THEME;
+  if (!ARCHIVE) fields.featured = true;
 
   if (ARCHIVE) {
-    // Curated articles are never replaced by an archive copy.
-    if (existsSync(outPath) && !existingFields.archive) {
+    // Featured articles are never replaced by an archive copy.
+    if (existsSync(outPath) && existingFields.featured) {
       skipped++;
       return null;
     }
-    fields.archive = true;
     if (fields.canonicalUrl) fields.canonicalUrl = String(fields.canonicalUrl).replace('://www.unknownarts.co/', '://www.unknownarts.com/');
   }
 

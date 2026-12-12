@@ -23,7 +23,6 @@ visual:
 image: /images/writing/my-creative-technology-stack-for-2025/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/my-creative-stack-for-2025"
 draft: false
-archive: true
 ---
 At the start of every year, I find myself doing an inventory. What tools are serving me well? What's just taking up space? What new things do I need to explore?
 

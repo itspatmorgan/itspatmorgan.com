@@ -23,6 +23,7 @@ visual:
 image: /images/writing/ai-needs-a-plan/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/ai-needs-a-plan"
 draft: false
+featured: true
 ---
 The most misleading AI demo is the one-shot.
 

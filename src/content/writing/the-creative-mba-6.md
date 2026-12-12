@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-6/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-6"
 draft: false
-archive: true
 ---
 > “For all men believe in their hearts that injustice is far more profitable to the individual than justice... ” - [Plato](https://www.plato-philosophy.org/wp-content/uploads/2016/05/gyges-a.pdf)
 

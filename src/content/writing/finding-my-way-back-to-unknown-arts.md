@@ -23,7 +23,6 @@ visual:
 image: /images/writing/finding-my-way-back-to-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/finding-my-way-back-to-unknown-arts"
 draft: false
-archive: true
 ---
 Hitting a new trail. Made by the author with Midjourney.
 

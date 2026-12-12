@@ -23,7 +23,6 @@ visual:
 image: /images/writing/nintendo-switch-gamings-hybrid-darling/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/nintendo-switch-gamings-multi-modal"
 draft: false
-archive: true
 ---
 ## Intro
 

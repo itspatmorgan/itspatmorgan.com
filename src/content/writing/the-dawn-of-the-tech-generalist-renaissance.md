@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-dawn-of-the-tech-generalist-renaissance/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-dawn-of-the-tech-generalist-renaissance"
 draft: false
-archive: true
 ---
 13 months ago the tech landscape changed with the release of ChatGPT.
 

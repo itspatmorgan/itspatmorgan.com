@@ -27,7 +27,6 @@ visual:
 image: /images/writing/ai-runs-on-text-so-should-you/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/ai-runs-on-text-so-should-you"
 draft: false
-archive: true
 ---
 If you’ve followed the AI discourse so far this year, you’ve probably noticed [Claude Code](https://www.youtube.com/live/6eBSHbLKuN0?si=KcFPzqihF1tFd1xQ) becoming a focal point. Not because it’s flashier than other solutions, but because it’s starting to connect dots in the AI workflow that allow for doing real work over time.
 

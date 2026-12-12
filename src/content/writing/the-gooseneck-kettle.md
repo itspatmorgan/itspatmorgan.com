@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-gooseneck-kettle/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-gooseneck-kettle"
 draft: false
-archive: true
 ---
 Source: fellowproducts.com
 

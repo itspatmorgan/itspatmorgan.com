@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-5/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-5"
 draft: false
-archive: true
 ---
 > “You can use an eraser on the drafting table or a sledge hammer on the construction site.” - [Frank Lloyd Wright](https://franklloydwright.org/frank-lloyd-wright/)
 

@@ -25,7 +25,6 @@ visual:
 image: /images/writing/design-to-win-using-the-competition-to-unlock-better-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-use-the-power-of-competition"
 draft: false
-archive: true
 ---
 ## Intro
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-sonicare-toothbrush/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-21-sonicare-toothbrush"
 draft: false
-archive: true
 ---
 Source: VeryWellHealth
 

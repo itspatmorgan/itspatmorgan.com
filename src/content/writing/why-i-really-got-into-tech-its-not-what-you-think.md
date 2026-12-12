@@ -23,7 +23,6 @@ visual:
 image: /images/writing/why-i-really-got-into-tech-its-not-what-you-think/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-really-got-into-tech-its-not"
 draft: false
-archive: true
 ---
 ## The perfect life (on paper)
 

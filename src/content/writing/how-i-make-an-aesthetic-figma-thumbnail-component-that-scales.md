@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-i-make-an-aesthetic-figma-thumbnail-component-that-scales/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-make-an-aesthetic-figma-thumbnail"
 draft: false
-archive: true
 ---
 File thumbnail in action in Figma’s old File collection UI
 

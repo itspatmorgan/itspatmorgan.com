@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-12/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-12"
 draft: false
-archive: true
 ---
 > “If I had asked people what they wanted, they would have said faster horses.” - [Henry Ford (supposedly…)](https://hbr.org/2011/08/henry-ford-never-said-the-fast)
 

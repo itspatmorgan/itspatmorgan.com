@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-great-creative-unbundling/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-great-creative-unbundling"
 draft: false
-archive: true
 ---
 "*There are only two ways to make money in business*," Netscape CEO Jim Barksdale famously observed. "*One is to bundle; the other is to unbundle*."
 

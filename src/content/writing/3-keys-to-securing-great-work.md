@@ -23,7 +23,6 @@ visual:
 image: /images/writing/3-keys-to-securing-great-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-3-keys-to-securing-great-design"
 draft: false
-archive: true
 ---
 Securing great jobs in today’s competitive, remote work landscape is harder than ever.
 

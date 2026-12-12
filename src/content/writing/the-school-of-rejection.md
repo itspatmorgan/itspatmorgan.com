@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-school-of-rejection/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-school-of-rejection"
 draft: false
-archive: true
 ---
 You don’t need to fear rejection. You need to become fluent in it.
 

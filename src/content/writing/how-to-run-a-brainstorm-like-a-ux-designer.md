@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-to-run-a-brainstorm-like-a-ux-designer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-run-a-brainstorm-like-a-ux"
 draft: false
-archive: true
 ---
 If you’ve worked in business there’s a good chance you’ve been in a ‘brainstorm’ meeting where a lot of ideas are expressed but either a) people leave without knowing what to focus on, or b) they leave feeling more confused than before.
 

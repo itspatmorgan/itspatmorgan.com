@@ -23,7 +23,6 @@ visual:
 image: /images/writing/apple-fitness/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-15-apple-fitness"
 draft: false
-archive: true
 ---
 ## Design Gratitude 💚
 

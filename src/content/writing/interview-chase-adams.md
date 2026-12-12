@@ -23,7 +23,6 @@ visual:
 image: /images/writing/interview-chase-adams/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/chase-adams-masters-of-many-1"
 draft: false
-archive: true
 ---
 > *My tech career started by being bored riding shotgun in the passenger seat of a building materials supply truck.*
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-era-of-design-entrepreneurship/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-era-of-design-entrepreneurship"
 draft: false
-archive: true
 ---
 ## Wide open spaces
 

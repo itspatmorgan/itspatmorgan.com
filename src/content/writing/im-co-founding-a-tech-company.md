@@ -23,7 +23,6 @@ visual:
 image: /images/writing/im-co-founding-a-tech-company/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/im-co-founding-a-tech-company"
 draft: false
-archive: true
 ---
 A video shoot with our first customers.
 

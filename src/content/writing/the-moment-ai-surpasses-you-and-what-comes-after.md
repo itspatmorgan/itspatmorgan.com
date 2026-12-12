@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-moment-ai-surpasses-you-and-what-comes-after/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-moment-ai-surpasses-youand-what"
 draft: false
-archive: true
 ---
 In 2016, [Lee Sedol](https://en.wikipedia.org/wiki/Lee_Sedol) faced a moment every knowledge worker will eventually encounter.
 

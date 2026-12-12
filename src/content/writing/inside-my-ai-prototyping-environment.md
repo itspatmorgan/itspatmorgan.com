@@ -24,7 +24,6 @@ visual:
 image: /images/writing/inside-my-ai-prototyping-environment/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/inside-my-ai-prototyping-environment"
 draft: false
-archive: true
 project: Design Studio
 ---
 https://www.youtube.com/watch?v=628c4YuxAEM

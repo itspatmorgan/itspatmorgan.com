@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-fender-stratocaster-2022/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-4-the-fender-stratocaster"
 draft: false
-archive: true
 ---
 ## Hello designers! 👋
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/amazon-kindle-a-new-chapter-in-reading/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-the-kindle-is-better-by-design"
 draft: false
-archive: true
 ---
 Source: Balázs Kétyi
 

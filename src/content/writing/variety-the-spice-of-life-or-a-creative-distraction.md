@@ -23,7 +23,6 @@ visual:
 image: /images/writing/variety-the-spice-of-life-or-a-creative-distraction/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/variety-the-spice-of-life-or-a-creative"
 draft: false
-archive: true
 ---
 ## Introduction
 

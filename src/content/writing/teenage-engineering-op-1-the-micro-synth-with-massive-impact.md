@@ -23,7 +23,6 @@ visual:
 image: /images/writing/teenage-engineering-op-1-the-micro-synth-with-massive-impact/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/teenage-engineering-op-1-the-micro"
 draft: false
-archive: true
 ---
 Source: Teenage Engineering
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/escaping-the-creator-trap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/escaping-the-creator-trap"
 draft: false
-archive: true
 ---
 This week, writing felt like a struggle.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-to-flex-the-soft-power-of-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-flex-the-soft-power-of-design"
 draft: false
-archive: true
 ---
 “How can designers get a seat at the table?”
 

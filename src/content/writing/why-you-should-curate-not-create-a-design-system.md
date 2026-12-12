@@ -22,6 +22,7 @@ visual:
 image: /images/writing/why-you-should-curate-not-create-a-design-system/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-you-should-curate-not-create"
 draft: false
+featured: true
 ---
 In software design, it’s tempting to build every component from the ground up.
 

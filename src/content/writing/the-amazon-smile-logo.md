@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-amazon-smile-logo/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-amazon-smile-logo"
 draft: false
-archive: true
 ---
 I love looking back at the evolution of brand identities.
 

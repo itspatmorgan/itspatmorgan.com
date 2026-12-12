@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-4/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-4"
 draft: false
-archive: true
 ---
 > “Only when the design fails does it draw attention to itself; when it succeeds, it's invisible.” - [John Berry](https://johndberry.com/)
 

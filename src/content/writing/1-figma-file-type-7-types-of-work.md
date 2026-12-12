@@ -23,7 +23,6 @@ visual:
 image: /images/writing/1-figma-file-type-7-types-of-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-figma-file-type-7-types-of-work"
 draft: false
-archive: true
 ---
 ## Hey friends 👋
 

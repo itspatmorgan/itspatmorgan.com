@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-design-founders-juggling-act/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-design-founders-juggling-act"
 draft: false
-archive: true
 ---
 > *“As a design founder, how do you manage the design part (UX research, designing features, user-testing, etc) and the management part (all other stuff)?”*  
 > *  

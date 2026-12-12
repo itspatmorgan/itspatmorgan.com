@@ -23,7 +23,6 @@ visual:
 image: /images/writing/7-rules-of-improv-comedy-that-made-me-a-better-creative-professional/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/7-principles-of-improv-comedy-that"
 draft: false
-archive: true
 ---
 " [Yes, and](https://www.secondcity.com/how-to-say-yes-and/) " gets all the publicity, but the world of improv has so much more to offer.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/apple-airpods/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-8-apple-airpods"
 draft: false
-archive: true
 ---
 ## Hey designers! 👋
 

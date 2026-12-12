@@ -23,7 +23,6 @@ visual:
 image: /images/writing/my-pathless-path-into-technology-design-and-beyond/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/my-pathless-path-into-technology"
 draft: false
-archive: true
 ---
 *Et ignotas animum dimittit in artes, naturamque nouat*
 

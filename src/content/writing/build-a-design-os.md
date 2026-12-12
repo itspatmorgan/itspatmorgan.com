@@ -26,6 +26,7 @@ visual:
 image: /images/writing/build-a-design-os/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/build-a-design-os"
 draft: false
+featured: true
 ---
 ## Introduction
 

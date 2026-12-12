@@ -23,7 +23,6 @@ visual:
 image: /images/writing/promptings-split-personality/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/promptings-split-personality"
 draft: false
-archive: true
 ---
 Created by me with Midjourney.
 

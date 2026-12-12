@@ -23,7 +23,6 @@ visual:
 image: /images/writing/i-tried-three-ways-to-ship-a-design-system-heres-what-actually-worked/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-systems-fail-because-of-strategy"
 draft: false
-archive: true
 ---
 Nobody wants to hear this, but creating and landing a new design system in existing software is an 18-month project. At best.
 

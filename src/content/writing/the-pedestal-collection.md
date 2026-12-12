@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-pedestal-collection/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-7-the-pedestal-collection"
 draft: false
-archive: true
 ---
 ## Hey designers! 👋
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/bullshit-jobs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/bullshit-jobs"
 draft: false
-archive: true
 ---
 I spent the first year and half of my working life at [Leo Burnett](https://leoburnett.com/), a big ad agency in Chicago. I lucked out and got an internship at the last minute after graduating college, packed up my bags and moved within a couple weeks. I knew little about advertising but my hope at the time was to find a creative job in business and advertising seemed like as good a guess as any.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-inconvenient-truth-about-ai-and-jobs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-inconvenient-truth-about-ai-and-jobs"
 draft: false
-archive: true
 ---
 There's a quote making the rounds lately that sounds reassuring:
 

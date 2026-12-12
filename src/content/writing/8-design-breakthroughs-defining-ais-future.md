@@ -30,6 +30,7 @@ visual:
 image: /images/writing/8-design-breakthroughs-defining-ais-future/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/8-design-breakthroughs-defining-ais"
 draft: false
+featured: true
 ---
 Made with Midjourney.
 

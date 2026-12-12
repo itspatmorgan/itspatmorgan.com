@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-7/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-7"
 draft: false
-archive: true
 ---
 > You can’t depend on your eyes when your imagination is out of focus. - [Mark Twain](https://www.shmoop.com/quotes/cant-depend-on-eyes-when-imagination-out-of-focus.html)
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/10-keyboard-shortcuts-that-will-give-you-figma-superpowers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-keyboard-shortcuts-that-will"
 draft: false
-archive: true
 ---
 ## Hello designers! 👋
 

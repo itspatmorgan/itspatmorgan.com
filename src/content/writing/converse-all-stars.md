@@ -23,7 +23,6 @@ visual:
 image: /images/writing/converse-all-stars/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-9-converse-all-stars"
 draft: false
-archive: true
 ---
 ## Design gratitude 🙏
 

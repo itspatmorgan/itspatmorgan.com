@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-rise-of-software-as-a-workforce/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-rise-of-software-as-a-workforce"
 draft: false
-archive: true
 ---
 For my entire career, I've built software to help people work better. Every feature, every workflow, every interface was designed to be a more effective tool in human hands.
 

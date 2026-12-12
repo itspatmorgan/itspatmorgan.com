@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-project-driven-life/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-project-driven-life"
 draft: false
-archive: true
 ---
 In Hollywood, nobody expects a production to last forever. Every project wraps. The credits roll. And then? It's on to the next one.
 

@@ -24,7 +24,6 @@ visual:
 image: /images/writing/10-books-that-shaped-how-i-think-about-tech-life-and-creativity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-books-that-shaped-how-i-think"
 draft: false
-archive: true
 ---
 After a busy week in San Francisco for Figma’s [Config conference](https://config.figma.com/), let’s keep it simple today: a listicle of books that made an impact on me and how I think about my work.
 

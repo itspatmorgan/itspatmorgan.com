@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-design-execution-gap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-design-execution-gap-8db"
 draft: false
-archive: true
 ---
 Here’s a catch-22:
 

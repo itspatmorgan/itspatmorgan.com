@@ -23,7 +23,6 @@ visual:
 image: /images/writing/braun-alarm-clocks/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-3-braun-alarm-clocks"
 draft: false
-archive: true
 ---
 ## GM designers! 👋
 

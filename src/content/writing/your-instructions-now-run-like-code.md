@@ -26,6 +26,7 @@ visual:
 image: /images/writing/your-instructions-now-run-like-code/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/your-instructions-now-run-like-code"
 draft: false
+featured: true
 ---
 Ray Kroc’s genius wasn’t the hamburger.
 

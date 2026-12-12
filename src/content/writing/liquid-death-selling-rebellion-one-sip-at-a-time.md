@@ -23,7 +23,6 @@ visual:
 image: /images/writing/liquid-death-selling-rebellion-one-sip-at-a-time/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/liquid-death-selling-rebellion-one"
 draft: false
-archive: true
 ---
 ## Introduction
 

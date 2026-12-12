@@ -23,7 +23,6 @@ visual:
 image: /images/writing/10-lies-creatives-tell-themselves-and-how-to-reframe-them/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-lies-creatives-tell-themselves"
 draft: false
-archive: true
 ---
 ## Intro
 

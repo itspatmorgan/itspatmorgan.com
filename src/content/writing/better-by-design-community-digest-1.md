@@ -23,7 +23,6 @@ visual:
 image: /images/writing/better-by-design-community-digest-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/community-insights-digest-1"
 draft: false
-archive: true
 ---
 The longer I’ve worked as a creative professional, the more I understand a simple truth: I may think I know a lot, but I still know infinitely less than the community.
 

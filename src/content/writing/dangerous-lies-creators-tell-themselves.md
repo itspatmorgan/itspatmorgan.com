@@ -23,7 +23,6 @@ visual:
 image: /images/writing/dangerous-lies-creators-tell-themselves/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/dangerous-lies-creative-professionals"
 draft: false
-archive: true
 ---
 ## Intro
 

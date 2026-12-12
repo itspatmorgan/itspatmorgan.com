@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-cesca-chair/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/digest-1"
 draft: false
-archive: true
 ---
 Hello friends! 👋
 

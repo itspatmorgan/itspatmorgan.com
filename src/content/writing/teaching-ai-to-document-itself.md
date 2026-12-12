@@ -23,7 +23,6 @@ visual:
 image: /images/writing/teaching-ai-to-document-itself/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/teaching-ai-to-document-itself"
 draft: false
-archive: true
 ---
 Multiple store GPTs with unique purposes, side by side.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/why-should-i-give-a-f-k-about-design-systems/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-should-i-give-a-fk-about-design"
 draft: false
-archive: true
 ---
 ## Intro
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/100-books-to-grow-as-a-creative-builder/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/100-books-to-guide-your-design-growth"
 draft: false
-archive: true
 ---
 ## Curating a library for growth
 

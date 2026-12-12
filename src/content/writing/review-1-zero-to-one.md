@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-1-zero-to-one/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designer-preneur-1-zero-to-one"
 draft: false
-archive: true
 ---
 ## Hello all! 👋
 

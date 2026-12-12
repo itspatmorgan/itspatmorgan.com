@@ -23,7 +23,6 @@ visual:
 image: /images/writing/earn-the-right-to-abstract/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/earn-the-right-to-abstract"
 draft: false
-archive: true
 ---
 [Trung Phan](https://twitter.com/TrungTPhan) [wrote a great thread](https://twitter.com/TrungTPhan/status/1403004789642854409?s=20) about how Apple uses [Picasso’s study of a bull](https://drawpaintacademy.com/the-bull/) as a lesson for finding the essence of a design.
 

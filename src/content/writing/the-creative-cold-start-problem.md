@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-cold-start-problem/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-cold-start-problem-3a1"
 draft: false
-archive: true
 ---
 > ***“Great things are not done by impulse, but by a series of small things brought together.”***
 > 

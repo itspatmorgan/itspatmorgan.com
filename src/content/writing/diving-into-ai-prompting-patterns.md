@@ -23,7 +23,6 @@ visual:
 image: /images/writing/diving-into-ai-prompting-patterns/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/unknown-arts-dispatch-1"
 draft: false
-archive: true
 ---
 Created by me with Midjourney.
 

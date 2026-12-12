@@ -27,7 +27,6 @@ visual:
 image: /images/writing/voice-is-the-missing-link/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/voice-is-the-missing-link"
 draft: false
-archive: true
 ---
 Last week, I wrote about [why text matters for your AI workflow](/writing/ai-runs-on-text-so-should-you): it’s the format where human thinking and AI capability naturally meet.
 

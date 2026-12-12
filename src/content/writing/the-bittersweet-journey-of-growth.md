@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-bittersweet-journey-of-growth/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-bittersweet-journey-of-growth"
 draft: false
-archive: true
 ---
 As I embark on a [new phase of my career](/writing/im-co-founding-a-tech-company), I find myself grappling with a familiar feeling. Despite having shifted roles [three times in the last decade](/writing/my-pathless-path-into-technology-design-and-beyond), I still feel a sense of being adrift during these transitions. Excitement for what's to come intertwines with a wistfulness for what I must let go of to achieve my vision.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/design-studio-inside-an-open-source-prototyping-sandbox-for-design-teams/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-studio-inside-an-open-source"
 draft: false
-archive: true
 authors:
   - Xinran Ma
   - Patrick Morgan

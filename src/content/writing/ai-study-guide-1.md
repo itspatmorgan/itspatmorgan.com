@@ -23,7 +23,6 @@ visual:
 image: /images/writing/ai-study-guide-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/a-year-end-guide-to-exploring-ai"
 draft: false
-archive: true
 ---
 ## 🌄 Into the Unknown
 

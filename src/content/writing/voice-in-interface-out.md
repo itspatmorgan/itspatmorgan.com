@@ -30,6 +30,7 @@ visual:
 image: /images/writing/voice-in-interface-out/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/voice-in-interface-out"
 draft: false
+featured: true
 ---
 A scene from [Blade Runner](https://en.wikipedia.org/wiki/Blade_Runner) perfectly captures an AI interaction pattern we're still struggling to get right 40+ years later.
 

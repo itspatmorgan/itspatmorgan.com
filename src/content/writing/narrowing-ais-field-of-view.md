@@ -27,7 +27,6 @@ visual:
 image: /images/writing/narrowing-ais-field-of-view/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/narrowing-ais-field-of-view"
 draft: false
-archive: true
 ---
 Image created by me with Midjourney.
 

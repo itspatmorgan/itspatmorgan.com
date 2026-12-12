@@ -23,7 +23,6 @@ visual:
 image: /images/writing/10-practical-lessons-for-becoming-a-prolific-creator/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-practical-lessons-for-becoming"
 draft: false
-archive: true
 ---
 A messy studio is often a good sign. Made with Midjourney.
 

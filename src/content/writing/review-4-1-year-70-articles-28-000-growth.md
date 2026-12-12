@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-4-1-year-70-articles-28-000-growth/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-4-1-year-70-articles"
 draft: false
-archive: true
 ---
 ## Intro
 

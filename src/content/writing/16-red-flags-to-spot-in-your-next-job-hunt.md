@@ -23,7 +23,6 @@ visual:
 image: /images/writing/16-red-flags-to-spot-in-your-next-job-hunt/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/16-red-flags-to-consider-when-job"
 draft: false
-archive: true
 ---
 Interviewing should be a mutual evaluation.
 

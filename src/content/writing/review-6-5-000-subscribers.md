@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-6-5-000-subscribers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-6-5000-subscribers"
 draft: false
-archive: true
 ---
 You better believe I built a custom Google Sheet and dashboard to track growth 🤓
 

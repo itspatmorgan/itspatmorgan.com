@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-13/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-13"
 draft: false
-archive: true
 ---
 > It’s a simple exercise; a little logic, a little taste, and the will to cooperate. - [Raymond Loewy](https://www.raymondloewy.com/)
 

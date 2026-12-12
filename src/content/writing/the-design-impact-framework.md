@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-design-impact-framework/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-impact-framework"
 draft: false
-archive: true
 ---
 In my tenure at tech companies, I often felt a deep sense of powerlessness in effecting the design changes I envisioned. Despite my aspirations, I didn’t control the product strategy and roadmap, nor did I have the authority to push code to production. This left me feeling stuck, caught in a frustrating state of professional limbo.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-8/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-8"
 draft: false
-archive: true
 ---
 > Making the simple complicated is commonplace, making the complicated simple, awesomely simple, that’s creativity. - [Charles Mingus](https://www.charlesmingus.com/)
 

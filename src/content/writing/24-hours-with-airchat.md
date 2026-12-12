@@ -23,7 +23,6 @@ visual:
 image: /images/writing/24-hours-with-airchat/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/24-hours-with-airchat"
 draft: false
-archive: true
 ---
 I'm a reluctant adopter of even the most widely used social media platforms, so it was surprising when I got [FOMO](https://en.wikipedia.org/wiki/Fear_of_missing_out) this week for a new social media app called [Airchat](https://www.air.chat/).
 

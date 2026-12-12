@@ -23,7 +23,6 @@ visual:
 image: /images/writing/no-country-for-junior-designers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/no-country-for-junior-designers"
 draft: false
-archive: true
 ---
 I haven't worked with a junior designer in nearly a decade.
 

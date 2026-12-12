@@ -23,7 +23,6 @@ visual:
 image: /images/writing/when-ai-takes-the-drivers-seat/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/when-ai-takes-the-drivers-seat"
 draft: false
-archive: true
 ---
 > ***How do we create user-centered experiences when our users aren't human?***
 

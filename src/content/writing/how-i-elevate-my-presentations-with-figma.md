@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-i-elevate-my-presentations-with-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-elevate-my-presentations-with"
 draft: false
-archive: true
 ---
 Last week, I shared the [IMPACT framework](/writing/the-design-impact-framework) which uses design thinking to drive change in tech organizations. One key part of IMPACT is ['A' for articulate](https://www.betterbydesign.cc/i/139394210/articulate): you need strong presentation skills to build your influence.
 

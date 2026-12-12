@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-aluminum-can-innovation-hiding-in-plain-sight/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-aluminum-can-innovation-hiding"
 draft: false
-archive: true
 ---
 > Only when the design fails does it draw attention to itself; when it succeeds, it's invisible. - [John Berry](https://johndberry.com/)
 

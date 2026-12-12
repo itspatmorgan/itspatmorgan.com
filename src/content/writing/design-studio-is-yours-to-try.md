@@ -28,7 +28,6 @@ visual:
 image: /images/writing/design-studio-is-yours-to-try/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-studio-is-yours-to-try"
 draft: false
-archive: true
 project: Design Studio
 ---
 Hello friend,

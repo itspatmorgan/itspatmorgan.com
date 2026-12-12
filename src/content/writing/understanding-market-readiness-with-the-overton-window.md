@@ -23,7 +23,6 @@ visual:
 image: /images/writing/understanding-market-readiness-with-the-overton-window/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/understanding-market-readiness-with"
 draft: false
-archive: true
 ---
 In the ever-changing world of technology, understanding what resonates with the public is like solving a complex puzzle. But what if there was a framework, borrowed from the unlikely world of political theory, that could illuminate the path?
 

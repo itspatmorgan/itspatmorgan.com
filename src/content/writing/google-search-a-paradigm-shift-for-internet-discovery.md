@@ -23,7 +23,6 @@ visual:
 image: /images/writing/google-search-a-paradigm-shift-for-internet-discovery/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/google-search-transforming-discovery"
 draft: false
-archive: true
 ---
 Google UI 1999 - Source: Web Design Museum
 

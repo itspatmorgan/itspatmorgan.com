@@ -28,7 +28,6 @@ visual:
 image: /images/writing/i-set-out-to-write-a-guide-i-built-a-tool-instead/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/i-set-out-to-write-a-guide-i-built"
 draft: false
-archive: true
 project: Design Studio
 ---
 Hello friend,

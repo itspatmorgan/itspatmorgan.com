@@ -23,7 +23,6 @@ visual:
 image: /images/writing/2025-year-end-letter/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/2025-year-end-letter"
 draft: false
-archive: true
 ---
 Hello friends,
 

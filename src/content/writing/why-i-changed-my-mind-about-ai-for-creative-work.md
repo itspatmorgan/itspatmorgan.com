@@ -23,7 +23,6 @@ visual:
 image: /images/writing/why-i-changed-my-mind-about-ai-for-creative-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-week-that-ai-took-over-my-feed"
 draft: false
-archive: true
 ---
 This was the week that AI took over my feed.
 

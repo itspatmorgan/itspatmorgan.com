@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-myth-of-the-perfect-setup/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-myth-of-the-perfect-setup"
 draft: false
-archive: true
 ---
 As a guy with many creative hobbies, **Gear Acquisition Syndrome (GAS)** hits me hard during the holiday shopping season.
 

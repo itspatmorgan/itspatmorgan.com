@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-vitamix-blender/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-19-the-vitamix-blender"
 draft: false
-archive: true
 ---
 ## Introduction
 

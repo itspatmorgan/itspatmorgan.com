@@ -30,6 +30,7 @@ visual:
 image: /images/writing/computational-thinking-is-the-new-literacy/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/computational-thinking-is-the-new"
 draft: false
+featured: true
 ---
 OpenAI's recent [o3 demo](https://www.youtube.com/live/SKBG1sqdyIU?si=HeS8vHl28bvJ4kJ2) sent shockwaves through the software engineering community. For many programmers, it was their first visceral encounter with AI that was clearly smarter than them. Social media filled with engineers questioning their future, wondering if they would soon be obsolete. But watching the demo, something else struck me: the prompts used contained deep software engineering knowledge that no non-engineer would be able to write.
 

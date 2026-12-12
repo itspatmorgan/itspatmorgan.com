@@ -23,7 +23,6 @@ visual:
 image: /images/writing/5-proven-sets-of-design-principles-and-how-i-use-them/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/5-proven-sets-of-design-principles"
 draft: false
-archive: true
 ---
 ## Intro
 

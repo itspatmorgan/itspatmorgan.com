@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-2-first-year-review/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-2-first-year-review"
 draft: false
-archive: true
 ---
 Hello everyone,
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/stardew-valley/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-17-stardew-valley"
 draft: false
-archive: true
 ---
 ### Product 🛠️
 

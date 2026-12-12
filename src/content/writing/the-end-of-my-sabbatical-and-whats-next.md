@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-end-of-my-sabbatical-and-whats-next/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-end-of-my-sabbatical-and-whats"
 draft: false
-archive: true
 ---
 The time has come. My 18-month sabbatical from product design is ending.
 

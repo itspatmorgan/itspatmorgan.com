@@ -23,7 +23,6 @@ visual:
 image: /images/writing/all-media-is-now-multimedia/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/all-media-is-now-multimedia"
 draft: false
-archive: true
 ---
 Created by me with Midjourney.
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/special-edition-the-most-advanced-yet-acceptable-products-win/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/special-edition-the-most-advanced"
 draft: false
-archive: true
 ---
 ## Hello all!
 

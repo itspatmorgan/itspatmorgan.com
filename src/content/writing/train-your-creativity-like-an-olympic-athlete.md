@@ -23,7 +23,6 @@ visual:
 image: /images/writing/train-your-creativity-like-an-olympic-athlete/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/train-your-creativity-like-an-olympic"
 draft: false
-archive: true
 ---
 In recent weeks, we've explored the [pitfalls of perfectionism](/writing/your-perfectionism-is-lying-to-you), the [numbers game of creative success](/writing/creative-success-is-a-numbers-game), and [practical ways to boost output](/writing/10-practical-lessons-for-becoming-a-prolific-creator). But there's another crucial element to *sustained* *creativity* that's often overlooked: **intentional training cycles**.
 

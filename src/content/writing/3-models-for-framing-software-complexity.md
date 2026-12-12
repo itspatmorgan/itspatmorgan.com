@@ -30,6 +30,7 @@ visual:
 image: /images/writing/3-models-for-framing-software-complexity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/3-models-for-framing-software-complexity"
 draft: false
+featured: true
 ---
 
 The complexity of software is often hidden and abstract, making it hard to develop a sense of the scope of work implied by a design.

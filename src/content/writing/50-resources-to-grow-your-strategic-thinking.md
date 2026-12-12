@@ -23,7 +23,6 @@ visual:
 image: /images/writing/50-resources-to-grow-your-strategic-thinking/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/50-resources-to-grow-your-strategic"
 draft: false
-archive: true
 ---
 ## Hello friends!
 

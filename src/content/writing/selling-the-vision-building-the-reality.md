@@ -23,7 +23,6 @@ visual:
 image: /images/writing/selling-the-vision-building-the-reality/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/selling-the-vision-building-the-reality"
 draft: false
-archive: true
 ---
 The business man and construction worker. Made with Midjourney.
 

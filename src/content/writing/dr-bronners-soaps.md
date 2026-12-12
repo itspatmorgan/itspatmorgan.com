@@ -23,7 +23,6 @@ visual:
 image: /images/writing/dr-bronners-soaps/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-18-dr-bronners-soaps"
 draft: false
-archive: true
 ---
 ## Today I’m grateful for…
 

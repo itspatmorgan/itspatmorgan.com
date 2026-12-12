@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-10/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-10"
 draft: false
-archive: true
 ---
 ## Intro
 

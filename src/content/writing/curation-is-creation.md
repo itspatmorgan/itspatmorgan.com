@@ -23,7 +23,6 @@ visual:
 image: /images/writing/curation-is-creation/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/curation-is-creation"
 draft: false
-archive: true
 ---
 ‘Curation is Creation’ is the name of a book I picked up last week by [Colin Wright](https://colin.io/). As a designer of information technology, the title caught my eye so... nice job Colin. Today I wanted to express a few of my own thoughts on the topic before diving into his.
 

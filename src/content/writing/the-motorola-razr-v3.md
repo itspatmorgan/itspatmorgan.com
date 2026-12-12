@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-motorola-razr-v3/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-12-motorola-razr"
 draft: false
-archive: true
 ---
 ## Hello designers!
 

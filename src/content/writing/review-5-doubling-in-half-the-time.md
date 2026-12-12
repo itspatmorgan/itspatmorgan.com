@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-5-doubling-in-half-the-time/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-5-doubling-in-half"
 draft: false
-archive: true
 ---
 ## Intro
 

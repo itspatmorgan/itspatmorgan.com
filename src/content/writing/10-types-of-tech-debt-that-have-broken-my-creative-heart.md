@@ -23,7 +23,6 @@ visual:
 image: /images/writing/10-types-of-tech-debt-that-have-broken-my-creative-heart/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-types-of-tech-debt-that-will"
 draft: false
-archive: true
 ---
 If you design software there are 3 things you can be sure of: [death, taxes](https://en.wikipedia.org/wiki/Death_and_taxes_\(idiom\)), and tech debt.
 

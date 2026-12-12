@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-chelsea-boot/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-13-the-chelsea-boot"
 draft: false
-archive: true
 ---
 ## Hello designers!
 

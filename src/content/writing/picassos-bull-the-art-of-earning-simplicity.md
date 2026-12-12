@@ -23,7 +23,6 @@ visual:
 image: /images/writing/picassos-bull-the-art-of-earning-simplicity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/picassos-bull-the-art-of-earning"
 draft: false
-archive: true
 ---
 Picasso’s lithograph series “Le Taureau” (“The Bull”).
 

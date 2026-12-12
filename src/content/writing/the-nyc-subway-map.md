@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-nyc-subway-map/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-10-the-nyc-subway"
 draft: false
-archive: true
 ---
 ## Hello, everyone! 👋
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-fender-stratocaster/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-fender-stratocaster"
 draft: false
-archive: true
 ---
 In the early days of Better by Design, I wrote a series called "Design Gratitude" where I explored designs that stand the test of time and inspire us to elevate our own work. My goal was to highlight the traits of good design in action, providing anyone interested in design with insights they could use to level up their craft and apply to their projects. I paused the series to explore other topics, but it feels like the time is right to bring it back. It's easy to lose yourself in the weeds of your own product when [co-founding a startup](/writing/im-co-founding-a-tech-company), so I want to make sure I take the time to study the greats routinely. It's a literal reminder to myself of what it means for work to be 'Better by Design.'
 

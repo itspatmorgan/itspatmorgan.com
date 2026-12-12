@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-5-zones-of-peak-creative-fitness/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-5-zones-of-peak-creative-fitness"
 draft: false
-archive: true
 ---
 ## Intro
 

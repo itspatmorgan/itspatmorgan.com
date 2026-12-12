@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-nintendo-switch/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-5-the-nintendo-switch"
 draft: false
-archive: true
 ---
 ## Hey friends! 👋
 

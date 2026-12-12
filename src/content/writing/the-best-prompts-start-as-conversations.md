@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-best-prompts-start-as-conversations/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-best-prompts-start-as-conversations"
 draft: false
-archive: true
 ---
 I used to treat AI chat interfaces like they were Google search boxes, trying to craft the perfect prompt from the outset. After all, they look similar enough - just a blank field waiting for a few carefully chosen words.
 

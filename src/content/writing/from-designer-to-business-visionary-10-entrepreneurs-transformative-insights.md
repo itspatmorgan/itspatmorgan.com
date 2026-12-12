@@ -23,7 +23,6 @@ visual:
 image: /images/writing/from-designer-to-business-visionary-10-entrepreneurs-transformative-insights/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/wisdom-from-10-design-entrepreneurs"
 draft: false
-archive: true
 ---
 The software design industry may be in flux, but I’m more bullish than ever on the value of design as a foundational modern business skill.
 

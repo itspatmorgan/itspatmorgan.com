@@ -27,7 +27,6 @@ visual:
 image: /images/writing/im-building-again/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/im-building-again"
 draft: false
-archive: true
 ---
 I started writing online in January 2022, about ten months before ChatGPT came out.
 

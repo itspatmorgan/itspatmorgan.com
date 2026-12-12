@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-enduring-power-of-the-maya-rule/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-maya-rule-for-design-impact"
 draft: false
-archive: true
 ---
 > Design is too important to be left to designers.
 

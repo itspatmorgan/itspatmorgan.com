@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-i-prototype-to-communicate-not-complicate-in-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-prototype-to-communicate-not"
 draft: false
-archive: true
 ---
 Whenever I see a super complex Figma prototype I can only think: “Cool! But why?”
 

@@ -30,6 +30,7 @@ visual:
 image: /images/writing/default-it-or-design-it/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/default-it-or-design-it-968"
 draft: false
+featured: true
 ---
 I wasted too much time early in my design career sweating the wrong details. Now I ask one question before every UI decision:
 

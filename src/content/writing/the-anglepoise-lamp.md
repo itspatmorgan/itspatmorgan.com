@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-anglepoise-lamp/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-20-the-anglepoise"
 draft: false
-archive: true
 ---
 Source: Anglepoise.com
 

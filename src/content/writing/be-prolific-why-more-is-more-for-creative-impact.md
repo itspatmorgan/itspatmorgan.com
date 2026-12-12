@@ -23,7 +23,6 @@ visual:
 image: /images/writing/be-prolific-why-more-is-more-for-creative-impact/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/be-prolific-why-more-is-more-for"
 draft: false
-archive: true
 ---
 As a creative person, it's easy to get caught up in the idea that the quality of your work is the most important thing. However, the truth is that the quantity of your creative output is just as important, if not more so.
 

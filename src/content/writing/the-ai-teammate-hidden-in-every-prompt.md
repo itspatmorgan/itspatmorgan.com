@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-ai-teammate-hidden-in-every-prompt/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-ai-teammate-hidden-in-every-prompt"
 draft: false
-archive: true
 ---
 ## 🌄 Into the Unknown
 

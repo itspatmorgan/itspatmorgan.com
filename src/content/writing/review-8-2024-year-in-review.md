@@ -23,7 +23,6 @@ visual:
 image: /images/writing/review-8-2024-year-in-review/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/2024-year-in-review"
 draft: false
-archive: true
 ---
 Hello friend, Patrick here.
 

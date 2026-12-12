@@ -23,7 +23,6 @@ visual:
 image: /images/writing/figma-helpers-the-custom-library-i-use-to-kickstart-my-designs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/figma-helpers-the-custom-library"
 draft: false
-archive: true
 ---
 ### Front matter:
 

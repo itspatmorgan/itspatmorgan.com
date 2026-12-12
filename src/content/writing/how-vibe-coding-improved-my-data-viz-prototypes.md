@@ -30,6 +30,7 @@ visual:
 image: /images/writing/how-vibe-coding-improved-my-data-viz-prototypes/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-first-time-vibe-coding-actually"
 draft: false
+featured: true
 ---
 
 Not all vibe coding is useful. But sometimes, it actually helps you do the job better, faster.

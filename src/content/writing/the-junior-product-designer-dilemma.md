@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-junior-product-designer-dilemma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-junior-product-designer-dilemma"
 draft: false
-archive: true
 ---
 If you work in-house in product design right now I bet you’ve come across this issue: teams need product designers, there’s junior talent available, but the available jobs aren’t for juniors.
 

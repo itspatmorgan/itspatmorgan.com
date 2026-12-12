@@ -23,7 +23,6 @@ visual:
 image: /images/writing/outside-the-ux-echo-chamber/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/outside-the-ux-echo-chamber"
 draft: false
-archive: true
 ---
 Field & Kouthoofd in conversation. Screenshot taken from this video.
 

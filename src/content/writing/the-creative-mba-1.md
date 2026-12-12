@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-1"
 draft: false
-archive: true
 ---
 > “Design is not a thing you do. It’s a way of life.” - [Alan Fletcher](https://www.alanfletcherarchive.com/biography)
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/breaking-the-ai-agreeability-trap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/breaking-the-ai-agreeability-trap"
 draft: false
-archive: true
 ---
 ## 🌄 Into the Unknown
 

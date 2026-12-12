@@ -23,7 +23,6 @@ visual:
 image: /images/writing/designers-are-a-rare-breed/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designers-are-a-rare-breed"
 draft: false
-archive: true
 ---
 Designers are a rare breed.
 

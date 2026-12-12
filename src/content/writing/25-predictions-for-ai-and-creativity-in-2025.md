@@ -23,7 +23,6 @@ visual:
 image: /images/writing/25-predictions-for-ai-and-creativity-in-2025/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/25-predictions-for-ai-and-creativity"
 draft: false
-archive: true
 ---
 Entering my mystic phase. Made with Midjourney.
 

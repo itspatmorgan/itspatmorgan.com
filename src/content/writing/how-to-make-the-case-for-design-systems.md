@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-to-make-the-case-for-design-systems/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-make-the-case-for-design-systems"
 draft: false
-archive: true
 ---
 Source: Jeremy Brett via UX Collective
 

@@ -23,7 +23,6 @@ visual:
 image: /images/writing/crafting-your-reality-distortion-field/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/from-impossible-to-inevitable-crafting"
 draft: false
-archive: true
 ---
 Sometimes, as an entrepreneur, I feel like I'm going crazy.
 

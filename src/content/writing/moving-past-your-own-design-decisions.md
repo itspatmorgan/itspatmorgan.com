@@ -23,7 +23,6 @@ visual:
 image: /images/writing/moving-past-your-own-design-decisions/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/moving-past-your-own-design-decisions"
 draft: false
-archive: true
 ---
 Last week one of the engineers I work with complimented me on my ability to move on from my past design decisions. She called it “impressive”. I said “thanks”, blushed and started thinking about how I developed that skill.
 

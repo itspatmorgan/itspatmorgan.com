@@ -23,7 +23,6 @@ visual:
 image: /images/writing/guide-dont-command/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/guide-dont-command"
 draft: false
-archive: true
 ---
 Created by me with Midjourney
 

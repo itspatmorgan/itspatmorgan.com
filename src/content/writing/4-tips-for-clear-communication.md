@@ -23,7 +23,6 @@ visual:
 image: /images/writing/4-tips-for-clear-communication/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/tips-for-clear-communication"
 draft: false
-archive: true
 ---
 Some common design jargon - View on Twitter
 

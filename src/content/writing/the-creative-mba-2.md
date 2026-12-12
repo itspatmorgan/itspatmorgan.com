@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-2/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-2"
 draft: false
-archive: true
 ---
 > “Only those to attempt the absurd will achieve the impossible.” - [M.C. Escher](https://mcescher.com/about/biography/)
 

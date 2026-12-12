@@ -23,7 +23,6 @@ visual:
 image: /images/writing/power-law-careers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/power-law-careers"
 draft: false
-archive: true
 ---
 A decade ago, [I chose tech over the arts](/writing/why-i-really-got-into-tech-its-not-what-you-think). Not because I was more talented at code than performing, but because I watched my creative friends struggle: actors waiting tables, musicians scrounging for gigs, writers churning out words for pennies. I wanted interesting, creative work without the feast-or-famine anxiety.
 

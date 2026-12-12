@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-single-most-important-thing/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-single-most-important-thing"
 draft: false
-archive: true
 ---
 ## 1.
 

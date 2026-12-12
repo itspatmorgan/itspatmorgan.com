@@ -25,7 +25,6 @@ visual:
 image: /images/writing/why-creatives-should-treat-their-work-like-athletic-training/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-creatives-should-treat-their"
 draft: false
-archive: true
 ---
 Why are we still clocking in [40-hour work weeks](https://www.npr.org/2021/11/05/1052968060/how-the-40-hour-work-week-became-the-norm)?
 

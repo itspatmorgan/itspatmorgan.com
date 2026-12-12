@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-3-perspectives-that-lead-to-product-innovation/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/sharing-the-product-design-process"
 draft: false
-archive: true
 ---
 ### Hello again, designers!
 

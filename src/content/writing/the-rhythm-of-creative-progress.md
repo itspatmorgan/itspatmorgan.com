@@ -24,6 +24,7 @@ visual:
 image: /images/writing/the-rhythm-of-creative-progress/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-rhythm-of-progress"
 draft: false
+featured: true
 ---
 Most people assume that if you want to get better at something — faster, stronger, more skilled — you should just *go harder more often* and you’ll get results.
 

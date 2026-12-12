@@ -23,7 +23,6 @@ visual:
 image: /images/writing/why-i-burned-out-and-how-im-recovering/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-burned-out-and-how-im-recovering"
 draft: false
-archive: true
 ---
 I left my job at the end of August, completely burned out.
 

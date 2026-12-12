@@ -23,7 +23,6 @@ visual:
 image: /images/writing/staking-my-claim-in-the-scalable-class/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/staking-my-claim-in-the-scalable"
 draft: false
-archive: true
 ---
 Image generated with Visual Electric
 

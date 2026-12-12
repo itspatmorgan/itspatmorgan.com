@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-next-chapter-introducing-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-next-chapter-introducing-unknown"
 draft: false
-archive: true
 ---
 ## Hi friend,
 

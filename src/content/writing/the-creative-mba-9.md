@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-9/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-9"
 draft: false
-archive: true
 ---
 > “A good traveler has no fixed plans and is not intent on arriving.” - [Laozi - Tao Te Ching](https://www.goodreads.com/quotes/357987-a-good-traveler-has-no-fixed-plans-and-is-not)
 

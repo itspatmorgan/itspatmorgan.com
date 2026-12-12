@@ -23,7 +23,6 @@ visual:
 image: /images/writing/the-creative-mba-3/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-3"
 draft: false
-archive: true
 ---
 > “Good design keeps the user happy, the manufacturer in the black, and the aesthete unoffended.” - [Raymond Loewy](https://www.raymondloewy.com/)
 

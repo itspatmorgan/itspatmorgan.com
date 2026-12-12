@@ -23,7 +23,6 @@ visual:
 image: /images/writing/how-i-find-balance-with-creative-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-find-balance-with-creative"
 draft: false
-archive: true
 ---
 Shameless Pink Floyd reference 🎸
 

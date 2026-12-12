@@ -24,6 +24,7 @@ visual:
 image: /images/writing/mac-miller-the-hollow-promise-of-success/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/mac-miller-and-the-hollow-promise"
 draft: false
+featured: true
 ---
 A “dream job” is meaningless if you feel like a ghost inside it.
 

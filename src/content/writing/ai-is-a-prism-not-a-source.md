@@ -23,7 +23,6 @@ visual:
 image: /images/writing/ai-is-a-prism-not-a-source/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/creativity-flows-like-light"
 draft: false
-archive: true
 ---
 Created by me with Midjourney.
 

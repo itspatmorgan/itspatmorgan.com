@@ -19,6 +19,7 @@ visual:
 image: /images/writing/how-i-rebuilt-my-portfolio-with-claude-code/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-rebuilt-my-portfolio-with-claude"
 draft: false
+featured: true
 ---
 For a long time, coding your own portfolio site as a product designer made sense in theory but not in practice. Yes, owning a custom codebase gave you full control. But it also meant doing a bunch of work outside the core competencies of the job just to pitch yourself. For most designers, the tradeoff just wasn’t worth it.
 

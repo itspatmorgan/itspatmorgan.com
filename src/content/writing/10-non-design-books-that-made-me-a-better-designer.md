@@ -23,7 +23,6 @@ visual:
 image: /images/writing/10-non-design-books-that-made-me-a-better-designer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-non-design-books-that-made-me"
 draft: false
-archive: true
 ---
 This week’s post is short and sweet; a listicle of books that made an impact on me and how I think about my work.
 

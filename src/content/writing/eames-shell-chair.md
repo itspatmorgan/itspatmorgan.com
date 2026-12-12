@@ -23,7 +23,6 @@ visual:
 image: /images/writing/eames-shell-chair/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-22-eames-dining"
 draft: false
-archive: true
 ---
 > **“The details are not the details, the details make the product.”**
 > 
