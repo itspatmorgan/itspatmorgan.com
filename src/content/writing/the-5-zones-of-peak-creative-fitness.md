@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 223
-    density: 170
-    steps: 63
-    scale: 359
-    curl: 34
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 966
 image: /images/writing/the-5-zones-of-peak-creative-fitness/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-5-zones-of-peak-creative-fitness"
 draft: false

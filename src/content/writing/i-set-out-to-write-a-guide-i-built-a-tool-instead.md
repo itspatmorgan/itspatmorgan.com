@@ -11,16 +11,9 @@ tags:
   - Design Studio
   - prototyping
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 271
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 229
 image: /images/writing/i-set-out-to-write-a-guide-i-built-a-tool-instead/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/i-set-out-to-write-a-guide-i-built"
 draft: false

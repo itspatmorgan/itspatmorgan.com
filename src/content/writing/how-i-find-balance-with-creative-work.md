@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 286
-    density: 130
-    steps: 87
-    scale: 233
-    curl: 29
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 30
 image: /images/writing/how-i-find-balance-with-creative-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-find-balance-with-creative"
 draft: false

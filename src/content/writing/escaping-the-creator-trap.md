@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 353
-    spacing: 25
-    scale: 356
-    dotSize: 69
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 840
 image: /images/writing/escaping-the-creator-trap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/escaping-the-creator-trap"
 draft: false

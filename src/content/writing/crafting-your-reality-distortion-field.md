@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 49
-    density: 168
-    steps: 104
-    scale: 464
-    curl: 13
-    strokeWidth: 1.3
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 792
 image: /images/writing/crafting-your-reality-distortion-field/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/from-impossible-to-inevitable-crafting"
 draft: false

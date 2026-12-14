@@ -10,16 +10,9 @@ tags:
   - design
   - workflow
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 40
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 997
 image: /images/writing/ai-needs-a-plan/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/ai-needs-a-plan"
 draft: false

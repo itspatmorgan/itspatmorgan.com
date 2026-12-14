@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 554
-    count: 91
-    jitter: 31
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 481
 image: /images/writing/the-creative-mba-4/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-better-digest-4"
 draft: false

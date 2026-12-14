@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 704
-    spacing: 28
-    scale: 240
-    dotSize: 61
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 192
 image: /images/writing/power-law-careers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/power-law-careers"
 draft: false

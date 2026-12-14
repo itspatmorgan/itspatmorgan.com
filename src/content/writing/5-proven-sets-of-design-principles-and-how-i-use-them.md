@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 700
-    levels: 12
-    scale: 301
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 563
 image: /images/writing/5-proven-sets-of-design-principles-and-how-i-use-them/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/5-proven-sets-of-design-principles"
 draft: false

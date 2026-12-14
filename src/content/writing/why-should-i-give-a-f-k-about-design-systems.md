@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 74
-    count: 95
-    jitter: 82
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 1
 image: /images/writing/why-should-i-give-a-f-k-about-design-systems/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-should-i-give-a-fk-about-design"
 draft: false

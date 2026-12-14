@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 719
-    density: 178
-    steps: 129
-    scale: 295
-    curl: 37
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 463
 image: /images/writing/better-by-design-community-digest-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/community-insights-digest-1"
 draft: false

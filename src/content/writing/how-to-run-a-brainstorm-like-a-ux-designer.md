@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 906
-    levels: 14
-    scale: 330
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 769
 image: /images/writing/how-to-run-a-brainstorm-like-a-ux-designer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-run-a-brainstorm-like-a-ux"
 draft: false

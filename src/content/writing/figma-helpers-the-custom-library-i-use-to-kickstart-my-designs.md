@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 832
-    levels: 17
-    scale: 332
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 695
 image: /images/writing/figma-helpers-the-custom-library-i-use-to-kickstart-my-designs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/figma-helpers-the-custom-library"
 draft: false

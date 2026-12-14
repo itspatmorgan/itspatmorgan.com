@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 139
-    spacing: 22
-    scale: 300
-    dotSize: 70
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 626
 image: /images/writing/be-a-skill-surfer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/skill-surfer"
 draft: false

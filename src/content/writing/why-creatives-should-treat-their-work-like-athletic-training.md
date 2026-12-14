@@ -8,21 +8,9 @@ theme: Creative Practice
 tags:
   - Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 677
-    density: 185
-    steps: 95
-    scale: 441
-    curl: 19
-    strokeWidth: 1.3
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 421
 image: /images/writing/why-creatives-should-treat-their-work-like-athletic-training/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-creatives-should-treat-their"
 draft: false

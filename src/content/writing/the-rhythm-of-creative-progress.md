@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 553
-    density: 150
-    steps: 100
-    scale: 320
-    curl: 30
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 297
 image: /images/writing/the-rhythm-of-creative-progress/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-rhythm-of-progress"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 147
-    levels: 14
-    scale: 459
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 10
 image: /images/writing/stardew-valley/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-17-stardew-valley"
 draft: false

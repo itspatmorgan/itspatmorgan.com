@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 271
-    count: 84
-    jitter: 48
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 198
 image: /images/writing/tech-s-continuum-of-control/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/techs-continuum-of-control"
 draft: false

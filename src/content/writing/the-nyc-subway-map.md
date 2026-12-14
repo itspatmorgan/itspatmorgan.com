@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 235
-    levels: 11
-    scale: 488
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 98
 image: /images/writing/the-nyc-subway-map/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-10-the-nyc-subway"
 draft: false

@@ -10,23 +10,9 @@ tags:
   - Portfolio
   - AI Tools
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 427
-    levels: 12
-    scale: 350
-    strokeWidth: 1.2
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 1.5
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 481
 image: /images/writing/turn-your-portfolio-into-a-laboratory/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/turn-your-portfolio-into-a-laboratory"
 draft: false

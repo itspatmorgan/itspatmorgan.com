@@ -9,21 +9,9 @@ tags:
   - AI
   - Portfolio
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 748
-    density: 121
-    steps: 120
-    scale: 329
-    curl: 30
-    strokeWidth: 1.2
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 492
 image: /images/writing/narrowing-ais-field-of-view/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/narrowing-ais-field-of-view"
 draft: false

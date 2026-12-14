@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 199
-    levels: 9
-    scale: 466
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 62
 image: /images/writing/teenage-engineering-op-1-the-micro-synth-with-massive-impact/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/teenage-engineering-op-1-the-micro"
 draft: false

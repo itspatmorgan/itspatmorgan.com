@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 962
-    density: 175
-    steps: 93
-    scale: 399
-    curl: 28
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 706
 image: /images/writing/10-youtube-channels-to-ignite-your-creative-spark/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-youtube-channels-to-ignite-your"
 draft: false

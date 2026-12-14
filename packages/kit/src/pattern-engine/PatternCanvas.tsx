@@ -1,5 +1,5 @@
 import { useEffect, useRef, type Ref } from 'react';
-import { patternById, type Theme } from './index';
+import { patternById, type Settings, type Theme } from './index';
 import { createPatternRenderer, type PatternRenderer, type RenderMode, type RenderStats } from './renderer';
 
 export interface PatternCanvasProps {
@@ -12,6 +12,8 @@ export interface PatternCanvasProps {
   motion?: boolean;
   /** Follows the pointer. */
   pointer?: boolean;
+  /** Scale, detail, weight, ink, speed and grain; any left out keep their designed value. */
+  settings?: Partial<Settings>;
   className?: string;
   /** Describes the art for people who can't see it. Leave empty for decoration. */
   label?: string;
@@ -21,16 +23,25 @@ export interface PatternCanvasProps {
 }
 
 /** A pattern from the pattern engine, sized to its box. Give it a box with a size, such as an aspect ratio. */
-export default function PatternCanvas({ pattern, seed = 1, theme = 'dark', mode = 'standard', motion = true, pointer = true, className, label, onStats, renderer }: PatternCanvasProps) {
+export default function PatternCanvas({ pattern, seed = 1, theme = 'dark', mode = 'standard', motion = true, pointer = true, settings, className, label, onStats, renderer }: PatternCanvasProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const running = useRef<PatternRenderer | null>(null);
   const stats = useRef(onStats);
   stats.current = onStats;
+  // Compared by value, so a settings object made fresh on each render doesn't rebuild the pattern.
+  const settingsKey = JSON.stringify(settings ?? {});
 
   useEffect(() => {
     const found = patternById(pattern);
     if (!canvas.current || !found) return;
-    const r = createPatternRenderer(canvas.current, { pattern: found, seed, theme, mode, motion, pointer, onStats: (s) => stats.current?.(s) });
+    let r: PatternRenderer;
+    try {
+      r = createPatternRenderer(canvas.current, { pattern: found, seed, theme, mode, motion, pointer, settings, onStats: (s) => stats.current?.(s) });
+    } catch (error) {
+      // Without WebGL2 the canvas stays empty and the box behind it shows; the page goes on.
+      console.warn('Pattern engine:', error);
+      return;
+    }
     running.current = r;
     if (typeof renderer === 'function') renderer(r);
     else if (renderer) renderer.current = r;
@@ -45,8 +56,8 @@ export default function PatternCanvas({ pattern, seed = 1, theme = 'dark', mode 
 
   useEffect(() => {
     const found = patternById(pattern);
-    if (found) running.current?.set({ pattern: found, seed, theme, mode, motion, pointer });
-  }, [pattern, seed, theme, mode, motion, pointer]);
+    if (found) running.current?.set({ pattern: found, seed, theme, mode, motion, pointer, settings: JSON.parse(settingsKey) });
+  }, [pattern, seed, theme, mode, motion, pointer, settingsKey]);
 
   return <canvas ref={canvas} className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ display: 'block', width: '100%', height: '100%' }} />;
 }

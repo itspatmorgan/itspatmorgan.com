@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 677
-    spacing: 17
-    scale: 279
-    dotSize: 67
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 165
 image: /images/writing/the-design-founders-juggling-act/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-design-founders-juggling-act"
 draft: false

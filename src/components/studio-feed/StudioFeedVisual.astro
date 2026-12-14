@@ -2,7 +2,7 @@
 import PixelWaveText from "@/components/PixelWaveText.astro";
 import Logo from "@/components/layout/Logo.astro";
 import { drawings } from "@/data/studio-feed";
-import { GenerativePatternSurface } from "@itspatmorgan/kit/generative-art/GenerativePatternSurface";
+import { PatternArt } from "@itspatmorgan/kit/pattern-engine/PatternArt";
 
 // A Studio feed item's visual. One the site draws live (`drawings`) uses the site's own components; any other shows the
 // stills the sync drew in Studio, in light and dark. It fills the box its tile gives it.
@@ -17,64 +17,14 @@ const { id, title, size = "tile" } = Astro.props;
 const large = size === "large";
 const preview = drawings[id];
 
-const patternEngineDarkConfig = {
-  type: "flow-field",
-  seed: 256,
-  density: 200,
-  steps: 120,
-  scale: 280,
-  curl: 40,
-  strokeWidth: 1.2,
-  opacity: 78,
-  color: "copper",
-} as const;
-
-const patternEngineLightConfig = {
-  type: "flow-field",
-  seed: 256,
-  density: 200,
-  steps: 120,
-  scale: 280,
-  curl: 40,
-  strokeWidth: 1.2,
-  opacity: 52,
-  color: "bronze",
-} as const;
-
-const patternEngineMotion = {
-  mode: "ambient",
-  speed: 18,
-  intensity: 22,
-} as const;
+// Pattern Engine's tile plays one of its patterns, as an article's art does.
+const patternEngineVisual = { pattern: "streamlines", seed: 256 };
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-card texture-bg">
   {preview === "pattern-engine" && (
     <div class="absolute inset-0" data-preview="pattern-engine">
-      <div class="absolute inset-0 hidden bg-[#1a1816] dark:block">
-        <GenerativePatternSurface
-          name="lab-pattern-engine-dark"
-          config={patternEngineDarkConfig}
-          lightConfig={patternEngineDarkConfig}
-          motion={patternEngineMotion}
-          duration={2400}
-          className="absolute inset-0 opacity-90"
-          client:only="react"
-        />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a1816]/70 via-transparent to-transparent"></div>
-      </div>
-      <div class="absolute inset-0 block bg-[#f5f1ec] dark:hidden">
-        <GenerativePatternSurface
-          name="lab-pattern-engine-light"
-          config={patternEngineLightConfig}
-          lightConfig={patternEngineLightConfig}
-          motion={patternEngineMotion}
-          duration={2400}
-          className="absolute inset-0"
-          client:only="react"
-        />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f5f1ec]/60 via-transparent to-transparent"></div>
-      </div>
+      <PatternArt visual={patternEngineVisual} pointer={false} client:only="react" />
     </div>
   )}
 

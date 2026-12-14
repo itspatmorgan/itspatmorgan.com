@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 314
-    spacing: 25
-    scale: 327
-    dotSize: 66
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 801
 image: /images/writing/my-pathless-path-into-technology-design-and-beyond/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/my-pathless-path-into-technology"
 draft: false

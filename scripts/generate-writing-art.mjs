@@ -1,24 +1,23 @@
 /**
- * Generate deterministic editorial feature images for writing articles.
+ * Draw each writing article's art and share image with the kit's pattern engine.
  *
  * Run from the repo root:
  *   node scripts/generate-writing-art.mjs [--slug article-slug] [--dry-run] [--overwrite-visual] [--overwrite-image]
  *
- * The website repo owns `visual` and generated `image` frontmatter. Obsidian
- * sync preserves those fields, but does not need to carry them in draft notes.
+ * An article without art (or with art from the retired Canvas engine) gets a pattern from its theme's family and a
+ * seed, both from its slug (packages/kit/src/pattern-engine/visual.ts). Its share image is that art's still in dark
+ * mode, drawn by the same WebGL code the page runs, in headless Chromium. A targeted run (--slug) always redraws the
+ * image, so tuning an article's art in Pattern Engine and pasting it into its frontmatter takes one command.
+ *
+ * Needs Playwright's Chromium once: pnpm exec playwright install chromium (or set CHROMIUM_PATH to a Chromium binary).
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
+import { build } from 'esbuild';
+import { chromium } from 'playwright';
 import sharp from 'sharp';
 import YAML from 'yaml';
-// One engine for article art: the same generators draw the live visual on the page and this share image.
-import { brand, resolveLayerColor, CANVAS_W as W, CANVAS_H as H } from '@itspatmorgan/kit/generative-art/themes';
-import { generateFlowField } from '@itspatmorgan/kit/generative-art/generators/flowField';
-import { generateDotGrid } from '@itspatmorgan/kit/generative-art/generators/dotGrid';
-import { generateIsolines } from '@itspatmorgan/kit/generative-art/generators/isoline';
-import { generateVoronoi } from '@itspatmorgan/kit/generative-art/generators/voronoi';
-import { attractorAlpha, attractorDensity, generateAttractor } from '@itspatmorgan/kit/generative-art/generators/attractor';
 
 const CLI = parseArgs(process.argv.slice(2));
 const DRY_RUN = CLI.flags.has('dry-run');
@@ -29,32 +28,49 @@ const TARGET_SLUG = CLI.options.slug;
 const WRITING_DIR = resolve('src/content/writing');
 const IMAGE_ROOT = resolve('public/images/writing');
 
-const themeDefaults = {
-  AI: {
-    seedOffset: 42,
-    visual: { theme: 'AI', background: 'warm-dark-gray', generator: { type: 'strange-attractor', seed: 42, opacity: 85, color: 'copper' }, texture: 20, grain: 24 },
-  },
-  Design: {
-    seedOffset: 137,
-    visual: { theme: 'Design', background: 'warm-dark-gray', generator: { type: 'isoline', seed: 137, levels: 12, scale: 350, strokeWidth: 0.7, opacity: 75, color: 'copper' }, texture: 0, grain: 24 },
-  },
-  'Systems Thinking': {
-    seedOffset: 73,
-    visual: { theme: 'Systems Thinking', background: 'warm-dark-gray', generator: { type: 'voronoi', seed: 73, count: 60, jitter: 60, strokeWidth: 0.6, opacity: 75, color: 'copper' }, texture: 0, grain: 24 },
-  },
-  'Creative Practice': {
-    seedOffset: 256,
-    visual: { theme: 'Creative Practice', background: 'warm-dark-gray', generator: { type: 'flow-field', seed: 256, density: 150, steps: 100, scale: 320, curl: 30, strokeWidth: 1.0, opacity: 75, color: 'copper' }, texture: 20, grain: 24 },
-  },
-  Career: {
-    seedOffset: 512,
-    visual: { theme: 'Career', background: 'warm-dark-gray', generator: { type: 'dot-grid', seed: 512, spacing: 22, scale: 300, dotSize: 70, opacity: 70, color: 'copper' }, texture: 0, grain: 24 },
-  },
-  default: {
-    seedOffset: 256,
-    visual: { theme: 'default', background: 'warm-dark-gray', generator: { type: 'flow-field', seed: 256, density: 150, steps: 100, scale: 320, curl: 30, strokeWidth: 1.0, opacity: 75, color: 'copper' }, texture: 20, grain: 24 },
-  },
-};
+const W = 1200;
+const H = 630;
+const KIT = resolve('packages/kit/src/pattern-engine');
+
+// The kit is TypeScript; bundle the two pieces this script needs. The visual rules run here, the renderer in the page.
+async function bundle(contents, platform) {
+  const result = await build({ stdin: { contents, resolveDir: KIT, loader: 'ts' }, bundle: true, write: false, format: platform === 'node' ? 'esm' : 'iife', platform, logLevel: 'error' });
+  return result.outputFiles[0].text;
+}
+
+const { articleVisual } = await import(`data:text/javascript;base64,${Buffer.from(await bundle("export { articleVisual } from './visual.ts';", 'node')).toString('base64')}`);
+
+const RENDER_PAGE = `
+import { createPatternRenderer, patternById } from './index.ts';
+const canvas = document.createElement('canvas');
+canvas.style.cssText = 'position:absolute;left:0;top:0;width:${W}px;height:${H}px';
+document.body.appendChild(canvas);
+let renderer = null;
+// The still, dark, as the share image shows it. Read back in the same task the frame is drawn in.
+window.drawStill = (visual) => {
+  renderer?.dispose();
+  renderer = createPatternRenderer(canvas, { pattern: patternById(visual.pattern), seed: visual.seed, settings: visual.settings ?? {}, theme: 'dark', motion: false, pointer: false, maxPixelRatio: 1 });
+  renderer.renderAt();
+  return canvas.toDataURL('image/png');
+};`;
+
+let page = null;
+let browser = null;
+async function drawStill(visual) {
+  if (!page) {
+    browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH || undefined,
+      // The machine's GPU where headless Chromium has one; a software one otherwise.
+      args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
+    });
+    page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    page.on('pageerror', (error) => console.error(`  page error: ${error.message}`));
+    await page.setContent('<body style="margin:0"></body>');
+    await page.addScriptTag({ content: await bundle(RENDER_PAGE, 'browser') });
+  }
+  const url = await page.evaluate((v) => window.drawStill(v), visual);
+  return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+}
 
 let updated = 0;
 let generated = 0;
@@ -141,166 +157,14 @@ function appendField(lines, key, value) {
   lines.push(`${key}: ${needsQuotes ? `"${stringValue.replace(/"/g, '\\"')}"` : stringValue}`);
 }
 
-function slugSeed(slug) {
-  let hash = 2166136261;
-  for (const char of slug) {
-    hash ^= char.charCodeAt(0);
-    hash = Math.imul(hash, 16777619);
-  }
-  return Math.abs(hash) % 999 + 1;
-}
-
-function hexToRgb(hex) {
-  return [
-    parseInt(hex.slice(1, 3), 16),
-    parseInt(hex.slice(3, 5), 16),
-    parseInt(hex.slice(5, 7), 16),
-  ];
-}
-
-function deriveVisual(fields, slug) {
-  const theme = fields.theme || 'default';
-  const defaults = themeDefaults[theme] ?? themeDefaults.default;
-  const visual = structuredClone(defaults.visual);
-  visual.theme = theme;
-  visual.generator.seed = ((slugSeed(slug) + defaults.seedOffset - 1) % 999) + 1;
-  varySettings(visual.generator, slug);
-  if (visual.generator.type === 'strange-attractor') visual.generator.seed = fullAttractorSeed(visual.generator.seed);
-  return {
-    version: 1,
-    ...visual,
-  };
-}
-
-// Each article's own settings inside its theme's ranges, so articles on one topic
-// read as siblings rather than copies. Deterministic: the same slug always draws the same art.
-const settingRanges = {
-  'flow-field': { density: [100, 220], steps: [60, 140], scale: [180, 480], curl: [10, 60], strokeWidth: [0.7, 1.3, 0.1] },
-  isoline: { levels: [8, 18], scale: [220, 520], strokeWidth: [0.7, 1.0, 0.1] },
-  voronoi: { count: [30, 120], jitter: [30, 90], strokeWidth: [0.5, 0.8, 0.1] },
-  'dot-grid': { spacing: [16, 30], scale: [200, 420], dotSize: [50, 90] },
-};
-
-// Some attractor seeds collapse to a few dots or one thin curve. Step to the next seed
-// until the shape covers enough of the canvas to read as a picture.
-function fullAttractorSeed(seed) {
-  for (let candidate = seed, tries = 0; tries < 50; candidate = (candidate % 999) + 1, tries++) {
-    const { density } = attractorDensity(generateAttractor({ seed: candidate }));
-    let lit = 0;
-    for (const value of density) if (value > 0) lit++;
-    if (lit / (W * H) >= 0.06) return candidate;
-  }
-  return seed;
-}
-
-function varySettings(generator, slug) {
-  const ranges = settingRanges[generator.type];
-  if (!ranges) return;
-  let state = slugSeed(`${slug}:settings`) * 2654435761;
-  const next = () => {
-    state = Math.imul(state ^ (state >>> 15), 2246822519) + 0x9e3779b9;
-    return ((state >>> 0) % 10000) / 10000;
-  };
-  for (const [key, [min, max, step = 1]] of Object.entries(ranges)) {
-    const value = min + next() * (max - min);
-    generator[key] = Math.round(value / step) * step;
-    if (step < 1) generator[key] = Number(generator[key].toFixed(2));
-  }
-}
-
 function generatedImagePath(slug) {
   return `/images/writing/${slug}/feature.jpg`;
 }
 
-function backgroundColor(visual) {
-  if (visual.background === 'paper') return brand.paper;
-  if (visual.background === 'off-white') return brand.offWhite;
-  return brand.warmDarkGray;
-}
-
-// The same attractor the article page draws, so the share image matches the page art.
-function renderAttractorBuffer(visual) {
-  const generator = visual.generator;
-  const bg = hexToRgb(backgroundColor(visual));
-  const fg = hexToRgb(resolveLayerColor(generator.color));
-  const { density, maxDensity } = attractorDensity(generateAttractor(generator));
-  const output = Buffer.alloc(W * H * 3);
-
-  for (let i = 0; i < W * H; i++) {
-    const alpha = attractorAlpha(density[i], maxDensity, generator.opacity) / 255;
-    const px = i * 3;
-    output[px] = Math.round(bg[0] * (1 - alpha) + fg[0] * alpha);
-    output[px + 1] = Math.round(bg[1] * (1 - alpha) + fg[1] * alpha);
-    output[px + 2] = Math.round(bg[2] * (1 - alpha) + fg[2] * alpha);
-  }
-
-  return output;
-}
-
-const point = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
-const segment = ([x1, y1, x2, y2]) => `M ${point(x1, y1)} L ${point(x2, y2)}`;
-
-function renderGenerator(generator) {
-  const color = resolveLayerColor(generator.color);
-
-  if (generator.type === 'flow-field') {
-    const paths = generateFlowField(generator)
-      .map(({ points }) => `<path d="${points.map(([x, y], i) => `${i ? 'L' : 'M'} ${point(x, y)}`).join(' ')}" />`)
-      .join('');
-    return `<g stroke="${color}" fill="none" stroke-width="${generator.strokeWidth}" opacity="${(generator.opacity / 100) * 0.65}" stroke-linecap="round" stroke-linejoin="round">${paths}</g>`;
-  }
-
-  if (generator.type === 'dot-grid') {
-    const dots = generateDotGrid(generator).map((dot) => `<circle cx="${dot.cx.toFixed(1)}" cy="${dot.cy.toFixed(1)}" r="${dot.r.toFixed(2)}" />`).join('');
-    return `<g fill="${color}" opacity="${(generator.opacity / 100) * 0.80}">${dots}</g>`;
-  }
-
-  if (generator.type === 'isoline') {
-    const paths = generateIsolines(generator).map((level) => `<path d="${level.map(segment).join(' ')}" />`).join('');
-    return `<g stroke="${color}" fill="none" stroke-width="${generator.strokeWidth}" opacity="${(generator.opacity / 100) * 0.70}" stroke-linecap="round" stroke-linejoin="round">${paths}</g>`;
-  }
-
-  if (generator.type === 'voronoi') {
-    const d = generateVoronoi(generator).map(segment).join(' ');
-    return `<g stroke="${color}" fill="none" stroke-width="${generator.strokeWidth}" opacity="${(generator.opacity / 100) * 0.75}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" /></g>`;
-  }
-
-  throw new Error(`No share image renderer for ${generator.type}`);
-}
-
-function renderSvg(visual) {
-  const bg = backgroundColor(visual);
-  const layer = renderGenerator(visual.generator);
-
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${W}" height="${H}" fill="${bg}" />
-  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.72 0.68" numOctaves="4" stitchTiles="stitch" />
-    <feColorMatrix type="saturate" values="0" />
-  </filter>
-  ${layer}
-  <rect width="${W}" height="${H}" filter="url(#grain)" opacity="${(visual.grain / 100) * 0.16}" style="mix-blend-mode:screen" />
-</svg>`;
-}
-
-async function writeOptimizedImage(visual, outPath) {
+async function writeImage(visual, outPath) {
   if (DRY_RUN) return;
   mkdirSync(dirname(outPath), { recursive: true });
-
-  if (visual.generator.type === 'strange-attractor') {
-    await sharp(renderAttractorBuffer(visual), {
-      raw: { width: W, height: H, channels: 3 },
-    })
-      .jpeg({ quality: 82, progressive: true, mozjpeg: true })
-      .toFile(outPath);
-    return;
-  }
-
-  const svg = renderSvg(visual);
-  await sharp(Buffer.from(svg))
-    .resize(W, H, { fit: 'cover' })
-    .jpeg({ quality: 82, progressive: true, mozjpeg: true })
-    .toFile(outPath);
+  await sharp(await drawStill(visual)).jpeg({ quality: 82, progressive: true, mozjpeg: true }).toFile(outPath);
 }
 
 async function processFile(fileName) {
@@ -316,8 +180,10 @@ async function processFile(fileName) {
   const fields = YAML.parse(parsed.raw) ?? {};
   let changed = false;
 
-  if (!fields.visual || OVERWRITE_VISUAL) {
-    fields.visual = deriveVisual(fields, slug);
+  // Art from the retired Canvas engine (version 1) is replaced, as is missing art.
+  const replaceVisual = !fields.visual || fields.visual.version !== 2 || OVERWRITE_VISUAL;
+  if (replaceVisual) {
+    fields.visual = articleVisual(slug, fields.theme);
     changed = true;
   }
 
@@ -326,8 +192,8 @@ async function processFile(fileName) {
   const imageIsGenerated = fields.image === imagePath;
   const imageExists = existsSync(imageOutPath);
 
-  if (!imageIsGenerated || !imageExists || OVERWRITE_IMAGE) {
-    await writeOptimizedImage(fields.visual, imageOutPath);
+  if (replaceVisual || !imageIsGenerated || !imageExists || OVERWRITE_IMAGE || TARGET_SLUG) {
+    await writeImage(fields.visual, imageOutPath);
     fields.image = imagePath;
     changed = true;
     generated++;
@@ -368,5 +234,6 @@ for (const file of files) {
   }
 }
 
+await browser?.close();
 console.log(`\nDone. ${updated} updated, ${generated} images generated, ${skipped} unchanged, ${errors} errors.`);
 if (errors > 0) process.exit(1);

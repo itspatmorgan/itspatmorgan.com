@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 99
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 56
 image: /images/writing/breaking-the-ai-agreeability-trap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/breaking-the-ai-agreeability-trap"
 draft: false

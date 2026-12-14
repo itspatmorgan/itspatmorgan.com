@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 724
-    spacing: 22
-    scale: 300
-    dotSize: 70
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 212
 image: /images/writing/24-things-i-know-after-10-years-in-tech-i-wish-i-d-known-in-year-1/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/24-things-i-know-after-10-years-in"
 draft: false

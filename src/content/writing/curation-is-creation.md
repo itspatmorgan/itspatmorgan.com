@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 670
-    density: 197
-    steps: 138
-    scale: 444
-    curl: 43
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 414
 image: /images/writing/curation-is-creation/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/curation-is-creation"
 draft: false

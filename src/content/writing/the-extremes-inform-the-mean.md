@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 690
-    count: 34
-    jitter: 40
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 617
 image: /images/writing/the-extremes-inform-the-mean/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-extremes-inform-the-mean"
 draft: false

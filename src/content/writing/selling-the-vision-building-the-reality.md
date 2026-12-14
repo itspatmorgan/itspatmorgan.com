@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 876
-    count: 56
-    jitter: 37
-    strokeWidth: 0.5
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 803
 image: /images/writing/selling-the-vision-building-the-reality/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/selling-the-vision-building-the-reality"
 draft: false

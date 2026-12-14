@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 488
-    spacing: 28
-    scale: 292
-    dotSize: 69
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 975
 image: /images/writing/why-i-really-got-into-tech-its-not-what-you-think/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-really-got-into-tech-its-not"
 draft: false

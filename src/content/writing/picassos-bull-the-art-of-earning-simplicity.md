@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 208
-    levels: 9
-    scale: 417
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 71
 image: /images/writing/picassos-bull-the-art-of-earning-simplicity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/picassos-bull-the-art-of-earning"
 draft: false

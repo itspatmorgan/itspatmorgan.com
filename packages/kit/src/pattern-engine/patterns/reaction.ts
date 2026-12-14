@@ -12,13 +12,14 @@ export const reactionDiffusion: Pattern = {
   label: 'Reaction–diffusion',
   motion: 'Coral grows out from a few seeds and keeps shifting; the pointer seeds new growth.',
   stillAt: 7,
+  settings: { scale: { label: 'Scale', min: 0.7, max: 1.5, step: 0.05 }, detail: { label: 'Seeds', min: 0.5, max: 3, step: 0.05 } },
   create(ctx) {
     const { gl } = ctx;
-    const gh = GRID_HEIGHT, gw = Math.round((GRID_HEIGHT * ctx.width) / ctx.height);
+    const gh = Math.round(GRID_HEIGHT / ctx.settings.scale), gw = Math.round((gh * ctx.width) / ctx.height);
     const random = rng(ctx.seed);
     const start = new Float32Array(gw * gh * 4);
     for (let i = 0; i < gw * gh; i++) start[i * 4] = 1;
-    for (let s = 0; s < 6; s++) {
+    for (let s = 0, seeds = Math.round(6 * ctx.settings.detail); s < seeds; s++) {
       const x0 = Math.floor(gw * (0.15 + random() * 0.7)), y0 = Math.floor(gh * (0.2 + random() * 0.6));
       for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) start[((y0 + y) * gw + x0 + x) * 4 + 1] = 1;
     }

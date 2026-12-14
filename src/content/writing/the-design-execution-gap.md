@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 709
-    levels: 8
-    scale: 438
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 572
 image: /images/writing/the-design-execution-gap/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-design-execution-gap-8db"
 draft: false

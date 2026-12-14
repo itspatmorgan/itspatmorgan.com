@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 89
-    density: 123
-    steps: 119
-    scale: 391
-    curl: 58
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 832
 image: /images/writing/dangerous-lies-creators-tell-themselves/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/dangerous-lies-creative-professionals"
 draft: false

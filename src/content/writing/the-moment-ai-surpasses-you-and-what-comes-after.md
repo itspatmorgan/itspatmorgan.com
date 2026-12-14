@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 994
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: planet
+  seed: 952
 image: /images/writing/the-moment-ai-surpasses-you-and-what-comes-after/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-moment-ai-surpasses-youand-what"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 635
-    levels: 11
-    scale: 330
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 498
 image: /images/writing/the-pedestal-collection/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-7-the-pedestal-collection"
 draft: false

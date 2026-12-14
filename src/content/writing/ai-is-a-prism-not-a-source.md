@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 436
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 394
 image: /images/writing/ai-is-a-prism-not-a-source/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/creativity-flows-like-light"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 44
-    levels: 12
-    scale: 442
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 906
 image: /images/writing/1-figma-file-type-7-types-of-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/1-figma-file-type-7-types-of-work"
 draft: false

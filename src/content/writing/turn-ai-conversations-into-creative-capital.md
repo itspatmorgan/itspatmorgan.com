@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 252
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 210
 image: /images/writing/turn-ai-conversations-into-creative-capital/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/turn-ai-conversations-into-creative"
 draft: false

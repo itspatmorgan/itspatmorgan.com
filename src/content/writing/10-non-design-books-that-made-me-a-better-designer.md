@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 576
-    levels: 18
-    scale: 430
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 439
 image: /images/writing/10-non-design-books-that-made-me-a-better-designer/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-non-design-books-that-made-me"
 draft: false

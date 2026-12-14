@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 117
-    density: 175
-    steps: 106
-    scale: 191
-    curl: 40
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 860
 image: /images/writing/the-single-most-important-thing/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-single-most-important-thing"
 draft: false

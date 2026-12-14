@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 646
-    spacing: 20
-    scale: 227
-    dotSize: 52
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 134
 image: /images/writing/why-i-went-video-first-with-my-design-portfolio-and-how-you-can-too/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-went-video-first"
 draft: false

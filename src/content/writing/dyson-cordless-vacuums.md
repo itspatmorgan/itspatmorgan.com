@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 834
-    levels: 9
-    scale: 401
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 697
 image: /images/writing/dyson-cordless-vacuums/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-11-dyson-cordless"
 draft: false

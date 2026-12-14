@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 546
-    density: 106
-    steps: 64
-    scale: 416
-    curl: 33
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 290
 image: /images/writing/review-4-1-year-70-articles-28-000-growth/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-4-1-year-70-articles"
 draft: false

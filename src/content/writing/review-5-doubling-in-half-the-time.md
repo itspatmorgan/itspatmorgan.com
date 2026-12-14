@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 505
-    density: 107
-    steps: 139
-    scale: 356
-    curl: 17
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 249
 image: /images/writing/review-5-doubling-in-half-the-time/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-5-doubling-in-half"
 draft: false

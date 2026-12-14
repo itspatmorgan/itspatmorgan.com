@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 533
-    density: 138
-    steps: 124
-    scale: 293
-    curl: 38
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 277
 image: /images/writing/review-1-zero-to-one/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designer-preneur-1-zero-to-one"
 draft: false

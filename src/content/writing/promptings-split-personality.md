@@ -10,16 +10,9 @@ tags:
   - Prompting
   - Systems
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 586
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 541
 image: /images/writing/promptings-split-personality/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/promptings-split-personality"
 draft: false

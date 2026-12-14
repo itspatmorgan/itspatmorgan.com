@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 1
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 958
 image: /images/writing/the-best-prompts-start-as-conversations/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-best-prompts-start-as-conversations"
 draft: false

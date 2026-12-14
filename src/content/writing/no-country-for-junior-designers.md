@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 309
-    spacing: 25
-    scale: 225
-    dotSize: 66
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 796
 image: /images/writing/no-country-for-junior-designers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/no-country-for-junior-designers"
 draft: false

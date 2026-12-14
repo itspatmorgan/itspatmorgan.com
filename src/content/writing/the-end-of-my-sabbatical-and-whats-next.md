@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 733
-    spacing: 18
-    scale: 206
-    dotSize: 90
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 221
 image: /images/writing/the-end-of-my-sabbatical-and-whats-next/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-end-of-my-sabbatical-and-whats"
 draft: false

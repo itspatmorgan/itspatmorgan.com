@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 530
-    levels: 13
-    scale: 439
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 393
 image: /images/writing/porsche-911-a-dream-in-the-shape-of-a-sports-car/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-the-porsche-911-is-better-by"
 draft: false

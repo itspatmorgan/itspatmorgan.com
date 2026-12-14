@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 658
-    spacing: 28
-    scale: 227
-    dotSize: 56
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 146
 image: /images/writing/from-equity-to-awakening/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/from-equity-to-awakening"
 draft: false

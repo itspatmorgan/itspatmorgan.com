@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 341
-    spacing: 17
-    scale: 223
-    dotSize: 52
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 828
 image: /images/writing/the-dawn-of-the-tech-generalist-renaissance/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-dawn-of-the-tech-generalist-renaissance"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 359
-    levels: 12
-    scale: 350
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 222
 image: /images/writing/10-heuristics-to-simplify-design-decision-making/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-heuristics-to-simplify-design-d17"
 draft: false

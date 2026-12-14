@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 830
-    density: 149
-    steps: 135
-    scale: 210
-    curl: 16
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 574
 image: /images/writing/7-rules-of-improv-comedy-that-made-me-a-better-creative-professional/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/7-principles-of-improv-comedy-that"
 draft: false

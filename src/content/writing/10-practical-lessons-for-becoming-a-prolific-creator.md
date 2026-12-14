@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 78
-    density: 139
-    steps: 108
-    scale: 194
-    curl: 58
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 821
 image: /images/writing/10-practical-lessons-for-becoming-a-prolific-creator/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-practical-lessons-for-becoming"
 draft: false

@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 952
-    spacing: 24
-    scale: 375
-    dotSize: 80
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 440
 image: /images/writing/10-books-that-shaped-how-i-think-about-tech-life-and-creativity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-books-that-shaped-how-i-think"
 draft: false

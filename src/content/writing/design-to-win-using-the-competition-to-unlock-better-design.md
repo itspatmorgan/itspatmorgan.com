@@ -9,19 +9,9 @@ tags:
   - Research
   - Enterprise
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 659
-    levels: 17
-    scale: 257
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 522
 image: /images/writing/design-to-win-using-the-competition-to-unlock-better-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-use-the-power-of-competition"
 draft: false

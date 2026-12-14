@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 844
-    levels: 11
-    scale: 386
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 707
 image: /images/writing/introducing-the-us-wds-color-library-for-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/introducing-the-us-wds-color-library"
 draft: false

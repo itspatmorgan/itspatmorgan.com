@@ -10,16 +10,9 @@ tags:
   - Voice
   - Productivity
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 317
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor-3d
+  seed: 275
 image: /images/writing/voice-is-the-missing-link/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/voice-is-the-missing-link"
 draft: false

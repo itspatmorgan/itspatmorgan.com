@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 409
-    count: 53
-    jitter: 85
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 336
 image: /images/writing/understanding-market-readiness-with-the-overton-window/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/understanding-market-readiness-with"
 draft: false

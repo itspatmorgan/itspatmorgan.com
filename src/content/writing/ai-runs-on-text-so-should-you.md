@@ -10,16 +10,9 @@ tags:
   - Markdown
   - Knowledge Management
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 334
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 290
 image: /images/writing/ai-runs-on-text-so-should-you/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/ai-runs-on-text-so-should-you"
 draft: false

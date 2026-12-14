@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 59
-    levels: 16
-    scale: 273
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 921
 image: /images/writing/the-nintendo-switch/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-5-the-nintendo-switch"
 draft: false

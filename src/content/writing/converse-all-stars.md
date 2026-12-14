@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 650
-    levels: 9
-    scale: 440
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 513
 image: /images/writing/converse-all-stars/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-9-converse-all-stars"
 draft: false

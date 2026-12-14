@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 190
-    count: 118
-    jitter: 82
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 117
 image: /images/writing/from-designer-to-business-visionary-10-entrepreneurs-transformative-insights/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/wisdom-from-10-design-entrepreneurs"
 draft: false

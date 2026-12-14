@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 782
-    spacing: 18
-    scale: 267
-    dotSize: 67
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 270
 image: /images/writing/why-i-burned-out-and-how-im-recovering/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/why-i-burned-out-and-how-im-recovering"
 draft: false

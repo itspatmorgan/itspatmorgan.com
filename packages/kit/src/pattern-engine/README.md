@@ -1,8 +1,8 @@
 # Pattern engine
 
 Generative patterns drawn with WebGL2. Every pattern has a still and a motion, answers the pointer, and can be drawn
-standard or as ASCII. It succeeds the Canvas engine in `../generative-art/`, which article art still uses until the
-theme mapping moves over.
+standard or as ASCII. It draws every article's art, live on the page and as its share image, and Pattern Engine in
+Studio is its editor.
 
 ```ts
 import { createPatternRenderer, patternById } from '@itspatmorgan/kit/pattern-engine';
@@ -29,12 +29,28 @@ renderer.dispose();
 - **ASCII** (`ascii.ts`) is one pass over any pattern's finished image: tone picks a character, and a cell holding a
   clear line gets a line character that follows it. Tone patterns (planet, field) set their own type instead.
 
+## Settings
+
+Every pattern takes the same six settings (`Settings` in `core.ts`), each 1 at its designed value: **scale** and
+**detail**, which each pattern names for what they do in it (`Pattern.settings`: Levels in Contours, Exposure in the
+strange attractor), and **weight**, **ink**, **speed** and **grain**, which work the same everywhere. Scale and detail
+can change what a pattern builds, so changing them rebuilds it; the rest are uniforms. `settingsFor(pattern)` lists a
+pattern's settings with their ranges, for a tool to draw controls from.
+
+## Article art
+
+`visual.ts` holds an article's art as its frontmatter has it (`version: 2`, pattern, seed, changed settings), the
+pattern family each writing theme draws from (`themeFamilies`), the default art for a slug (`articleVisual`), and its
+caption, Pattern Engine link and YAML. `PatternArt` draws it on a page, following light and dark.
+`scripts/generate-writing-art.mjs` gives articles their art and draws each share image as the dark still.
+
 ## Adding a pattern
 
 1. Pick a foundation that is cheap by nature: geometry built once on the CPU, then moved, revealed or lit by the
    shader. Per-frame CPU work stays well under a millisecond.
 2. Write it in `patterns/` as a `Pattern`: an id, a label, one sentence on its motion, the moment its still is drawn
-   at (`stillAt`), and `create`, which returns `draw(frame)` and `dispose()`. Patterns that build up (`grows`)
+   at (`stillAt`), what scale and detail mean in it (`settings`), and `create`, which reads `ctx.settings` and returns
+   `draw(frame)` and `dispose()`. Patterns that build up (`grows`)
    catch up at once when `frame.still` is set.
 3. Add it to `patterns` in `index.ts`, then check it on Pattern Engine in Studio in both themes, standard and ASCII,
    still and moving, and read its meter before it ships.

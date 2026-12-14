@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 457
-    levels: 15
-    scale: 423
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 320
 image: /images/writing/eames-shell-chair/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-22-eames-dining"
 draft: false

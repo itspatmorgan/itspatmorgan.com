@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 455
-    density: 111
-    steps: 101
-    scale: 472
-    curl: 28
-    strokeWidth: 1.3
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 199
 image: /images/writing/review-3-1-000-subscribers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-3-1000-subscribers"
 draft: false

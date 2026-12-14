@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 73
-    spacing: 20
-    scale: 312
-    dotSize: 87
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 560
 image: /images/writing/4-tips-for-clear-communication/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/tips-for-clear-communication"
 draft: false

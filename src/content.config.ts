@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { LAYER_COLORS } from "@itspatmorgan/kit/generative-art/themes";
+import { patterns } from "@itspatmorgan/kit/pattern-engine";
 
 // The words on a case study page (src/pages/work/<id>.astro). The page places the visuals and the
 // order of slides; this holds what they say.
@@ -36,69 +36,17 @@ const projects = defineCollection({
   }),
 });
 
-const layerColor = z.enum(LAYER_COLORS);
-
-const visualGenerator = z.discriminatedUnion("type", [
-  z.object({
-    type: z.literal("flow-field"),
-    seed: z.number(),
-    density: z.number(),
-    steps: z.number(),
-    scale: z.number(),
-    curl: z.number(),
-    strokeWidth: z.number(),
-    opacity: z.number(),
-    color: layerColor,
-  }),
-  z.object({
-    type: z.literal("dot-grid"),
-    seed: z.number(),
-    spacing: z.number(),
-    scale: z.number(),
-    dotSize: z.number(),
-    opacity: z.number(),
-    color: layerColor,
-  }),
-  z.object({
-    type: z.literal("isoline"),
-    seed: z.number(),
-    levels: z.number(),
-    scale: z.number(),
-    strokeWidth: z.number(),
-    opacity: z.number(),
-    color: layerColor,
-  }),
-  z.object({
-    type: z.literal("voronoi"),
-    seed: z.number(),
-    count: z.number(),
-    jitter: z.number(),
-    strokeWidth: z.number(),
-    opacity: z.number(),
-    color: layerColor,
-  }),
-  z.object({
-    type: z.literal("strange-attractor"),
-    seed: z.number(),
-    opacity: z.number(),
-    color: layerColor,
-  }),
-]);
-
-const visualLightMode = z.object({
-  color: layerColor,
-  opacity: z.number(),
-  strokeWidth: z.number().optional(),
-});
-
+// An article's art: a pattern from the kit's pattern engine, its seed, and any settings changed from their designed
+// value (see packages/kit/src/pattern-engine/visual.ts). Article pages draw it live; share images are its still.
+const visualSetting = z.number().optional();
 const writingVisual = z.object({
-  version: z.literal(1),
-  theme: z.string(),
-  background: z.string(),
-  generator: visualGenerator,
-  lightMode: visualLightMode.optional(),
-  texture: z.number(),
-  grain: z.number(),
+  version: z.literal(2),
+  pattern: z.enum(patterns.map((pattern) => pattern.id) as [string, ...string[]]),
+  seed: z.number().int().min(1),
+  settings: z
+    .object({ scale: visualSetting, detail: visualSetting, weight: visualSetting, ink: visualSetting, speed: visualSetting, grain: visualSetting })
+    .strict()
+    .optional(),
 });
 
 const writing = defineCollection({

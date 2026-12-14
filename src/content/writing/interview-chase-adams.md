@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 96
-    spacing: 18
-    scale: 382
-    dotSize: 55
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 583
 image: /images/writing/interview-chase-adams/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/chase-adams-masters-of-many-1"
 draft: false

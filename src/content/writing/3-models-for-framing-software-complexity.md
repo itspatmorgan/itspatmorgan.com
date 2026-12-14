@@ -10,23 +10,9 @@ tags:
   - Technical Design
   - Product Strategy
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 300
-    count: 60
-    jitter: 60
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 0.9
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 227
 image: /images/writing/3-models-for-framing-software-complexity/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/3-models-for-framing-software-complexity"
 draft: false

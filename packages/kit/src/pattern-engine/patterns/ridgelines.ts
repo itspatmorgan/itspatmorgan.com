@@ -2,8 +2,6 @@ import { FRAGMENT_GLSL, rng, setCommon, type Pattern } from '../core';
 import { createProgram, fullscreenTriangle, FULLSCREEN_VERT, textureParams } from '../gl';
 import { createNoise } from '../noise';
 
-const LINES = 48;
-const ROWS = 64;
 const SAMPLES = 241;
 
 /**
@@ -15,8 +13,10 @@ export const ridgelines: Pattern = {
   label: 'Ridgelines',
   motion: 'Ridges roll forward like a slow flight over land; the pointer presses the land down.',
   stillAt: 0,
+  settings: { scale: { label: 'Height', min: 0.3, max: 2.2, step: 0.05 }, detail: { label: 'Lines', min: 0.5, max: 1.6, step: 0.05 } },
   create(ctx) {
     const { gl } = ctx;
+    const LINES = Math.round(48 * ctx.settings.detail), ROWS = LINES + 16, height = 14 * ctx.settings.scale;
     const { fbm } = createNoise(ctx.seed), random = rng(ctx.seed);
     const W = ctx.width, H = ctx.height, stepX = W / (SAMPLES - 1);
     const cx = W * (0.4 + random() * 0.2), spread = W * 0.22;
@@ -24,7 +24,7 @@ export const ridgelines: Pattern = {
       const ys = new Float32Array(SAMPLES);
       for (let i = 0; i < SAMPLES; i++) {
         const x = i * stepX, envelope = Math.exp(-((x - cx) ** 2) / (2 * spread * spread));
-        ys[i] = envelope * Math.max(0, fbm(x * 0.006, k * 0.19, 4) + 0.35) ** 1.6 * 14 + Math.abs(fbm(x * 0.03, k * 0.5, 2)) * 0.8;
+        ys[i] = envelope * Math.max(0, fbm(x * 0.006, k * 0.19, 4) + 0.35) ** 1.6 * height + Math.abs(fbm(x * 0.03, k * 0.5, 2)) * 0.8;
       }
       return ys;
     };

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 798
-    count: 78
-    jitter: 75
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 725
 image: /images/writing/liquid-death-selling-rebellion-one-sip-at-a-time/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/liquid-death-selling-rebellion-one"
 draft: false

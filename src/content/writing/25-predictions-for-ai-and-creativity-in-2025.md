@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 888
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 846
 image: /images/writing/25-predictions-for-ai-and-creativity-in-2025/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/25-predictions-for-ai-and-creativity"
 draft: false

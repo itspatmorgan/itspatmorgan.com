@@ -9,7 +9,7 @@ import { ridgelines } from './patterns/ridgelines';
 import { cracks, sphere, streamlines } from './patterns/strokes';
 import { subdivision, truchet } from './patterns/tiles';
 
-export { ART_HEIGHT, palettes, type Pattern, type Theme, type Palette } from './core';
+export { ART_HEIGHT, DEFAULT_SETTINGS, SHARED_SETTINGS, palettes, resolveSettings, settingsFor, type Pattern, type Theme, type Palette, type Settings, type SettingKey, type SettingSpec } from './core';
 export { createPatternRenderer, type PatternRenderer, type RendererOptions, type RenderMode, type RenderStats } from './renderer';
 
 export const patterns: Pattern[] = [

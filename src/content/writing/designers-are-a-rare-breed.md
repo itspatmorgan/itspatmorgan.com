@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 359
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: planet
+  seed: 317
 image: /images/writing/designers-are-a-rare-breed/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designers-are-a-rare-breed"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 327
-    levels: 9
-    scale: 466
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 190
 image: /images/writing/the-vitamix-blender/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-19-the-vitamix-blender"
 draft: false
