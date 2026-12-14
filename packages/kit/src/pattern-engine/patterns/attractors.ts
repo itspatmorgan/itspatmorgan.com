@@ -142,7 +142,7 @@ export const attractor3d: Pattern = {
   label: '3D attractor',
   motion: 'The curve turns slowly in space; the pointer tilts and turns it.',
   stillAt: 0,
-  settings: { scale: { label: 'Size', min: 0.5, max: 1.4, step: 0.05 }, detail: { label: 'Exposure', min: 0.3, max: 2.5, step: 0.05 } },
+  settings: { scale: { label: 'Size', min: 0.5, max: 1.3, step: 0.05 }, detail: { label: 'Exposure', min: 0.3, max: 2.5, step: 0.05 } },
   create(ctx) {
     const random = rng(ctx.seed);
     const a = 0.95, b = 0.7, c = 0.6 + random() * 0.05, dd = 3.5, e = 0.25, f = 0.1;
@@ -153,10 +153,14 @@ export const attractor3d: Pattern = {
       x += dx * 0.008; y += dy * 0.008; z += dz * 0.008;
       if (i >= 500) points.set([x, z - 0.6, y], (i - 500) * 3);
     }
+    // The farthest point from the center, so every angle and tilt fits inside the art.
+    let reach = 0;
+    for (let i = 0; i < count * 3; i += 3) reach = Math.max(reach, Math.hypot(points[i], points[i + 1], points[i + 2]));
+    const fit = 0.42 / (reach * 1.12);
     const turn = follower(0), tilt = follower(0.35);
     const start = ctx.seed % 7;
     const d = densityPattern(ctx, `
-uniform float uAngle; uniform float uTilt; uniform float uPixelArea;
+uniform float uAngle; uniform float uTilt; uniform float uPixelArea; uniform float uFit;
 in vec3 aPoint;
 out float vWeight;
 void main() {
@@ -164,7 +168,7 @@ void main() {
   vec3 q = vec3(aPoint.x * ca - aPoint.z * sa, aPoint.y, aPoint.x * sa + aPoint.z * ca);
   q = vec3(q.x, q.y * ct - q.z * st, q.y * st + q.z * ct);
   float persp = 4.0 / (4.0 - q.z);
-  vec2 art = vec2(uArt.x * 0.62, uArt.y * 0.5) + vec2(q.x, -q.y) * persp * 0.34 * uSize * uArt.y;
+  vec2 art = uArt * 0.5 + vec2(q.x, -q.y) * persp * uFit * uSize * min(uArt.x, uArt.y);
   gl_Position = vec4(art.x / uArt.x * 2.0 - 1.0, 1.0 - art.y / uArt.y * 2.0, 0.0, 1.0);
   float depth = clamp((q.z + 1.6) / 3.2, 0.0, 1.0);
   vWeight = 0.08 + 0.92 * depth * depth;
@@ -177,6 +181,7 @@ void main() {
         d.draw(frame, 0.3 * ctx.settings.detail, (p) => {
           ctx.gl.uniform1f(p.u.uAngle, angle);
           ctx.gl.uniform1f(p.u.uTilt, t);
+          ctx.gl.uniform1f(p.u.uFit, fit);
         });
       },
       dispose: d.dispose,

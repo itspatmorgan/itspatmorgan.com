@@ -16,6 +16,9 @@ export const sphere: Pattern = {
   settings: { scale: { label: 'Size', min: 0.5, max: 1.3, step: 0.05 }, detail: { label: 'Lines', min: 0.4, max: 2, step: 0.05 } },
   create(ctx) {
     const { noise } = createNoise(ctx.seed);
+    const random = rng(ctx.seed);
+    // The seed picks the globe's character: from a gentle swell to deep lobes, broad or fine (deep lobes stay broad, so they never turn to spikes).
+    const lump = 0.06 + random() ** 1.5 * 0.22, freq = 0.8 + random() * (1.8 - (lump - 0.06) * 4), rest = 0.15 + random() * 0.65, start = random() * Math.PI * 2;
     const lats = Math.round(40 * ctx.settings.detail), steps = 180, segments: number[] = [];
     for (let i = 1; i < lats; i++) {
       const phi = (i / lats) * Math.PI;
@@ -24,7 +27,7 @@ export const sphere: Pattern = {
         const th = (j / steps) * Math.PI * 2;
         const x = Math.sin(phi) * Math.cos(th), y = Math.cos(phi), z = Math.sin(phi) * Math.sin(th);
         // a 2D noise read on two projections stands in for 3D noise: enough to make the surface uneven
-        const d = 1 + 0.08 * (noise(x * 1.1 + 3, y * 1.1) + noise(z * 1.1, y * 1.1 + 7)) * 0.7;
+        const d = 1 + lump * (noise(x * freq + 3, y * freq) + noise(z * freq, y * freq + 7)) * 0.7;
         const point = [x * d, y * d, z * d, 0];
         if (prev) segments.push(...prev, ...point, i, 0, 0, 0);
         prev = point;
@@ -37,22 +40,22 @@ export const sphere: Pattern = {
       place: `vec3 place(vec4 p) {
   float cr = cos(uTurn), sr = sin(uTurn), ct = cos(uTilt), st = sin(uTilt);
   float x1 = p.x * cr - p.z * sr, z1 = p.x * sr + p.z * cr, y1 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct;
-  float k = 3.0 / (3.0 - z2), r = uArt.y * 0.36 * uSize;
-  return vec3(uArt.x * 0.64 + x1 * r * k, uArt.y * 0.5 - y1 * r * k, z2);
+  float k = 3.0 / (3.0 - z2), r = min(uArt.x, uArt.y) * ${(0.4 / ((1 + lump * 1.2) * 1.18)).toFixed(4)} * uSize;
+  return vec3(uArt.x * 0.5 + x1 * r * k, uArt.y * 0.5 - y1 * r * k, z2);
 }`,
       style: `
 float lineWidth(vec4 data, float depth) { return depth > 0.0 ? 1.1 : 0.7; }
 float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) { return mix(0.14, 0.85, smoothstep(-0.08, 0.08, depth)); }`,
     });
-    let turn = 0, tilt = 0.4;
+    let turn = 0, tilt = rest;
     return {
       draw(frame) {
         const ptr = frame.pointer, rate = frame.still ? 1 : 0.08;
-        tilt += ((ptr.active ? 0.4 + (ptr.y / ctx.height - 0.5) * 0.9 : 0.4) - tilt) * rate;
+        tilt += ((ptr.active ? rest + (ptr.y / ctx.height - 0.5) * 0.9 : rest) - tilt) * rate;
         turn += ((ptr.active ? ptr.x / ctx.width - 0.5 : 0) - turn) * rate;
         ink.begin();
         lines.draw(frame, (gl) => {
-          gl.uniform1f(lines.program.u.uTurn, frame.time * 0.3 + turn);
+          gl.uniform1f(lines.program.u.uTurn, start + frame.time * 0.3 + turn);
           gl.uniform1f(lines.program.u.uTilt, tilt);
         });
         ink.end(frame);
