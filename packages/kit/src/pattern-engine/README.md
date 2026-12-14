@@ -29,6 +29,20 @@ renderer.dispose();
 - **ASCII** (`ascii.ts`) is one pass over any pattern's finished image: tone picks a character, and a cell holding a
   clear line gets a line character that follows it. Tone patterns (planet, field) set their own type instead.
 
+## Using it on the site
+
+The engine is general; article art is one use of it. Pick the layer that fits:
+
+- `createPatternRenderer(canvas, options)` runs a pattern on any canvas, for a tool or a page that draws frames on
+  its own terms (Pattern Engine's export, contact sheets).
+- `PatternCanvas` is that renderer in React, sized to its box.
+- `PatternArt` fills its positioned parent and follows the page's light or dark mode. Use it for any pattern on a
+  page: a section background, a card, a hero. `colors` sets paper and ink per mode when it sits on another surface,
+  `fps={30}` saves power behind content, `pointer={false}` when it shouldn't react, `motion={false}` for a still.
+- `visual.ts` is the article art application on top: the frontmatter format, the theme families, captions and links.
+
+Nothing below `visual.ts` knows about articles, so a new use never has to touch article art, and the reverse.
+
 ## Settings
 
 Every pattern takes the same six settings (`Settings` in `core.ts`), each 1 at its designed value: **scale** and
