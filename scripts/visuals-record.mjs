@@ -23,7 +23,7 @@ const detail = option('detail');
 const out = path.resolve(option('out', 'visuals-out'));
 const SCALE = 2;
 const HOLD = 2500;
-const sizes = { slide: [1920, 1080], social: [1080, 1350] };
+const sizes = { slide: [1920, 1080], social: [1080, 1350], panel: [1216, 904] };
 
 // The screencast follows the window, not the page's viewport, so the window is the format's size at the recording scale.
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: [`--force-device-scale-factor=${SCALE}`, `--window-size=${sizes[format].join(',')}`] });

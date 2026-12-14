@@ -18,7 +18,7 @@ export type Detail = {
 export type Visual = {
   id: string;
   title: string;
-  project: 'sublime-agents' | 'design-studio';
+  project: 'sublime-agents' | 'design-studio' | 'query-language' | 'expansion';
   load: () => Promise<{ default: ComponentType<any> }>;
   props?: Record<string, unknown>;
   /** The step whose frame tells the story on its own, for the still (a thumbnail, a printout, reduced motion): never one caught
@@ -31,6 +31,8 @@ export type Visual = {
 export const products: Record<Visual['project'], { name: string; className: string }> = {
   'sublime-agents': { name: 'Sublime agents (ADÉ)', className: 'sb' },
   'design-studio': { name: 'Design Studio', className: 'sc' },
+  'query-language': { name: 'JupiterOne query language', className: 'qb' },
+  'expansion': { name: 'Signal Sciences bot defense', className: 'xp' },
 };
 
 export const visuals: Visual[] = [
@@ -47,5 +49,8 @@ export const visuals: Visual[] = [
   { id: 'studio-workspace', title: 'A prototype’s workspace', project: 'design-studio', load: () => import('@/components/studio-case/Workspace') },
   { id: 'studio-gallery', title: 'The team’s gallery, then and now', project: 'design-studio', load: () => import('@/components/studio-case/GalleryGrowth') },
   { id: 'studio-handoff', title: 'Engineering builds from the prototype', project: 'design-studio', load: () => import('@/components/studio-case/Handoff') },
+  { id: 'query-builder', title: 'One query, visual and code', project: 'query-language', load: () => import('@/components/query-builder/QueryBuilderDemo') },
+  { id: 'bot-dashboards', title: 'The bot defense dashboards', project: 'expansion', load: () => import('@/components/expansion/Dashboards') },
+  { id: 'bot-signals', title: 'Bot signals on a request', project: 'expansion', load: () => import('@/components/expansion/HeroBotSignals') },
   { id: 'studio-open', title: 'The open-source Design Studio', project: 'design-studio', load: () => import('@/components/studio-case/OpenStudio') },
 ];

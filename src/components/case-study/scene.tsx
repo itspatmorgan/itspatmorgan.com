@@ -135,6 +135,18 @@ export function SceneFrame({ scene, stage, label, title, size = 'wide', controls
  *  demos laid out by their own component (Query Builder, Expansion) rather than in the Sublime card. Each take remounts the content, so a
  *  replay starts from its first frame instead of animating backward. */
 export function DemoFrame({ scene, label, title, stage = '', caption = true, children }: { scene: Scene; label: string; title: string; stage?: string; caption?: boolean; children: ReactNode }) {
+  const format = useContext(FormatContext);
+  // In a format (the visual library), the demo alone at the format's size: drawn at the site's 1024 px stage width with no texture,
+  // scaled to the format's card width and set at its inset and top, so the format's own backdrop shows around it. No tour.
+  if (format) {
+    const card = format.width - format.inset * 2;
+    return <figure className={`cs-scene ${scene.fade ? 'cs-loop-reset' : ''}`} ref={scene.ref as RefObject<HTMLElement>} aria-label={label} data-cycle={scene.cycle} data-done={scene.done} data-step={scene.step} data-steps={scene.count}>
+      <div className="cs-card" style={{ position: 'relative', width: format.width, height: format.height, background: 'transparent', border: 0, borderRadius: 0, boxShadow: 'none', overflow: 'hidden' }}>
+        <div className={`cs-stage ${stage}`} key={scene.take} style={{ position: 'absolute', left: format.inset, top: format.top, width: 1024, background: 'transparent', transform: `scale(${card / 1024})`, transformOrigin: '0 0' }}>{children}</div>
+      </div>
+      <figcaption className="sr-only">{scene.caption}</figcaption>
+    </figure>;
+  }
   return <figure className={`cs-scene ${scene.fade ? 'cs-loop-reset' : ''}`} ref={scene.ref as RefObject<HTMLElement>} aria-label={label}>
     <div className={`cs-stage texture-bg ${stage}`} key={scene.take}>{children}</div>
     <SceneTour scene={scene} title={title} caption={caption} />
