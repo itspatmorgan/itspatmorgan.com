@@ -13,7 +13,7 @@ theme and generated feature image, without touching any other article.
 ## Where it runs
 
 The source is Patrick's Obsidian vault on his computer
-(`10 Writing/03 Published`, configured in `.env.local`). A cloud session
+(`Newsletters`, configured in `.env.local`). A cloud session
 can't reach it: run this on his machine, or ask him to.
 
 ## Workflow

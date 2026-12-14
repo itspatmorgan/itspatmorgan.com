@@ -51,17 +51,16 @@ if (!VAULT && !SOURCE_OVERRIDE) {
   process.exit(1);
 }
 
-const publishedDir = VAULT ? join(VAULT, '10 Writing', '03 Published') : null;
 const NEWSLETTERS_DIR = SOURCE_OVERRIDE
   ? resolve(SOURCE_OVERRIDE)
-  : existsSync(publishedDir) ? publishedDir : join(VAULT, 'Newsletters');
+  : join(VAULT, 'Newsletters');
 if (!existsSync(NEWSLETTERS_DIR)) {
   console.error(`Published source directory not found: ${NEWSLETTERS_DIR}`);
   console.error('Update OBSIDIAN_VAULT or set OBSIDIAN_NEWSLETTERS_DIR to your published articles folder.');
   process.exit(1);
 }
 const OUTPUT_DIR = resolve('src/content/writing');
-const OBSIDIAN_ONLY = new Set(['created', 'website', 'author']);
+const OBSIDIAN_ONLY = new Set(['created', 'website', 'author', 'project']);
 const REQUIRED = ['title', 'description', 'publishedDate'];
 const WEBSITE_OWNED = ['theme', 'visual', 'image'];
 
@@ -112,7 +111,7 @@ Options:
   --dry-run           Show what would change without writing files.
 
 Source configuration (shell or .env.local):
-  OBSIDIAN_VAULT             Vault root; uses 10 Writing/03 Published, then legacy Newsletters.
+  OBSIDIAN_VAULT             Vault root; uses Newsletters.
   OBSIDIAN_NEWSLETTERS_DIR   Explicit source folder; takes precedence over the vault root.
 `);
 }

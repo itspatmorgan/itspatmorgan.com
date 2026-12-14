@@ -21,8 +21,7 @@ pnpm sync-writing -- --title "Article Title" --theme AI --with-art
   `src/content/writing/<slug>.md`.
 - The vault is on Patrick's computer, so a cloud session can't run this. Set
   `OBSIDIAN_VAULT` in the shell or in an untracked `.env.local` (see
-  `.env.example`). The script reads `10 Writing/03 Published/`, falling back to
-  `Newsletters/`. `OBSIDIAN_NEWSLETTERS_DIR` names an exact source folder and
+  `.env.example`). The script reads `Newsletters/`. `OBSIDIAN_NEWSLETTERS_DIR` names an exact source folder and
   wins over the vault root. Shell values win over `.env.local`.
 - Untargeted `pnpm sync-writing` re-syncs every article. It's maintenance, not
   publishing; preview it with `node scripts/sync-writing.mjs --dry-run`.
