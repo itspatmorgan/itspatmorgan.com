@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 63
-    density: 176
-    steps: 68
-    scale: 405
-    curl: 37
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 806
 image: /images/writing/the-next-chapter-introducing-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-next-chapter-introducing-unknown"
 draft: false

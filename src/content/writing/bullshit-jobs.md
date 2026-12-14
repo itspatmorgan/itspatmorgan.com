@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 930
-    spacing: 20
-    scale: 412
-    dotSize: 77
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 418
 image: /images/writing/bullshit-jobs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/bullshit-jobs"
 draft: false

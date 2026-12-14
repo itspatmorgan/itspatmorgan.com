@@ -1,4 +1,4 @@
-import { COMMON_GLSL, FRAGMENT_GLSL, fieldPattern, setCommon, type Pattern } from '../core';
+import { COMMON_GLSL, FRAGMENT_GLSL, fieldPattern, rng, setCommon, type Pattern } from '../core';
 import { attributes, createProgram } from '../gl';
 import { createNoise } from '../noise';
 
@@ -11,8 +11,9 @@ export const cells: Pattern = {
   label: 'Cells',
   motion: 'Cells fill and empty as a slow tide passes over them; cells near the pointer fill.',
   stillAt: 0,
+  settings: { scale: { label: 'Cell size', min: 0.6, max: 2.2, step: 0.05 }, detail: { label: 'Fill', min: 0, max: 2, step: 0.05 } },
   create: fieldPattern(`
-  float S = 26.0;
+  float S = 26.0 * uSize;
   vec2 g = p / S, n = floor(g), f = fract(g);
   vec2 mg, mr; float md = 8.0;
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
@@ -30,7 +31,8 @@ export const cells: Pattern = {
   float outline = stroke(abs(edge - gap), 0.9) * 0.75;
   float v = snoise(vec3(center * 0.004 + uSeed, uTime * 0.12));
   v += uPointer.z * max(0.0, 1.0 - distance(uPointer.xy, center) / 120.0) * 0.8;
-  float fill = v > 0.2 ? 0.16 + floor(clamp((v - 0.2) / 0.8, 0.0, 0.999) * 6.0) / 6.0 * 0.42 : 0.0;
+  float t = 0.7 - 0.5 * uDetail;
+  float fill = v > t ? 0.16 + floor(clamp((v - t) / max(1.0 - t, 0.3), 0.0, 0.999) * 6.0) / 6.0 * 0.42 : 0.0;
   fill *= clamp((edge - gap) * uScale + 0.5, 0.0, 1.0);
   o = paint(max(outline, fill));`, `
 vec2 jitter(vec2 c) {
@@ -49,16 +51,29 @@ export const isoCells: Pattern = {
   label: 'Isometric cells',
   motion: 'A slow wave lifts the columns in turn; columns near the pointer rise.',
   stillAt: 0,
+  settings: { scale: { label: 'Column size', min: 0.6, max: 2, step: 0.05 }, detail: { label: 'Height', min: 0, max: 2.5, step: 0.05 } },
   create(ctx) {
     const { gl } = ctx;
     const { fbm } = createNoise(ctx.seed);
-    const size = 520, R = 19;
+    const random = rng(ctx.seed);
+    // The seed picks the land: its scale, and whether it rolls, steps in terraces, rises in ridges or breaks into islands.
+    const freq = 0.0016 + random() * 0.0032, kind = Math.floor(random() * 4), levels = 2 + Math.floor(random() * 3), column = 14 + random() * 12;
+    const land = (v: number) => {
+      if (kind === 1) return Math.round((v + 0.5) * levels) / levels - 0.5;
+      if (kind === 2) return 0.45 - Math.abs(v) * 2.2;
+      if (kind === 3) return v > 0.05 ? v * 1.8 : -0.6;
+      return v;
+    };
+    const size = 520, R = column * ctx.settings.scale;
     const columns: number[][] = [];
     for (let row = 0; row * R * 1.5 < size; row++)
       for (let col = 0; col * R * Math.sqrt(3) < size; col++) {
         const x = col * R * Math.sqrt(3) + (row % 2) * R * Math.sqrt(3) * 0.5, y = row * R * 1.5;
-        columns.push([x, y, fbm(x * 0.004, y * 0.004)]);
+        columns.push([x, y, fbm(x * freq, y * freq)]);
       }
+    // Stretch the terrain to its full range first, so every seed's land reads as clearly as any other's.
+    const zs = columns.map((c) => c[2]), lo = Math.min(...zs), hi = Math.max(...zs);
+    for (const c of columns) c[2] = land((c[2] - lo) / (hi - lo || 1) - 0.5);
     columns.sort((a, b) => a[0] + a[1] - b[0] - b[1]);
     // One prism: six sides, then the top. Each vertex: corner index, up (0 or 1), along the face (0 or 1), part (0 side, 1 top).
     const mesh: number[] = [];
@@ -72,11 +87,13 @@ precision highp float;
 ${COMMON_GLSL}
 in vec4 aVertex; in float aFace; in vec3 aColumn;
 out float vShade; out vec2 vEdge;
-vec2 iso(vec3 q) { return vec2(uArt.x * 0.6 + (q.x - q.y) * 0.86, uArt.y * 0.1 + (q.x + q.y) * 0.5 - q.z); }
+// The whole board fits its art, centered: it spans 894 wide and about 700 tall, columns included.
+float fitIso() { return min(uArt.x / 894.0, uArt.y / 700.0) * 0.96; }
+vec2 iso(vec3 q) { return uArt * 0.5 + fitIso() * vec2((q.x - q.y) * 0.86, (q.x + q.y) * 0.5 - q.z - 175.0); }
 void main() {
-  float height = max(3.0, (aColumn.z + 0.6) * 80.0 + sin(uTime * 1.2 - (aColumn.x + aColumn.y) * 0.012) * 16.0);
+  float height = max(3.0, ((aColumn.z + 0.6) * 130.0 + sin(uTime * 1.2 - (aColumn.x + aColumn.y) * 0.012) * 16.0) * uDetail);
   height += uPointer.z * 46.0 * exp(-dot(iso(vec3(aColumn.xy, height * 0.5)) - uPointer.xy, iso(vec3(aColumn.xy, height * 0.5)) - uPointer.xy) / 7000.0);
-  float r = ${R * 0.84};
+  float r = ${(R * 0.84).toFixed(3)};
   vec2 corner = aVertex.x < 0.0 ? vec2(0.0) : r * vec2(cos(aVertex.x * 1.0471976 + 0.5235988), sin(aVertex.x * 1.0471976 + 0.5235988));
   vec2 art = iso(vec3(aColumn.xy + corner, aVertex.y * height));
   float mid = (aFace + 0.5) * 1.0471976 + 0.5235988;
@@ -96,7 +113,7 @@ void main() {
   float edge = min(e.x, e.y);
   float w = 0.8 * uWeight * uScale;
   float line = clamp(w * 0.5 + 0.5 - edge, 0.0, 1.0) * min(1.0, w);
-  o = vec4(mix(mix(uBg, uInk, vShade), uInk, min(1.0, 0.8 * uGain) * line), 1.0);
+  o = finish(mix(mix(uBg, uInk, min(1.0, vShade * uAmount)), uInk, min(1.0, 0.8 * uGain * uAmount) * line));
 }`);
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);

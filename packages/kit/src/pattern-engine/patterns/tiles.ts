@@ -69,11 +69,12 @@ export const truchet: Pattern = {
   label: 'Truchet',
   motion: 'Tiles turn a quarter at a time, rewiring the paths; tiles near the pointer lean toward it.',
   stillAt: 0,
+  settings: { scale: { label: 'Tile size', min: 0.5, max: 2, step: 0.05 }, detail: { label: 'Splits', min: 0, max: 2, step: 0.05 } },
   create(ctx) {
     const random = rng(ctx.seed), { fbm } = createNoise(ctx.seed);
-    const base = 105, tiles: number[] = [];
+    const base = 105 * ctx.settings.scale, tiles: number[] = [];
     const split = (x: number, y: number, s: number, depth: number) => {
-      if (depth < 2 && random() < 0.5 + fbm(x * 0.004, y * 0.004) * 0.4) {
+      if (depth < 2 && random() < (0.5 + fbm(x * 0.004, y * 0.004) * 0.4) * ctx.settings.detail) {
         const h = s / 2;
         split(x, y, h, depth + 1); split(x + h, y, h, depth + 1); split(x, y + h, h, depth + 1); split(x + h, y + h, h, depth + 1);
       } else tiles.push(x, y, s, s, random() < 0.5 ? 0 : 1, random() * 9, Math.max(2, Math.round(s / 13)));
@@ -118,10 +119,12 @@ export const subdivision: Pattern = {
   motion: 'Rectangles split one by one until the page is filled, then their hatching drifts; the pointer fills the one under it.',
   grows: true,
   stillAt: 6,
+  settings: { scale: { label: 'Hatch spacing', min: 0.5, max: 2.5, step: 0.05 }, detail: { label: 'Splits', min: 0.3, max: 2, step: 0.05 } },
   create(ctx) {
-    const random = rng(ctx.seed), rects: number[][] = [];
+    const random = rng(ctx.seed), rects: number[][] = [], more = ctx.settings.detail;
     const split = (x: number, y: number, w: number, h: number, d: number) => {
-      if (d > 6 || (d > 2 && random() < 0.22) || w < 40 || h < 40) return void rects.push([x, y, w, h]);
+      const least = 40 / Math.sqrt(more);
+      if (d > 2 + 4 * more || (d > 2 && random() < 0.22 / more) || w < least || h < least) return void rects.push([x, y, w, h]);
       if (w > h ? random() < 0.8 : random() < 0.2) {
         const t = w * (0.3 + random() * 0.4);
         split(x, y, t, h, d + 1); split(x + t, y, w - t, h, d + 1);
@@ -150,7 +153,7 @@ export const subdivision: Pattern = {
     bool hover = uPointer.z > 0.5 && all(lessThan(abs(uPointer.xy - center), inner));
     if (vKind == 0.0) {
       float t = vAngle * 0.78539816;
-      float v = dot(q, vec2(-sin(t), cos(t))) / vGap + uTime * 0.12;
+      float v = dot(q, vec2(-sin(t), cos(t))) / (vGap * uSize) + uTime * 0.12;
       content = isoline(v, 0.8) * 0.6;
     } else if (vKind == 1.0) content = 0.14;
     else if (vKind == 2.0) {

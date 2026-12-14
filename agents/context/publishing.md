@@ -52,11 +52,11 @@ node scripts/sync-writing.mjs --archive
   machine, through Substack's CDN. Links to other issues are rewritten to their
   site copy, through `supersededBy` for old sends. Feature art comes from
   `generate-writing-art.mjs`, as for featured articles.
-- Every article has one of the five themes, which picks its art's pattern, so
-  the index shows all five. Give a newly imported article its theme before
-  generating art; without one it falls back to the default flow field. The
-  slug varies the pattern's settings within its theme's ranges, so articles on
-  one topic look related but not alike.
+- Every article has one of the five themes, which picks the family of patterns
+  its art comes from. Give a newly imported article its theme before
+  generating art; without one it draws from Creative Practice's family. The
+  slug picks the family member and the seed, so articles on one topic look
+  related but not alike.
 - An issue with no description borrows its opening sentence.
 - Existing files are kept unless `--overwrite` is given, and featured articles
   are never replaced by an archive copy.
@@ -65,10 +65,18 @@ node scripts/sync-writing.mjs --archive
 
 ## Editorial art
 
-`pnpm generate:writing-art` makes a deterministic 1200x630 feature image at
-`public/images/writing/<slug>/feature.jpg` and writes the article's `visual`
-metadata and `image` path. It doesn't overwrite existing visual decisions unless
-asked:
+Article art is drawn by the kit's pattern engine. An article's `visual` names
+its pattern, seed and any settings changed from their designed values; the page
+draws it live, following light and dark, and its caption links to Pattern
+Engine in Studio with the article's art loaded. The pattern families per theme
+are `themeFamilies` in `packages/kit/src/pattern-engine/visual.ts`.
+
+`pnpm generate:writing-art` gives articles without art their theme's default
+and draws each share image, the art's dark still, at
+`public/images/writing/<slug>/feature.jpg`, in headless Chromium with the same
+WebGL code. It needs Playwright's Chromium once (`pnpm exec playwright install
+chromium`, or `CHROMIUM_PATH` pointing at a Chromium binary). It keeps art
+already chosen unless asked:
 
 ```bash
 node scripts/generate-writing-art.mjs --slug article-slug --dry-run
@@ -76,7 +84,10 @@ node scripts/generate-writing-art.mjs --overwrite-visual
 node scripts/generate-writing-art.mjs --overwrite-image
 ```
 
-Keep the visual schema stable before adding new variants.
+To change one article's art: tune it in Pattern Engine (the link under the
+art), copy its frontmatter into the article, then redraw its share image with
+`node scripts/generate-writing-art.mjs --slug article-slug`; a targeted run
+always redraws the image.
 
 ## Themes
 

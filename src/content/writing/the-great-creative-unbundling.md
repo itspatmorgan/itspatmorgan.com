@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 415
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: planet
+  seed: 373
 image: /images/writing/the-great-creative-unbundling/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-great-creative-unbundling"
 draft: false

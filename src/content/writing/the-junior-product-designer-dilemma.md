@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 400
-    spacing: 23
-    scale: 367
-    dotSize: 81
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 887
 image: /images/writing/the-junior-product-designer-dilemma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-junior-product-designer-dilemma"
 draft: false

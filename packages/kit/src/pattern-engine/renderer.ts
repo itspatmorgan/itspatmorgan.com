@@ -1,5 +1,5 @@
 import { createAsciiPass } from './ascii';
-import { ART_HEIGHT, palettes, type Frame, type Pattern, type PatternContext, type PatternInstance, type Pointer, type Theme } from './core';
+import { ART_HEIGHT, palettes, resolveSettings, type Frame, type Settings, type Pattern, type PatternContext, type PatternInstance, type Pointer, type Theme } from './core';
 import { createTarget, deleteTarget, type GL, type Target } from './gl';
 
 export type RenderMode = 'standard' | 'ascii';
@@ -17,6 +17,10 @@ export interface RendererOptions {
   fps: number;
   /** Follows the pointer over the canvas. */
   pointer: boolean;
+  /** Scale, detail, weight, ink, speed and grain; any left out keep their designed value. */
+  settings: Partial<Settings>;
+  /** Paper and ink colors (hex) in place of the theme's, for a pattern set on another surface, such as a card. */
+  colors?: { bg?: string; ink?: string };
   onStats?: (stats: RenderStats) => void;
 }
 
@@ -34,7 +38,7 @@ export interface RenderStats {
   playing: boolean;
 }
 
-const defaults: Omit<RendererOptions, 'pattern'> = { seed: 1, theme: 'dark', mode: 'standard', motion: true, maxPixelRatio: 2, fps: 60, pointer: true };
+const defaults: Omit<RendererOptions, 'pattern'> = { seed: 1, theme: 'dark', mode: 'standard', motion: true, maxPixelRatio: 2, fps: 60, pointer: true, settings: {} };
 
 /**
  * Runs a pattern on a canvas: sizes it to the canvas's box, plays it only while it can be seen,
@@ -75,7 +79,8 @@ export function createPatternRenderer(canvas: HTMLCanvasElement, options: Partia
     ctx = {
       gl: gl!,
       seed: opts.seed,
-      palette: palettes[opts.theme],
+      palette: { ...palettes[opts.theme], ...opts.colors },
+      settings: resolveSettings(opts.settings),
       width: w / scale,
       height: ART_HEIGHT,
       scale,
@@ -151,7 +156,7 @@ export function createPatternRenderer(canvas: HTMLCanvasElement, options: Partia
       // Ask for the next frame first, and skip frames that come early, so a 120 Hz screen draws at the chosen rate.
       raf = requestAnimationFrame(tick);
       if (last && now - last < interval - 2) return;
-      time += last ? Math.min(now - last, 100) / 1000 : 0;
+      time += last ? (Math.min(now - last, 100) / 1000) * resolveSettings(opts.settings).speed : 0;
       last = now;
       render(false);
     } else {
@@ -212,12 +217,18 @@ export function createPatternRenderer(canvas: HTMLCanvasElement, options: Partia
   wake();
 
   return {
-    /** Changes options; a new pattern, seed, theme or mode rebuilds it, keeping the clock. */
+    /** Changes options; a new pattern, seed, theme, mode or settings rebuilds it, keeping the clock. */
     set(next: Partial<RendererOptions>) {
-      const rebuild = (['pattern', 'seed', 'theme', 'mode', 'maxPixelRatio'] as const).some((k) => k in next && next[k] !== opts[k]);
+      // Scale and detail change what a pattern builds; the rest are only uniforms and the clock.
+      const was = resolveSettings(opts.settings), now = resolveSettings(next.settings ?? opts.settings);
+      const reshaped = now.scale !== was.scale || now.detail !== was.detail;
+      const recolored = 'colors' in next && JSON.stringify(next.colors ?? {}) !== JSON.stringify(opts.colors ?? {});
+      const rebuild = reshaped || recolored || (['pattern', 'seed', 'theme', 'mode', 'maxPixelRatio'] as const).some((k) => k in next && next[k] !== opts[k]);
+      const restart = (next.pattern && next.pattern !== opts.pattern) || (next.seed != null && next.seed !== opts.seed);
       opts = { ...opts, ...next };
+      if (ctx) ctx.settings = now;
       if (rebuild) {
-        if ('pattern' in next || 'seed' in next) time = 0;
+        if (restart) time = 0;
         build();
       }
       wake();

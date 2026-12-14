@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 89
-    count: 48
-    jitter: 33
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: iso-cells
+  seed: 16
 image: /images/writing/how-to-make-the-case-for-design-systems/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-to-make-the-case-for-design-systems"
 draft: false

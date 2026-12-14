@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 76
-    levels: 18
-    scale: 309
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 938
 image: /images/writing/how-i-elevate-my-presentations-with-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-elevate-my-presentations-with"
 draft: false

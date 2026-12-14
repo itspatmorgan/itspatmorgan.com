@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 801
-    levels: 15
-    scale: 367
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 664
 image: /images/writing/outside-the-ux-echo-chamber/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/outside-the-ux-echo-chamber"
 draft: false

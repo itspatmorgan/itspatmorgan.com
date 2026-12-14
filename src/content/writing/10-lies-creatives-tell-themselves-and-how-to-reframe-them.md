@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 330
-    density: 113
-    steps: 139
-    scale: 190
-    curl: 20
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 74
 image: /images/writing/10-lies-creatives-tell-themselves-and-how-to-reframe-them/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/10-lies-creatives-tell-themselves"
 draft: false

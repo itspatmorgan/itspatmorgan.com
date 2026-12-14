@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 527
-    levels: 13
-    scale: 393
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 390
 image: /images/writing/the-cesca-chair/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/digest-1"
 draft: false

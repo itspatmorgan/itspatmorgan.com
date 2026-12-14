@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 368
-    density: 103
-    steps: 74
-    scale: 312
-    curl: 56
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 112
 image: /images/writing/review-8-2024-year-in-review/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/2024-year-in-review"
 draft: false

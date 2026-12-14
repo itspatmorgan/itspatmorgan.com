@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 142
-    spacing: 22
-    scale: 300
-    dotSize: 70
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 629
 image: /images/writing/when-work-stopped-being-a-place/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/when-work-stopped-being-a-place"
 draft: false

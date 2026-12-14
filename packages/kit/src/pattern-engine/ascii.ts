@@ -84,7 +84,7 @@ void main() {
     index = RAMP + mod(floor(a / 0.78539816 + 0.5), 4.0);
   } else index = floor(level * (RAMP - 0.001));
   float ink = glyph(index, (p - o0) / uCell);
-  o = vec4(mix(uBg, uInk, ink * (0.4 + 0.6 * level)), 1.0);
+  o = finish(mix(uBg, uInk, clamp(ink * (0.4 + 0.6 * level) * uAmount, 0.0, 1.0)));
 }`);
   const vao = fullscreenTriangle(gl, p);
   return {

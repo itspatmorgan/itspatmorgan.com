@@ -11,16 +11,9 @@ tags:
   - Design Studio
   - prototyping
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 439
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: planet
+  seed: 397
 image: /images/writing/design-studio-is-yours-to-try/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-studio-is-yours-to-try"
 draft: false

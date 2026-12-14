@@ -74,6 +74,7 @@ publishedDate: 2026-02-22
 categories: ["Category"]
 theme: "AI"
 tags: ["tag1", "tag2"]
+visual: { version: 2, pattern: contours, seed: 44 }  # written by generate-writing-art
 image: "/images/writing/article-slug/feature.jpg"
 canonicalUrl: "https://www.unknownarts.com/p/article-slug"
 draft: false

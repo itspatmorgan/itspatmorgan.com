@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 523
-    density: 114
-    steps: 90
-    scale: 402
-    curl: 56
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: cracks
+  seed: 267
 image: /images/writing/be-prolific-why-more-is-more-for-creative-impact/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/be-prolific-why-more-is-more-for"
 draft: false

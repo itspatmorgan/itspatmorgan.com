@@ -10,23 +10,9 @@ tags:
   - Technical Design
   - Software
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 463
-    count: 60
-    jitter: 60
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 0.9
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: iso-cells
+  seed: 390
 image: /images/writing/computational-thinking-is-the-new-literacy/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/computational-thinking-is-the-new"
 draft: false

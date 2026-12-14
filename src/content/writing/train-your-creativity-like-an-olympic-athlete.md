@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 360
-    density: 158
-    steps: 82
-    scale: 378
-    curl: 37
-    strokeWidth: 1.3
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 104
 image: /images/writing/train-your-creativity-like-an-olympic-athlete/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/train-your-creativity-like-an-olympic"
 draft: false

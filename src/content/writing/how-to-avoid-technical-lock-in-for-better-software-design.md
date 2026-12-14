@@ -10,23 +10,9 @@ tags:
   - Technical Design
   - Design Systems
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 669
-    count: 60
-    jitter: 60
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 0.9
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 596
 image: /images/writing/how-to-avoid-technical-lock-in-for-better-software-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-subtle-art-of-keeping-your-options"
 draft: false

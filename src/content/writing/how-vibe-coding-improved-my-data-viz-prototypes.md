@@ -10,16 +10,9 @@ tags:
   - Prototyping
   - Data Visualization
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 621
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: sphere
+  seed: 579
 image: /images/writing/how-vibe-coding-improved-my-data-viz-prototypes/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-first-time-vibe-coding-actually"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 910
-    levels: 18
-    scale: 505
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 773
 image: /images/writing/the-aeropress/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/digest-2"
 draft: false

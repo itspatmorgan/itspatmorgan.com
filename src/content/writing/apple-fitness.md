@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 511
-    levels: 8
-    scale: 351
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 374
 image: /images/writing/apple-fitness/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-15-apple-fitness"
 draft: false

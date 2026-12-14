@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 155
-    spacing: 28
-    scale: 256
-    dotSize: 66
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 642
 image: /images/writing/2025-year-end-letter/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/2025-year-end-letter"
 draft: false

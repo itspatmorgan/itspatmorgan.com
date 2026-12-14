@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 411
-    density: 136
-    steps: 108
-    scale: 181
-    curl: 59
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 155
 image: /images/writing/the-project-driven-life/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-project-driven-life"
 draft: false

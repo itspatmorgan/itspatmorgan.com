@@ -13,9 +13,13 @@ export const sphere: Pattern = {
   label: 'Noise sphere',
   motion: 'A lumpy globe of latitude lines turns; the pointer tilts and turns it.',
   stillAt: 0,
+  settings: { scale: { label: 'Size', min: 0.5, max: 1.3, step: 0.05 }, detail: { label: 'Lines', min: 0.4, max: 2, step: 0.05 } },
   create(ctx) {
     const { noise } = createNoise(ctx.seed);
-    const lats = 40, steps = 180, segments: number[] = [];
+    const random = rng(ctx.seed);
+    // The seed picks the globe's character: from a gentle swell to deep lobes, broad or fine (deep lobes stay broad, so they never turn to spikes).
+    const lump = 0.06 + random() ** 1.5 * 0.22, freq = 0.8 + random() * (1.8 - (lump - 0.06) * 4), rest = 0.15 + random() * 0.65, start = random() * Math.PI * 2;
+    const lats = Math.round(40 * ctx.settings.detail), steps = 180, segments: number[] = [];
     for (let i = 1; i < lats; i++) {
       const phi = (i / lats) * Math.PI;
       let prev: number[] | null = null;
@@ -23,7 +27,7 @@ export const sphere: Pattern = {
         const th = (j / steps) * Math.PI * 2;
         const x = Math.sin(phi) * Math.cos(th), y = Math.cos(phi), z = Math.sin(phi) * Math.sin(th);
         // a 2D noise read on two projections stands in for 3D noise: enough to make the surface uneven
-        const d = 1 + 0.08 * (noise(x * 1.1 + 3, y * 1.1) + noise(z * 1.1, y * 1.1 + 7)) * 0.7;
+        const d = 1 + lump * (noise(x * freq + 3, y * freq) + noise(z * freq, y * freq + 7)) * 0.7;
         const point = [x * d, y * d, z * d, 0];
         if (prev) segments.push(...prev, ...point, i, 0, 0, 0);
         prev = point;
@@ -36,22 +40,22 @@ export const sphere: Pattern = {
       place: `vec3 place(vec4 p) {
   float cr = cos(uTurn), sr = sin(uTurn), ct = cos(uTilt), st = sin(uTilt);
   float x1 = p.x * cr - p.z * sr, z1 = p.x * sr + p.z * cr, y1 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct;
-  float k = 3.0 / (3.0 - z2), r = uArt.y * 0.36;
-  return vec3(uArt.x * 0.64 + x1 * r * k, uArt.y * 0.5 - y1 * r * k, z2);
+  float k = 3.0 / (3.0 - z2), r = min(uArt.x, uArt.y) * ${(0.4 / ((1 + lump * 1.2) * 1.18)).toFixed(4)} * uSize;
+  return vec3(uArt.x * 0.5 + x1 * r * k, uArt.y * 0.5 - y1 * r * k, z2);
 }`,
       style: `
 float lineWidth(vec4 data, float depth) { return depth > 0.0 ? 1.1 : 0.7; }
 float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) { return mix(0.14, 0.85, smoothstep(-0.08, 0.08, depth)); }`,
     });
-    let turn = 0, tilt = 0.4;
+    let turn = 0, tilt = rest;
     return {
       draw(frame) {
         const ptr = frame.pointer, rate = frame.still ? 1 : 0.08;
-        tilt += ((ptr.active ? 0.4 + (ptr.y / ctx.height - 0.5) * 0.9 : 0.4) - tilt) * rate;
+        tilt += ((ptr.active ? rest + (ptr.y / ctx.height - 0.5) * 0.9 : rest) - tilt) * rate;
         turn += ((ptr.active ? ptr.x / ctx.width - 0.5 : 0) - turn) * rate;
         ink.begin();
         lines.draw(frame, (gl) => {
-          gl.uniform1f(lines.program.u.uTurn, frame.time * 0.3 + turn);
+          gl.uniform1f(lines.program.u.uTurn, start + frame.time * 0.3 + turn);
           gl.uniform1f(lines.program.u.uTilt, tilt);
         });
         ink.end(frame);
@@ -67,9 +71,9 @@ float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) { r
 // ── Streamlines ───────────────────────────────────────────────────────────────
 // Evenly spaced flow lines (Jobard and Lefer), traced once. Light travels along them as short comets.
 
-function traceStreamlines(W: number, H: number, seed: number) {
+function traceStreamlines(W: number, H: number, seed: number, scale: number, detail: number) {
   const random = rng(seed), { fbm } = createNoise(seed);
-  const fs = 0.0012 + random() * 0.0012, sep = 9, cell = sep, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
+  const fs = (0.0012 + random() * 0.0012) / scale, sep = 9 / detail, cell = sep, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
   const grid: number[][] = Array.from({ length: gw * gh }, () => []);
   const angle = (x: number, y: number) => fbm(x * fs, y * fs, 3) * Math.PI * 2.2;
   const free = (x: number, y: number, d: number) => {
@@ -125,8 +129,9 @@ export const streamlines: Pattern = {
   label: 'Streamlines',
   motion: 'Points of light run along the flow lines like traffic at night; lines near the pointer brighten.',
   stillAt: 3,
+  settings: { scale: { label: 'Scale', min: 0.4, max: 2.5, step: 0.05 }, detail: { label: 'Density', min: 0.6, max: 1.5, step: 0.05 } },
   create(ctx) {
-    const traced = traceStreamlines(ctx.width, ctx.height, ctx.seed);
+    const traced = traceStreamlines(ctx.width, ctx.height, ctx.seed, ctx.settings.scale, ctx.settings.detail);
     const ink = createInk(ctx);
     const lines = createLines(ctx, {
       // value: the line's point count, which sets its weight and its comet's speed
@@ -165,7 +170,7 @@ float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
 // The growth is simulated once on the CPU; each crack keeps the moments it started and stopped,
 // so the shader can draw any moment of the growth without simulating again.
 
-function growCracks(W: number, H: number, seed: number) {
+function growCracks(W: number, H: number, seed: number, amount: number) {
   const random = rng(seed);
   const w = Math.ceil(W), h = Math.ceil(H);
   const grid = new Float32Array(w * h).fill(10001);
@@ -177,7 +182,7 @@ function growCracks(W: number, H: number, seed: number) {
   }
   type Crack = { x0: number; y0: number; x: number; y: number; a: number; born: number };
   const active: Crack[] = [], finished: (Crack & { died: number })[] = [];
-  const most = 140 + Math.floor(random() * 80);
+  const most = Math.round((140 + Math.floor(random() * 80)) * amount);
   let total = 0, tick = 0;
   const spawn = () => {
     for (let t = 0; t < 50; t++) {
@@ -226,8 +231,9 @@ export const cracks: Pattern = {
   motion: 'Cracks grow across the surface and branch until it settles; the pointer lights the cracks near it.',
   grows: true,
   stillAt: 8,
+  settings: { scale: { label: 'Sand', min: 0, max: 2.5, step: 0.05 }, detail: { label: 'Cracks', min: 0.3, max: 2, step: 0.05 } },
   create(ctx) {
-    const { cracks: grown, ticks } = growCracks(ctx.width, ctx.height, ctx.seed);
+    const { cracks: grown, ticks } = growCracks(ctx.width, ctx.height, ctx.seed, ctx.settings.detail);
     const segments = new Float32Array(grown.length * 12);
     // data: born and died as fractions of the whole growth, and a random number for the sand's spread
     const random = rng(ctx.seed + 3);
@@ -253,7 +259,7 @@ float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
       extra: reveal,
       place,
       style: `
-float lineWidth(vec4 data, float depth) { return 8.0 + 28.0 * data.z; }
+float lineWidth(vec4 data, float depth) { return (8.0 + 28.0 * data.z) * uSize; }
 float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) {
   float lit = uPointer.z * exp(-dot(pos - uPointer.xy, pos - uPointer.xy) / 6000.0);
   return step(along, grown(data)) * step(0.0, across) * pow(1.0 - across, 3.0) * (0.11 + 0.12 * lit);

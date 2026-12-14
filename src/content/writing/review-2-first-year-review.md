@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 490
-    density: 147
-    steps: 114
-    scale: 388
-    curl: 35
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 234
 image: /images/writing/review-2-first-year-review/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/designerpreneur-2-first-year-review"
 draft: false

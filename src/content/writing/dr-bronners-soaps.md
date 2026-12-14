@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 661
-    levels: 10
-    scale: 479
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 524
 image: /images/writing/dr-bronners-soaps/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-18-dr-bronners-soaps"
 draft: false

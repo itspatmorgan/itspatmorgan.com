@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 676
-    levels: 11
-    scale: 266
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 539
 image: /images/writing/the-gooseneck-kettle/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-gooseneck-kettle"
 draft: false

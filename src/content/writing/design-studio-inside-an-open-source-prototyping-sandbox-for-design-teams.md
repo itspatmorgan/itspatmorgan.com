@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 520
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 478
 image: /images/writing/design-studio-inside-an-open-source-prototyping-sandbox-for-design-teams/feature.jpg
 canonicalUrl: "https://designwithai.substack.com/p/design-studio"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 533
-    count: 52
-    jitter: 67
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: cells
+  seed: 460
 image: /images/writing/the-creative-mba-10/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-10"
 draft: false

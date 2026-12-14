@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 687
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor-3d
+  seed: 645
 image: /images/writing/teaching-ai-to-document-itself/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/teaching-ai-to-document-itself"
 draft: false

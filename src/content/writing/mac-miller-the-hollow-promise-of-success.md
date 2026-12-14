@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 948
-    spacing: 22
-    scale: 300
-    dotSize: 70
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 436
 image: /images/writing/mac-miller-the-hollow-promise-of-success/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/mac-miller-and-the-hollow-promise"
 draft: false

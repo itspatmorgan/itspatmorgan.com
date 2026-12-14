@@ -10,19 +10,9 @@ tags:
   - Context Engineering
   - Curation
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 118
-    opacity: 85
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: planet
+  seed: 76
 image: /images/writing/curate-your-context/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/context-is-your-creative-leverage"
 draft: false

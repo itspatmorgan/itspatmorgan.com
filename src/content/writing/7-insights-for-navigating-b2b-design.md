@@ -10,23 +10,9 @@ tags:
   - Enterprise
   - Product Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 582
-    levels: 12
-    scale: 350
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 1.05
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 445
 image: /images/writing/7-insights-for-navigating-b2b-design/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/7-insights-for-navigating-b2b-design"
 draft: false

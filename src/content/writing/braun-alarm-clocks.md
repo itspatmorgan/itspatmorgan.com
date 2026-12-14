@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 274
-    levels: 11
-    scale: 462
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 137
 image: /images/writing/braun-alarm-clocks/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-3-braun-alarm-clocks"
 draft: false

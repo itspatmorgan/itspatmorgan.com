@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 911
-    levels: 16
-    scale: 435
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 774
 image: /images/writing/how-i-make-an-aesthetic-figma-thumbnail-component-that-scales/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-make-an-aesthetic-figma-thumbnail"
 draft: false

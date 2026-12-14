@@ -39,10 +39,58 @@ export interface Frame {
   still: boolean;
 }
 
+/**
+ * Settings: the knobs every pattern answers to. Scale and detail mean something different in each pattern, which
+ * names them (`Pattern.settings`); weight, ink, speed and grain work the same everywhere. 1 is each one's designed value.
+ */
+export interface Settings {
+  /** The size of the pattern's features. */
+  scale: number;
+  /** How much of the pattern there is: levels, lines, cells or exposure. */
+  detail: number;
+  /** Line weight. */
+  weight: number;
+  /** How strong the ink is. */
+  ink: number;
+  /** How fast it moves. */
+  speed: number;
+  /** Film grain over the image, 0 for none. */
+  grain: number;
+}
+
+export type SettingKey = keyof Settings;
+
+export interface SettingSpec {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+}
+
+export const DEFAULT_SETTINGS: Settings = { scale: 1, detail: 1, weight: 1, ink: 1, speed: 1, grain: 0 };
+
+/** Settings every pattern has, in the order a tool shows them after the pattern's own. */
+export const SHARED_SETTINGS: Record<'weight' | 'ink' | 'speed' | 'grain', SettingSpec> = {
+  weight: { label: 'Weight', min: 0.5, max: 2.5, step: 0.05 },
+  ink: { label: 'Ink', min: 0.4, max: 1.6, step: 0.05 },
+  speed: { label: 'Speed', min: 0, max: 3, step: 0.05 },
+  grain: { label: 'Grain', min: 0, max: 1, step: 0.05 },
+};
+
+/** Fills in the designed value for any setting left out. */
+export const resolveSettings = (s?: Partial<Settings>): Settings => ({ ...DEFAULT_SETTINGS, ...s });
+
+/** The settings a pattern offers, its own first, each with its range. */
+export function settingsFor(pattern: Pattern): [SettingKey, SettingSpec][] {
+  const own = (['scale', 'detail'] as const).flatMap((k): [SettingKey, SettingSpec][] => (pattern.settings?.[k] ? [[k, pattern.settings[k]!]] : []));
+  return [...own, ...(Object.entries(SHARED_SETTINGS) as [SettingKey, SettingSpec][])];
+}
+
 export interface PatternContext {
   gl: GL;
   seed: number;
   palette: Palette;
+  settings: Settings;
   /** Art space size. */
   width: number;
   height: number;
@@ -70,6 +118,8 @@ export interface Pattern {
   stillAt: number;
   /** Draws its own ASCII, computing a tone per glyph cell, instead of going through the shared ASCII pass. */
   nativeAscii?: boolean;
+  /** What scale and detail mean in this pattern, and their ranges. A pattern leaves out one it doesn't use. */
+  settings?: { scale?: SettingSpec; detail?: SettingSpec };
   create(ctx: PatternContext): PatternInstance;
 }
 
@@ -84,9 +134,10 @@ uniform vec3 uInk;
 uniform vec3 uPointer;  // art space xy, z = 1 when active
 uniform float uWeight;  // line width multiplier for the palette
 uniform float uGain;    // ink opacity multiplier for the palette
-// Ink on paper at a coverage of 0 to 1.
-// Gain lifts faint marks more than strong ones, so light mode gains weight without solid areas going flat.
-vec4 paint(float a) { return vec4(mix(uBg, uInk, 1.0 - pow(1.0 - clamp(a, 0.0, 1.0), uGain)), 1.0); }
+uniform float uSize;    // the scale setting
+uniform float uDetail;  // the detail setting
+uniform float uAmount;  // the ink setting
+uniform float uGrain;   // the grain setting
 // Coverage of a line from its distance in art units and its width in art units, antialiased over one device pixel.
 float stroke(float dist, float width) {
   float w = max(width * uWeight * uScale, 1.0), d = dist * uScale;
@@ -96,6 +147,14 @@ float stroke(float dist, float width) {
 
 /** COMMON_GLSL plus helpers only fragment shaders can use. */
 export const FRAGMENT_GLSL = `${COMMON_GLSL}
+// A finished color with the grain setting laid over it: still noise, one value per device pixel.
+vec4 finish(vec3 c) {
+  float n = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  return vec4(c + n * uGrain * 0.16, 1.0);
+}
+// Ink on paper at a coverage of 0 to 1.
+// Gain lifts faint marks more than strong ones, so light mode gains weight without solid areas going flat.
+vec4 paint(float a) { return finish(mix(uBg, uInk, 1.0 - pow(1.0 - clamp(a * uAmount, 0.0, 1.0), uGain))); }
 // Fragment position in art space, y down.
 vec2 artCoord() { return vec2(gl_FragCoord.x, uArt.y * uScale - gl_FragCoord.y) / uScale; }
 // Coverage of the lines where a value crosses whole numbers (contours), using its screen-space rate of change.
@@ -114,8 +173,12 @@ export function setCommon(gl: GL, p: Program, ctx: PatternContext, frame: Frame)
   gl.uniform3f(p.u.uBg, ...hexToRgb(ctx.palette.bg));
   gl.uniform3f(p.u.uInk, ...hexToRgb(ctx.palette.ink));
   gl.uniform3f(p.u.uPointer, frame.pointer.x, frame.pointer.y, frame.pointer.active ? 1 : 0);
-  gl.uniform1f(p.u.uWeight, ctx.palette.weight);
+  gl.uniform1f(p.u.uWeight, ctx.palette.weight * ctx.settings.weight);
   gl.uniform1f(p.u.uGain, ctx.palette.gain);
+  gl.uniform1f(p.u.uSize, ctx.settings.scale);
+  gl.uniform1f(p.u.uDetail, ctx.settings.detail);
+  gl.uniform1f(p.u.uAmount, ctx.settings.ink);
+  gl.uniform1f(p.u.uGrain, ctx.settings.grain);
 }
 
 /** Simplex noise (Ashima Arts / Stefan Gustavson, MIT) and a domain-warped field built on it. */

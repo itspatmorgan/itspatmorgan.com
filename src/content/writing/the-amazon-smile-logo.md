@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 586
-    levels: 9
-    scale: 249
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 449
 image: /images/writing/the-amazon-smile-logo/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-amazon-smile-logo"
 draft: false

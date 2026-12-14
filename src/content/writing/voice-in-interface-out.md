@@ -10,23 +10,9 @@ tags:
   - Interface Design
   - Voice
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 879
-    levels: 12
-    scale: 350
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-    strokeWidth: 1.05
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 742
 image: /images/writing/voice-in-interface-out/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/voice-in-interface-out"
 draft: false

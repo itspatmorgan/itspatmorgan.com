@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 972
-    levels: 11
-    scale: 336
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 835
 image: /images/writing/the-shure-sm7b-microphone/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-6-the-shure-sm7b"
 draft: false

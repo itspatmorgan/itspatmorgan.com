@@ -10,19 +10,9 @@ tags:
   - AI
   - Code
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 53
-    levels: 12
-    scale: 350
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 915
 image: /images/writing/build-a-design-os/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/build-a-design-os"
 draft: false

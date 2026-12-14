@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 148
-    levels: 8
-    scale: 513
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 11
 image: /images/writing/the-enduring-power-of-the-maya-rule/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-maya-rule-for-design-impact"
 draft: false

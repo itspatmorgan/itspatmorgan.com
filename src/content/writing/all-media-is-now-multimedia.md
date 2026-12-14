@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 418
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 376
 image: /images/writing/all-media-is-now-multimedia/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/all-media-is-now-multimedia"
 draft: false

@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 560
-    density: 117
-    steps: 123
-    scale: 460
-    curl: 40
-    strokeWidth: 1.3
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 304
 image: /images/writing/the-myth-of-the-perfect-setup/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-myth-of-the-perfect-setup"
 draft: false

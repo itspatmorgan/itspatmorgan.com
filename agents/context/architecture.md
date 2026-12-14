@@ -60,13 +60,12 @@ The kit is an ordinary package, shaped the way we'd recommend any team ship shar
 - Read the color mode with `useDark(ref)` from `hooks.ts`, passing the component's root: it follows the nearest
   `data-color-mode` boundary, then `.dark` on `<html>`.
 - Nothing in the kit knows about Studio. Studio scopes the kit's plain CSS to its Website theme itself.
-- The generative art engine's core (`generative-art/themes.ts` and `generative-art/generators/`) stays free of the DOM
-  and React and imports with `.ts` extensions, so Node scripts run it as is. Article art comes from this one engine,
-  live on the page and as share images; never copy a generator.
-- The pattern engine (`pattern-engine/`) is the WebGL2 successor to it: every pattern draws with one GPU engine, has
-  a still and a motion, answers the pointer and can be set in ASCII. Read its
+- The pattern engine (`pattern-engine/`) draws all generative art: every pattern draws with one WebGL2 engine, has a
+  still and a motion, answers the pointer, takes the shared settings and can be set in ASCII. Article art comes from
+  it alone, live on the page (`PatternArt`) and as share images (`scripts/generate-writing-art.mjs` draws the same
+  still in headless Chromium); never copy a pattern. Read its
   [README](../../packages/kit/src/pattern-engine/README.md) before adding a pattern; each one is measured before it
-  ships. Article art still comes from `generative-art/` until the theme mapping moves over.
+  ships.
 - Words stay in `src/content/`; Studio snapshots them separately.
 
 ## Routes

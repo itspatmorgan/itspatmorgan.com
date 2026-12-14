@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 954
-    levels: 14
-    scale: 485
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 817
 image: /images/writing/moving-past-your-own-design-decisions/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/moving-past-your-own-design-decisions"
 draft: false

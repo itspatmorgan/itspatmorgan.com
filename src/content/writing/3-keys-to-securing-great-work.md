@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 450
-    spacing: 29
-    scale: 328
-    dotSize: 55
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ripples
+  seed: 937
 image: /images/writing/3-keys-to-securing-great-work/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-3-keys-to-securing-great-design"
 draft: false

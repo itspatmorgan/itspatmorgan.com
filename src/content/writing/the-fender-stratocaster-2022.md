@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 349
-    levels: 9
-    scale: 404
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 212
 image: /images/writing/the-fender-stratocaster-2022/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-4-the-fender-stratocaster"
 draft: false

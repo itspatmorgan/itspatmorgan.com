@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 702
-    spacing: 16
-    scale: 338
-    dotSize: 90
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 190
 image: /images/writing/16-red-flags-to-spot-in-your-next-job-hunt/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/16-red-flags-to-consider-when-job"
 draft: false

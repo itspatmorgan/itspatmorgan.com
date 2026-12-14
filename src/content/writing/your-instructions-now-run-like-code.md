@@ -10,19 +10,9 @@ tags:
   - Documentation
   - Systems
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 942
-    opacity: 85
-    color: copper
-  lightMode:
-    color: bronze
-    opacity: 100
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 900
 image: /images/writing/your-instructions-now-run-like-code/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/your-instructions-now-run-like-code"
 draft: false

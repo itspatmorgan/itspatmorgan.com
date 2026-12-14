@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 260
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor-3d
+  seed: 218
 image: /images/writing/how-i-rebuilt-my-portfolio-with-claude-code/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-rebuilt-my-portfolio-with-claude"
 draft: false

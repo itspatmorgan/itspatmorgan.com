@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 880
-    count: 53
-    jitter: 74
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 807
 image: /images/writing/the-3-perspectives-that-lead-to-product-innovation/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/sharing-the-product-design-process"
 draft: false

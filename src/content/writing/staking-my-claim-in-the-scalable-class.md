@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 410
-    spacing: 19
-    scale: 370
-    dotSize: 51
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 897
 image: /images/writing/staking-my-claim-in-the-scalable-class/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/staking-my-claim-in-the-scalable"
 draft: false

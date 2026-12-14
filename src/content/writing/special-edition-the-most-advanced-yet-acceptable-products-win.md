@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 878
-    levels: 9
-    scale: 469
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 741
 image: /images/writing/special-edition-the-most-advanced-yet-acceptable-products-win/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/special-edition-the-most-advanced"
 draft: false

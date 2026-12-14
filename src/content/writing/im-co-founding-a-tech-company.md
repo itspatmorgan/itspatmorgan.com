@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 227
-    spacing: 29
-    scale: 202
-    dotSize: 79
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 714
 image: /images/writing/im-co-founding-a-tech-company/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/im-co-founding-a-tech-company"
 draft: false

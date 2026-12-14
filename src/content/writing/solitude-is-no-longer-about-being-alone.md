@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 37
-    density: 150
-    steps: 66
-    scale: 283
-    curl: 13
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: streamlines
+  seed: 780
 image: /images/writing/solitude-is-no-longer-about-being-alone/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/solitude-is-no-longer-about-being"
 draft: false

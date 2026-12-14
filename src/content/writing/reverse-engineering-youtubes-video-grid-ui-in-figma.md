@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 942
-    levels: 17
-    scale: 299
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 805
 image: /images/writing/reverse-engineering-youtubes-video-grid-ui-in-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/reverse-engineering-youtubes-video"
 draft: false

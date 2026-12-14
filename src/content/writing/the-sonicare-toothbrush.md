@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 19
-    levels: 9
-    scale: 312
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 881
 image: /images/writing/the-sonicare-toothbrush/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/taste-of-quality-21-sonicare-toothbrush"
 draft: false

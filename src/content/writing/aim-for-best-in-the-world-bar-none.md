@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 8
-    levels: 17
-    scale: 264
-    strokeWidth: 1
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 870
 image: /images/writing/aim-for-best-in-the-world-bar-none/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/aim-for-best-in-the-world-bar-none"
 draft: false

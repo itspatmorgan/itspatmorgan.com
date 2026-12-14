@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 517
-    count: 86
-    jitter: 60
-    strokeWidth: 0.5
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: iso-cells
+  seed: 444
 image: /images/writing/10-types-of-tech-debt-that-have-broken-my-creative-heart/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-types-of-tech-debt-that-will"
 draft: false

@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 233
-    density: 185
-    steps: 99
-    scale: 440
-    curl: 40
-    strokeWidth: 1.1
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 976
 image: /images/writing/the-bittersweet-journey-of-growth/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-bittersweet-journey-of-growth"
 draft: false

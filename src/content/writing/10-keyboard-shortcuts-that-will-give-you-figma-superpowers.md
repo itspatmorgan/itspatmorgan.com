@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 611
-    levels: 11
-    scale: 495
-    strokeWidth: 0.9
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 474
 image: /images/writing/10-keyboard-shortcuts-that-will-give-you-figma-superpowers/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-10-keyboard-shortcuts-that-will"
 draft: false

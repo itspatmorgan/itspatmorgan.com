@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 772
-    count: 58
-    jitter: 67
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 699
 image: /images/writing/the-design-impact-framework/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-impact-framework"
 draft: false

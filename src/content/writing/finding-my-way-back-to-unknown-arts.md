@@ -6,21 +6,9 @@ categories:
   - Newsletter
 theme: Creative Practice
 visual:
-  version: 1
-  theme: Creative Practice
-  background: warm-dark-gray
-  generator:
-    type: flow-field
-    seed: 840
-    density: 155
-    steps: 77
-    scale: 333
-    curl: 27
-    strokeWidth: 1.2
-    opacity: 75
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: harmonograph
+  seed: 584
 image: /images/writing/finding-my-way-back-to-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/finding-my-way-back-to-unknown-arts"
 draft: false

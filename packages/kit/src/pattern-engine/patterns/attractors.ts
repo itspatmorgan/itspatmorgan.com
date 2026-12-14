@@ -92,6 +92,7 @@ export const attractor: Pattern = {
   label: 'Strange attractor',
   motion: 'The figure slowly breathes and reshapes as its equation drifts; the pointer bends it.',
   stillAt: 0,
+  settings: { scale: { label: 'Size', min: 0.5, max: 1.15, step: 0.05 }, detail: { label: 'Exposure', min: 0.3, max: 2.5, step: 0.05 } },
   create(ctx) {
     const params = cliffordParams(ctx.seed), bounds = cliffordBounds(params);
     // enough points for a smooth exposure; each iterates 30 times, so the cost stays small on phone GPUs
@@ -110,7 +111,7 @@ void main() {
   float a = uParams.x, b = uParams.y, c = uParams.z, d = uParams.w;
   for (int i = 0; i < 30; i++) q = vec2(sin(a * q.y) + c * cos(a * q.x), sin(b * q.x) + d * cos(b * q.y));
   vec2 size = uBounds.zw - uBounds.xy;
-  float fit = min(uArt.x * 0.86 / size.x, uArt.y * 0.86 / size.y);
+  float fit = min(uArt.x * 0.86 / size.x, uArt.y * 0.86 / size.y) * uSize;
   vec2 art = uArt * 0.5 + (q - (uBounds.xy + uBounds.zw) * 0.5) * fit;
   gl_Position = vec4(art.x / uArt.x * 2.0 - 1.0, 1.0 - art.y / uArt.y * 2.0, 0.0, 1.0);
   gl_PointSize = 1.0;
@@ -123,7 +124,7 @@ void main() {
         const px = lens(ptr.active ? (ptr.x / ctx.width - 0.5) * 0.12 : 0, frame.still);
         const py = lensY(ptr.active ? (ptr.y / ctx.height - 0.5) * 0.12 : 0, frame.still);
         const [a, b, c, dd] = params;
-        d.draw(frame, (0.5 * ctx.width * ctx.height) / count, (p) => {
+        d.draw(frame, ((0.5 * ctx.width * ctx.height) / count) * ctx.settings.detail, (p) => {
           ctx.gl.uniform4f(p.u.uParams, a + 0.045 * Math.sin(t * 0.11) + px, b - 0.045 * Math.sin(t * 0.11 + 1.3) + py, c, dd);
           ctx.gl.uniform4f(p.u.uBounds, bounds[0], bounds[1], bounds[2], bounds[3]);
         }, 0.55);
@@ -141,6 +142,7 @@ export const attractor3d: Pattern = {
   label: '3D attractor',
   motion: 'The curve turns slowly in space; the pointer tilts and turns it.',
   stillAt: 0,
+  settings: { scale: { label: 'Size', min: 0.5, max: 1.3, step: 0.05 }, detail: { label: 'Exposure', min: 0.3, max: 2.5, step: 0.05 } },
   create(ctx) {
     const random = rng(ctx.seed);
     const a = 0.95, b = 0.7, c = 0.6 + random() * 0.05, dd = 3.5, e = 0.25, f = 0.1;
@@ -151,10 +153,14 @@ export const attractor3d: Pattern = {
       x += dx * 0.008; y += dy * 0.008; z += dz * 0.008;
       if (i >= 500) points.set([x, z - 0.6, y], (i - 500) * 3);
     }
+    // The farthest point from the center, so every angle and tilt fits inside the art.
+    let reach = 0;
+    for (let i = 0; i < count * 3; i += 3) reach = Math.max(reach, Math.hypot(points[i], points[i + 1], points[i + 2]));
+    const fit = 0.42 / (reach * 1.12);
     const turn = follower(0), tilt = follower(0.35);
     const start = ctx.seed % 7;
     const d = densityPattern(ctx, `
-uniform float uAngle; uniform float uTilt; uniform float uPixelArea;
+uniform float uAngle; uniform float uTilt; uniform float uPixelArea; uniform float uFit;
 in vec3 aPoint;
 out float vWeight;
 void main() {
@@ -162,7 +168,7 @@ void main() {
   vec3 q = vec3(aPoint.x * ca - aPoint.z * sa, aPoint.y, aPoint.x * sa + aPoint.z * ca);
   q = vec3(q.x, q.y * ct - q.z * st, q.y * st + q.z * ct);
   float persp = 4.0 / (4.0 - q.z);
-  vec2 art = vec2(uArt.x * 0.62, uArt.y * 0.5) + vec2(q.x, -q.y) * persp * 0.34 * uArt.y;
+  vec2 art = uArt * 0.5 + vec2(q.x, -q.y) * persp * uFit * uSize * min(uArt.x, uArt.y);
   gl_Position = vec4(art.x / uArt.x * 2.0 - 1.0, 1.0 - art.y / uArt.y * 2.0, 0.0, 1.0);
   float depth = clamp((q.z + 1.6) / 3.2, 0.0, 1.0);
   vWeight = 0.08 + 0.92 * depth * depth;
@@ -172,9 +178,10 @@ void main() {
         const ptr = frame.pointer;
         const angle = start + frame.time * 0.35 + turn(ptr.active ? (ptr.x / ctx.width - 0.5) * 1.2 : 0, frame.still);
         const t = tilt(ptr.active ? 0.35 + (ptr.y / ctx.height - 0.5) * 0.8 : 0.35, frame.still);
-        d.draw(frame, 0.3, (p) => {
+        d.draw(frame, 0.3 * ctx.settings.detail, (p) => {
           ctx.gl.uniform1f(p.u.uAngle, angle);
           ctx.gl.uniform1f(p.u.uTilt, t);
+          ctx.gl.uniform1f(p.u.uFit, fit);
         });
       },
       dispose: d.dispose,
@@ -191,9 +198,11 @@ export const harmonograph: Pattern = {
   label: 'Harmonograph',
   motion: 'The pendulums slowly fall out of phase, so the drawing turns over itself; the pointer detunes them.',
   stillAt: 0,
+  settings: { scale: { label: 'Size', min: 0.5, max: 1.3, step: 0.05 }, detail: { label: 'Length', min: 0.4, max: 2.5, step: 0.05 } },
   create(ctx) {
     const random = rng(ctx.seed);
-    const pendulum = () => [0.5 + random() * 0.5, [2, 3, 4, 3.01, 2.99, 1.98, 4.02][Math.floor(random() * 7)] + (random() - 0.5) * 0.02, random() * Math.PI * 2, 0.0006 + random() * 0.0012];
+    // detail sets how slowly the pendulums settle, so how long the drawing runs before it fades
+    const pendulum = () => [0.5 + random() * 0.5, [2, 3, 4, 3.01, 2.99, 1.98, 4.02][Math.floor(random() * 7)] + (random() - 0.5) * 0.02, random() * Math.PI * 2, (0.0006 + random() * 0.0012) / ctx.settings.detail];
     const pendulums = [pendulum(), pendulum(), pendulum(), pendulum()];
     const count = 65_000;
     const moments = new Float32Array(count).map((_, i) => i * 0.02);
@@ -204,7 +213,7 @@ in float aT;
 out float vWeight;
 float swing(vec4 q, float t, float phase) { return q.x * sin(t * (q.y + uDetune) + q.z + phase) * exp(-q.w * t); }
 void main() {
-  vec2 c = uArt * 0.5, s = vec2(uArt.y * 0.62, uArt.y * 0.36);
+  vec2 c = uArt * 0.5, s = vec2(uArt.y * 0.62, uArt.y * 0.36) * uSize;
   vec2 art = c + s * vec2(swing(uP[0], aT, uPhase) + swing(uP[1], aT, 0.0), swing(uP[2], aT, 0.0) + swing(uP[3], aT, -uPhase * 0.6));
   gl_Position = vec4(art.x / uArt.x * 2.0 - 1.0, 1.0 - art.y / uArt.y * 2.0, 0.0, 1.0);
   vWeight = 1.0;

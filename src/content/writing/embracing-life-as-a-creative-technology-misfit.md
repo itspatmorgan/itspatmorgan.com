@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 765
-    spacing: 20
-    scale: 284
-    dotSize: 68
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 253
 image: /images/writing/embracing-life-as-a-creative-technology-misfit/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/embracing-life-as-a-design-misfit"
 draft: false

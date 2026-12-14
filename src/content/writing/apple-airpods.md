@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 446
-    levels: 10
-    scale: 309
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 309
 image: /images/writing/apple-airpods/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-8-apple-airpods"
 draft: false

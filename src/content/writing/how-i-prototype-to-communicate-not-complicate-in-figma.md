@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 129
-    levels: 12
-    scale: 440
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: truchet
+  seed: 991
 image: /images/writing/how-i-prototype-to-communicate-not-complicate-in-figma/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/how-i-prototype-to-communicate-not"
 draft: false

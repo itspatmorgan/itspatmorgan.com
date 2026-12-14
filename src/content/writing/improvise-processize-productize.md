@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 1
-    count: 31
-    jitter: 67
-    strokeWidth: 0.7
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: iso-cells
+  seed: 927
 image: /images/writing/improvise-processize-productize/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/improvise-processize-productize"
 draft: false

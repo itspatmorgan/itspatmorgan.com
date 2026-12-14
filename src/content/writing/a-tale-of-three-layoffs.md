@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 518
-    spacing: 21
-    scale: 202
-    dotSize: 85
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 6
 image: /images/writing/a-tale-of-three-layoffs/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/a-tale-of-three-layoffs"
 draft: false

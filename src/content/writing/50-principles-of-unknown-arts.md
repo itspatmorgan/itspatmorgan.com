@@ -8,19 +8,9 @@ theme: Career
 tags:
   - career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 758
-    spacing: 22
-    scale: 300
-    dotSize: 70
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: ridgelines
+  seed: 246
 image: /images/writing/50-principles-of-unknown-arts/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/50-principles-of-unknown-arts"
 draft: false

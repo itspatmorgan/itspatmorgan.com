@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Systems Thinking
 visual:
-  version: 1
-  theme: Systems Thinking
-  background: warm-dark-gray
-  generator:
-    type: voronoi
-    seed: 150
-    count: 76
-    jitter: 41
-    strokeWidth: 0.6
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: reaction-diffusion
+  seed: 77
 image: /images/writing/50-resources-to-grow-your-strategic-thinking/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/50-resources-to-grow-your-strategic"
 draft: false

@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 488
-    levels: 16
-    scale: 351
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: contours
+  seed: 351
 image: /images/writing/the-fender-stratocaster/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-fender-stratocaster"
 draft: false

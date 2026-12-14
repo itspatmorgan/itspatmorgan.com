@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 711
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor-3d
+  seed: 669
 image: /images/writing/diving-into-ai-prompting-patterns/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/unknown-arts-dispatch-1"
 draft: false

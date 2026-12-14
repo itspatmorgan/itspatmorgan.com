@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Career
 visual:
-  version: 1
-  theme: Career
-  background: warm-dark-gray
-  generator:
-    type: dot-grid
-    seed: 199
-    spacing: 27
-    scale: 388
-    dotSize: 62
-    opacity: 70
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: field
+  seed: 686
 image: /images/writing/the-school-of-rejection/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-school-of-rejection"
 draft: false

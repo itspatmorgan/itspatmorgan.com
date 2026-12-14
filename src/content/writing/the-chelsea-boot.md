@@ -6,19 +6,9 @@ categories:
   - Newsletter
 theme: Design
 visual:
-  version: 1
-  theme: Design
-  background: warm-dark-gray
-  generator:
-    type: isoline
-    seed: 386
-    levels: 10
-    scale: 423
-    strokeWidth: 0.8
-    opacity: 75
-    color: copper
-  texture: 0
-  grain: 24
+  version: 2
+  pattern: subdivision
+  seed: 249
 image: /images/writing/the-chelsea-boot/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/design-gratitude-13-the-chelsea-boot"
 draft: false

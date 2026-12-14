@@ -6,16 +6,9 @@ categories:
   - Newsletter
 theme: AI
 visual:
-  version: 1
-  theme: AI
-  background: warm-dark-gray
-  generator:
-    type: strange-attractor
-    seed: 671
-    opacity: 85
-    color: copper
-  texture: 20
-  grain: 24
+  version: 2
+  pattern: attractor
+  seed: 629
 image: /images/writing/the-end-of-design-certainty/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-end-of-design-certainty"
 draft: false
