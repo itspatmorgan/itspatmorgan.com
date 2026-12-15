@@ -69,15 +69,26 @@ float lineAlpha(vec4 data, float depth, float along, float across, vec2 pos) { r
 };
 
 // ── Streamlines ───────────────────────────────────────────────────────────────
-// Evenly spaced flow lines (Jobard and Lefer), traced once. Light travels along them as short comets.
+// Evenly spaced flow lines (Jobard and Lefer), traced once, with open ground between the streams.
+// Light travels slowly along some of them as short comets.
 
 function traceStreamlines(W: number, H: number, seed: number, scale: number, detail: number) {
-  const random = rng(seed), { fbm } = createNoise(seed);
-  const fs = (0.0012 + random() * 0.0012) / scale, sep = 9 / detail, cell = sep, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
+  const random = rng(seed), { fbm } = createNoise(seed), { fbm: area } = createNoise(seed + 7919);
+  // The seed sets the flow's size and how much it winds, how far apart its lines run and how much ground it covers.
+  const fs = (0.0007 + random() * 0.0026) / scale, octaves = 1 + Math.floor(random() * 3), twist = 1.4 + random() * 1.6;
+  const sep = (16 + random() * 12) / detail, cover = 0.35 + random() * 0.4, as = 0.0011 + random() * 0.0016;
+  const cell = sep, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
   const grid: number[][] = Array.from({ length: gw * gh }, () => []);
-  const angle = (x: number, y: number) => fbm(x * fs, y * fs, 3) * Math.PI * 2.2;
+  const angle = (x: number, y: number) => fbm(x * fs, y * fs, octaves) * Math.PI * twist;
+  // Where the streams run: a broad noise field, cut so that only `cover` of the art carries lines.
+  const level = (() => {
+    const samples: number[] = [];
+    for (let j = 0; j < 24; j++) for (let i = 0; i < 40; i++) samples.push(area((i / 40) * W * as, (j / 24) * H * as, 2));
+    return samples.sort((a, b) => a - b)[Math.floor((1 - cover) * samples.length)];
+  })();
+  const inside = (x: number, y: number) => area(x * as, y * as, 2) > level;
   const free = (x: number, y: number, d: number) => {
-    if (x < 0 || y < 0 || x >= W || y >= H) return false;
+    if (x < 0 || y < 0 || x >= W || y >= H || !inside(x, y)) return false;
     const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
     for (let j = Math.max(0, gy - 1); j <= Math.min(gh - 1, gy + 1); j++)
       for (let i = Math.max(0, gx - 1); i <= Math.min(gw - 1, gx + 1); i++) {
@@ -107,7 +118,9 @@ function traceStreamlines(W: number, H: number, seed: number, scale: number, det
     queue.push(line);
     for (const [x, y] of line) grid[Math.floor(y / cell) * gw + Math.floor(x / cell)]?.push(x, y);
   };
-  commit(trace(W * random(), H * random()));
+  // Start a stream in each open patch: the queue only grows lines next to ones already drawn.
+  const starts = Array.from({ length: 160 }, () => [W * random(), H * random()]);
+  const grow = () => {
   while (queue.length) {
     const line = queue.shift()!;
     for (let k = 0; k < line.length; k += 4) {
@@ -116,20 +129,29 @@ function traceStreamlines(W: number, H: number, seed: number, scale: number, det
         const sx = x + Math.cos(a + (side * Math.PI) / 2) * sep, sy = y + Math.sin(a + (side * Math.PI) / 2) * sep;
         if (free(sx, sy, sep)) {
           const next = trace(sx, sy);
-          if (next.length > 8) commit(next);
+          if (next.length > 24) commit(next);
         }
       }
     }
   }
+  };
+  for (const [x, y] of starts)
+    if (free(x, y, sep)) {
+      const line = trace(x, y);
+      if (line.length > 24) {
+        commit(line);
+        grow();
+      }
+    }
   return lines;
 }
 
 export const streamlines: Pattern = {
   id: 'streamlines',
   label: 'Streamlines',
-  motion: 'Points of light run along the flow lines like traffic at night; lines near the pointer brighten.',
+  motion: 'Slow glints of light drift along some of the flow lines; lines near the pointer brighten.',
   stillAt: 3,
-  settings: { scale: { label: 'Scale', min: 0.4, max: 2.5, step: 0.05 }, detail: { label: 'Density', min: 0.6, max: 1.5, step: 0.05 } },
+  settings: { scale: { label: 'Scale', min: 0.4, max: 2.5, step: 0.05 }, detail: { label: 'Density', min: 0.5, max: 2.5, step: 0.05 } },
   create(ctx) {
     const traced = traceStreamlines(ctx.width, ctx.height, ctx.seed, ctx.settings.scale, ctx.settings.detail);
     const ink = createInk(ctx);
@@ -139,8 +161,9 @@ export const streamlines: Pattern = {
       extra: HASH,
       style: `
 float comet(vec4 data, float along) {
-  float n = data.w; if (n < 30.0) return 0.0;
-  float head = fract(hash(data.x) + uTime * (0.12 + hash(data.x + 7.0) * 0.1) * 300.0 / n);
+  // only some lines carry light, and it drifts: a slow glint rather than traffic
+  float n = data.w; if (n < 30.0 || hash(data.x + 3.0) > 0.45) return 0.0;
+  float head = fract(hash(data.x) + uTime * (0.035 + hash(data.x + 7.0) * 0.03) * 300.0 / n);
   float behind = head - along; behind += behind < 0.0 ? 1.0 : 0.0;
   return 1.0 - smoothstep(0.0, 10.0 / n, behind);
 }
