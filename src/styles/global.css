@@ -160,10 +160,9 @@ html.pw-intro :is([data-pixel-wave="hero"], [data-pixel-wave="headline"], [data-
   to   { opacity: 1; }
 }
 
-/* Prose styles for markdown content */
+/* Prose styles for markdown content. It fills the reading column, so text lines up with the header and art above it. */
 .prose {
   @apply text-foreground leading-relaxed;
-  max-width: 65ch;
 }
 .prose h2 {
   @apply mt-12 mb-4 text-xl font-semibold tracking-tight;
