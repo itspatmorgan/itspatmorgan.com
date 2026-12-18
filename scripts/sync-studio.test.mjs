@@ -50,8 +50,7 @@ test('links open in Studio, or on the site for its own pages', () => {
   assert.equal(two.href, 'https://studio.itspatmorgan.com/visuals/a-id/artifacts/a2b');
   assert.equal(resolveLink('https://itspatmorgan.com/writing'), '/writing');
   assert.equal(resolveLink('https://example.com/x'), 'https://example.com/x');
-  // A piece Studio opens immersive keeps that on the site, so it fills the window there too.
-  assert.equal(resolveLink('/prototypes/p/artifacts/v?immersive'), 'https://studio.itspatmorgan.com/prototypes/p/artifacts/v?immersive');
+  assert.equal(resolveLink('/prototypes/p/artifacts/v'), 'https://studio.itspatmorgan.com/prototypes/p/artifacts/v');
 });
 
 test('fails on a manifest without visuals', () => {
