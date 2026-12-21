@@ -81,6 +81,9 @@ export function metaProblems(html) {
   if (!title) problems.push('missing <title>');
   if (!/<meta name="description" content="[^"]+"/.test(html)) problems.push('missing meta description');
   if (!/<meta property="og:image" content="[^"]+"/.test(html)) problems.push('missing og:image');
+  // A picture with no address, such as one a part looked for and didn't find (a hosted file it searched for, not imported).
+  const blank = (html.match(/<img\b(?![^>]*\bsrc="[^"]+")[^>]*>/g) ?? []).length;
+  if (blank) problems.push(`${blank} <img> with no src`);
   return problems;
 }
 

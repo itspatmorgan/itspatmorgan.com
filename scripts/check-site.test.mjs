@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { checkSite, essayCountProblems, KEPT, localUrls, missingAddresses } from './check-site.mjs';
+import { checkSite, essayCountProblems, KEPT, localUrls, metaProblems, missingAddresses } from './check-site.mjs';
 
 const head = (image = 'https://itspatmorgan.com/images/share/home.jpg') =>
   `<title>Page</title><meta name="description" content="About the page"><meta property="og:image" content="${image}">`;
@@ -95,4 +95,10 @@ test('the Writing page must count every published essay', () => {
   assert.deepEqual(essayCountProblems(dist, 3), ['/writing: lists 0 essays, but the collection has 3']);
   writeFileSync(join(dist, 'writing/index.html'), '<button aria-pressed="true">All<!-- --> <span class="n">3</span></button>');
   assert.deepEqual(essayCountProblems(dist, 3), []);
+});
+
+test('flags a picture with no address', () => {
+  const head = '<title>T</title><meta name="description" content="d"><meta property="og:image" content="/i.jpg">';
+  assert.deepEqual(metaProblems(`${head}<img src="/a.webp" alt=""><img alt="" src="https://media.example/b.webp">`), []);
+  assert.deepEqual(metaProblems(`${head}<img alt="" class="x"><img src="" alt="">`), ['2 <img> with no src']);
 });
