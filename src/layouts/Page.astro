@@ -2,6 +2,7 @@
 // Every page: its metadata, the theme before first paint, and the page itself, drawn with UADS's Paper look.
 import '../styles/global.css';
 import { site } from '@/data/site';
+import { fonts } from '@unknown-arts/uads/site/fonts';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,6 +36,7 @@ const ogImage = ogImageUrl.toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {fonts.map(href => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

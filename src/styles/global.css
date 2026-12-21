@@ -5,6 +5,7 @@
 @source "../../node_modules/@unknown-arts/uads/kit/src";
 @import "@unknown-arts/uads/styles/theme.css";
 @import "@unknown-arts/uads/site/tailwind.css";
+@import "@unknown-arts/uads/site/transitions.css";
 
 html {
   background: var(--background);
