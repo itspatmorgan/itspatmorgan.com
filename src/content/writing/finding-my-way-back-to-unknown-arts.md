@@ -25,8 +25,8 @@ I want to still be doing this a decade from now and the only way to ensure I ach
 
 ## Remembering the guiding story
 
-> ***Et ignotas animum dimittit in artes. (And he sets his mind to unknown arts)**  
-> *Ovid, *Metamorphoses*, VIII, 18
+> ***Et ignotas animum dimittit in artes.* (And he sets his mind to unknown arts)**  
+> Ovid, *Metamorphoses*, VIII, 18
 
 The name Unknown Arts comes from the story of Daedalus in Ovid's Metamorphoses, later echoed in James Joyce's novel " *A Portrait of the Artist as a Young Man*." It signifies turning toward unfamiliar creative endeavors, building a fulfilling creative life marked by continuous evolution and the exploration required to chart new paths.
 

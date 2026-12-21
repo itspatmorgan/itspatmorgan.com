@@ -79,7 +79,7 @@ Think of this as a field guide of sorts, not a rigid manifesto. It’s 50 ideas 
 5. **Cultivate Scenius.** Individual genius emerges from collective creativity. Find or build the scene where your work can flourish.
 6. **Gather knowledge, trust your gut.** Cast a wide net and collect info from diverse sources, then let your subconscious connect the dots and drive you forward.
 7. **Rejection reveals new paths.** When one door closes, look for the others that open. A life path is not binary. It’s a series of branching possibilities.
-8. **What you're** ***meant*** ***to do*** **is often not what you** ***think*** ***you should do*****.** Many people will pitch you on potential paths, but be careful not to fool yourself. Knowing and accepting what you’re meant to do can be deceptively hard.
+8. **What you're *meant to do* is often not what you *think you should do*.** Many people will pitch you on potential paths, but be careful not to fool yourself. Knowing and accepting what you’re meant to do can be deceptively hard.
 9. **Surround yourself with symbols.** Fill your life with meaningful objects that reinforce your identity and trigger positive states of mind. Artifacts that reflect your journey and aspirations, not just aesthetic choices.
 
 ## Impact & Purpose
@@ -92,7 +92,7 @@ Think of this as a field guide of sorts, not a rigid manifesto. It’s 50 ideas 
 6. **[Join the scalable class](https://www.unknownarts.com/i/141507947/the-scalable-class).** The Internet provides opportunities to detach your income from your time and transcend traditional limits on creative impact. The path isn't easy, but it offers unprecedented freedom and rewards at a global scale.
 7. **Have faith and act on it.** All great creators go through extended periods of doubt. It takes patience and faith to believe that the next good idea will arrive. But sooner or later, the next idea always arrives through persistent action.
 8. **You can do all things, but not at once.** Lack of focus kills creative progress. You have time to go deep. You can dedicate years at a time to a single focus and still have plenty of time to explore all your curiosities before you leave this world.
-9. **Set your mind to Unknown Arts.***Et ignotas animum dimmittit in artes* –the namesake of this publication. You flourish by applying your creativity in the pursuit of the unknown. Build your way forward.
+9. **Set your mind to Unknown Arts.** *Et ignotas animum dimmittit in artes* –the namesake of this publication. You flourish by applying your creativity in the pursuit of the unknown. Build your way forward.
 
 ---
 

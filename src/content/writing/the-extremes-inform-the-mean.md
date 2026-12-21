@@ -13,13 +13,13 @@ image: /images/writing/the-extremes-inform-the-mean/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-extremes-inform-the-mean"
 draft: false
 ---
-> *"What we really need to do, to design, is look at the extremes.  
+> "What we really need to do, to design, is look at the extremes.  
 >   
 > The weakest, or the person with arthritis, or the athlete, or the strongest, the fastest person, because if we understand what the extremes are, the middle will take care of itself.  
 >   
 > In other words, **the extremes inform the mean, but not vice versa.**"  
 >   
-> *– [Tim Ferriss (The 4-Hour Chef)](https://www.goodreads.com/work/quotes/18305930-the-4-hour-chef-the-simple-path-to-cooking-like-a-pro-learning-anythin)
+> – [Tim Ferriss (The 4-Hour Chef)](https://www.goodreads.com/work/quotes/18305930-the-4-hour-chef-the-simple-path-to-cooking-like-a-pro-learning-anythin)
 
 [Tim Ferriss](https://tim.blog/) experiments relentlessly.
 

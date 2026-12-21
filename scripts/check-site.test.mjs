@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { checkSite, essayCountProblems, KEPT, localUrls, metaProblems, missingAddresses } from './check-site.mjs';
+import { checkSite, essayCountProblems, KEPT, localUrls, metaProblems, missingAddresses, strayMarkdown } from './check-site.mjs';
 
 const head = (image = 'https://itspatmorgan.com/images/share/home.jpg') =>
   `<title>Page</title><meta name="description" content="About the page"><meta property="og:image" content="${image}">`;
@@ -101,4 +101,10 @@ test('flags a picture with no address', () => {
   const head = '<title>T</title><meta name="description" content="d"><meta property="og:image" content="/i.jpg">';
   assert.deepEqual(metaProblems(`${head}<img src="/a.webp" alt=""><img alt="" src="https://media.example/b.webp">`), []);
   assert.deepEqual(metaProblems(`${head}<img alt="" class="x"><img src="" alt="">`), ['2 <img> with no src']);
+});
+
+test('finds Markdown an essay shows as typed, and lets intended asterisks be', () => {
+  const page = (/** @type {string} */ body) => `<article><astro-slot>${body}</astro-slot></article>`;
+  assert.deepEqual(strayMarkdown(page('<p><strong>Bold</strong> and <em>italic</em>, and why give a f**k, *ahem*.</p><pre><code>**kept**</code></pre>')), []);
+  assert.deepEqual(strayMarkdown(page('<p>**Set your mind</p><blockquote><p>*"What we need</p></blockquote><p>see [this](https://x.y)</p>')), ['**Set your mind', '*"What we need', 'see [this](https://x.y)']);
 });

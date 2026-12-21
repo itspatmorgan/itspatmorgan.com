@@ -62,8 +62,8 @@ Consider leaning into the spaced repetition delivered by this digest to help you
 
 #### Dieter Rams’ 10th Principle of Good Design
 
-> **Good design is as little design as possible  
-> **  
+> **Good design is as little design as possible**
+>
 > Less, but better – because it concentrates on the essential aspects, and the products are not burdened with non-essentials. Back to purity, back to simplicity.
 
 I love the last of [Dieter Rams' ten principles](https://www.vitsoe.com/us/about/good-design) because to me it expresses something universal about craftsmanship: as you become more skilled and more seasoned you improve the economy of your efforts to achieve outstanding results.

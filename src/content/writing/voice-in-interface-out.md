@@ -36,7 +36,7 @@ Context is everything. Walking and brainstorming? Chat away. But at your worksta
 
 But right now, most AI tools force a one-size-fits-all approach, missing what Blade Runner got right decades ago: the best interfaces bend to match our natural ways of working, not force us to bend to them.
 
-This isn't just science fiction—it's a blueprint for better human-AI interaction. By understanding the cognitive strengths of the human brain and designing AI interfaces to harness them, we can unlock new levels of efficiency and creativity. The future of AI isn't just about \*what it can do\*, but how seamlessly it empowers us to do \*what we can do\*.
+This isn't just science fiction—it's a blueprint for better human-AI interaction. By understanding the cognitive strengths of the human brain and designing AI interfaces to harness them, we can unlock new levels of efficiency and creativity. The future of AI isn't just about *what it can do*, but how seamlessly it empowers us to do *what we can do*.
 
 Human and machine, working in harmony through interfaces that respect how we actually think and process information—that's the true promise of AI. And Blade Runner showed us that vision long before the technology caught up.
 

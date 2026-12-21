@@ -123,11 +123,33 @@ export function essayCountProblems(dist, published) {
   return Number(shown) === published ? [] : [`/writing: lists ${shown ?? 'no'} essays, but the collection has ${published}`];
 }
 
+/** Asterisks an essay means to show, as words, not emphasis. */
+export const LITERAL_ASTERISKS = [/f\*\*k/gi, /\*ahem\*/g];
+
+/** Markdown an essay's page shows as typed: asterisks, a link's brackets or a heading's hashes left in its words. */
+export function strayMarkdown(html) {
+  const start = html.indexOf('<astro-slot>');
+  if (start < 0) return [];
+  let words = html.slice(start, html.indexOf('</astro-slot>', start)).replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '\n');
+  for (const literal of LITERAL_ASTERISKS) words = words.replace(literal, '');
+  const marks = [/\*\*/, /(^|[\s(“"'])\*[^\s*]/, /[^\s*]\*($|[\s.,;:!?)”"'])/, /\]\(https?:/, /^\s*#{1,6}\s/];
+  return words.split('\n').filter(line => marks.some(m => m.test(line))).map(line => line.trim().slice(0, 70));
+}
+
+/** Every essay page with Markdown left in its words. */
+export function strayMarkdownProblems(dist) {
+  const dir = join(dist, 'writing');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter(d => d.isDirectory() && existsSync(join(dir, d.name, 'index.html')))
+    .flatMap(d => strayMarkdown(readFileSync(join(dir, d.name, 'index.html'), 'utf8')).map(line => `/writing/${d.name}: Markdown left as typed: ${line}`));
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dist = resolve(process.argv[2] ?? 'dist');
   const checked = checkSite(dist);
   const { skipStudio } = checked;
-  const problems = [...checked.problems, ...missingAddresses(dist), ...essayCountProblems(dist, readEssays().length)];
+  const problems = [...checked.problems, ...missingAddresses(dist), ...essayCountProblems(dist, readEssays().length), ...strayMarkdownProblems(dist)];
   if (skipStudio) console.log(`Skipped links into ${STUDIO_DEMO}; CI adds the demo after the build.`);
   if (problems.length) {
     console.error(problems.join('\n'));
