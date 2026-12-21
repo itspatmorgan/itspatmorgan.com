@@ -13,7 +13,7 @@ image: /images/writing/the-creative-mba-11/feature.jpg
 canonicalUrl: "https://www.unknownarts.com/p/the-creative-mba-11"
 draft: false
 ---
-> I used to think art had to be great to be worthwhile; now, I only think it has to \* *be\** to be worthwhile. - [John Green](https://youtu.be/LjTeyee_A64)
+> I used to think art had to be great to be worthwhile; now, I only think it has to *be* to be worthwhile. - [John Green](https://youtu.be/LjTeyee_A64)
 
 ## Intro
 

@@ -40,7 +40,7 @@ In my free time, I built my first HTML-based website for the business. It was a 
 
 That was my first “there must be a better way!” moment.
 
-*“* What if I make more pages?*”,* I thought*.* And so I made more pages.
+“*What if I make more pages?*”, I thought. And so I made more pages.
 
 About 10 pages later, I hit another "what if..." moment: “What if there's a better way to reuse some of this code I’m writing?” That led me to discover PHP.
 
@@ -120,7 +120,7 @@ Murmur started doing remote design sprints recently and I *really enjoy them*. T
 
 I've been using ChatGPT to help me get unstuck (instead of writing for me) and organize my thoughts into outlines. I've been using MidJourney to come up with images that are in a *style* I’m curious about so I can learn to draw in that style or build a website by riffing on the images it's given me. I think we're closer to a C-3PO / R2D2 reality than we are to a singularity.
 
-**Question #5***  
+***Question #5**  
 How do you balance learning new things while keeping up with your typical day-to-day work responsibilities? Any advice you’d give to aspiring Masters of Many?*
 
 Everything I do starts with a statement of friction followed by a what-if statement.

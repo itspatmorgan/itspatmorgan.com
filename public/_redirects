@@ -1,9 +1,18 @@
-# The Lab became Studio: its index is /studio, and each experiment lives on in Patrick's own Design Studio
-# (studio.itspatmorgan.com). The addresses match studioPages in src/data/studio-feed.ts. A query string carries over, so an
-# article's Pattern Engine settings still open.
-/lab                  /studio 301
-/lab/                 /studio 301
+# Addresses the old site served that the redesign folds into others. 302 where the plan still has the question open, so a
+# later decision isn't cached in browsers; 301 where it's settled. A query string carries over, so an article's Pattern
+# Engine settings still open.
+
+# Community became part of About; the style guide's system lives in Patrick's studio now.
+/community            /about 301
+/style-guide          / 301
+
+# The Studio feed showed work from Patrick's studio; the studio itself is the place now. (Open question.)
+/studio               https://studio.itspatmorgan.com 302
+# The link in his LinkedIn and X bios. Home leads to everything it did. (Open question: a page of its own?)
+
+# The Lab became Studio: each experiment lives on in Patrick's own Design Studio.
 /lab/pattern-engine   https://studio.itspatmorgan.com/prototypes/vjwrvf5t8z1cbwy3/artifacts/tc3b4fm8y98jv6nx 301
 /lab/pixel-wave       https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/pixel-wave-text 301
 /lab/pixel-mark       https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/logo 301
-/lab/*                /studio 301
+/lab                  https://studio.itspatmorgan.com 302
+/lab/*                https://studio.itspatmorgan.com 302

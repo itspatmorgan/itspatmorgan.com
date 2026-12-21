@@ -1,18 +1,18 @@
 /**
- * Draw each writing article's art and share image with the kit's pattern engine.
+ * Draw each writing article's art and share image with UADS's pattern engine.
  *
  * Run from the repo root:
  *   node scripts/generate-writing-art.mjs [--slug article-slug] [--dry-run] [--overwrite-visual] [--overwrite-image]
  *
  * An article without art (or with art from the retired Canvas engine) gets a pattern from its theme's family and a
- * seed, both from its slug (packages/kit/src/pattern-engine/visual.ts). Its share image is that art's still in dark
+ * seed, both from its slug (UADS's kit/src/pattern-engine/visual.ts). Its share image is that art's still in dark
  * mode, drawn by the same WebGL code the page runs, in headless Chromium. A targeted run (--slug) always redraws the
  * image, so tuning an article's art in Pattern Engine and pasting it into its frontmatter takes one command.
  *
  * Needs Playwright's Chromium once: pnpm exec playwright install chromium (or set CHROMIUM_PATH to a Chromium binary).
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
@@ -30,7 +30,8 @@ const IMAGE_ROOT = resolve('public/images/writing');
 
 const W = 1200;
 const H = 630;
-const KIT = resolve('packages/kit/src/pattern-engine');
+// UADS's pattern engine, as installed (its kit package sits inside it).
+const KIT = join(realpathSync(resolve('node_modules/@unknown-arts/uads')), 'kit/src/pattern-engine');
 
 // The kit is TypeScript; bundle the two pieces this script needs. The visual rules run here, the renderer in the page.
 async function bundle(contents, platform) {

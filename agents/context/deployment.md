@@ -58,9 +58,6 @@ preview continues to proxy the live demo for ordinary website development.
   Registry errors must fail the check rather than silently skip the audit.
 - Dependabot proposes weekly npm and GitHub Actions updates. Review and validate
   these changes before merging; dependency updates are not automatically merged.
-- The shadcn component generator is not an installed dependency. Its shared CSS
-  from version 4.0.0 is preserved with its MIT license in
-  `src/styles/ui-utilities.css`; existing components remain in `src/components/ui/`.
 - Do not force incompatible transitive dependency versions solely to clear audit counts.
 
 ## Advisory triage

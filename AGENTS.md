@@ -4,6 +4,11 @@ Patrick Morgan's portfolio and publishing site, itspatmorgan.com: a static Astro
 site on Cloudflare Workers. The repository is public and is part of the work, so
 treat it as production.
 
+The site is designed in Patrick's studio and assembled here: its parts come from
+UADS, installed at a pinned commit, and its pages from the studio's New site
+prototype. Change a design there, then bring it here. Read
+[architecture](agents/context/architecture.md) before changing anything visitors see.
+
 ## Commands
 
 ```bash
@@ -12,12 +17,13 @@ pnpm check        # type check
 pnpm test         # script tests and the agent docs check
 pnpm build        # writes dist/ (never edit dist/ by hand)
 pnpm check:site   # after a build: links, titles, descriptions, share images
-pnpm new case-study <slug> "Title"   # start a draft from the site's patterns
-pnpm sync:studio  # sync the Studio feed: Studio's featured visuals onto the site
 pnpm image <file>  # resize a new image and save it as WebP (share cards stay JPG)
+pnpm generate:writing-art --slug <slug>   # an essay's art and share image
+pnpm studio:pull   # bring the New site prototype's pages into src/site
+pnpm studio:essays # give the studio the site's essays
 ```
 
-Node 24 and pnpm 10 are pinned in `.mise.toml`.
+Node 24 is pinned in `.mise.toml`, and pnpm 12 there and in `package.json` (pnpm 12 installs UADS's inner packages from GitHub).
 
 ## Before you start
 
@@ -31,16 +37,14 @@ Node 24 and pnpm 10 are pinned in `.mise.toml`.
 ## Rules for every task
 
 - No plans, QA notes, screenshots or scratch files in the repository.
-- Use the system before inventing: the showcase and reading page templates,
-  Geist and Geist Mono, the color and motion tokens in `packages/kit/src/tokens.css`,
-  and the shared scene player.
+- Use UADS before inventing, and add to it in the studio, not here. Never copy a
+  UADS part into the site to change it.
 - Light and dark, phones at 390px and reduced motion are all first-class.
 - Sentence case. No all-caps labels or eyebrows.
-- Words live in `src/content/`; components place the visuals.
+- Essays live in `src/content/writing`; a page's words live in its file in `src/site/`, as in the prototype.
 - Show real product, never stand-ins. Never invent metrics, quotes or dates.
 - No "hire me" or availability language.
-- `@/` imports. Astro by default, React for interactive pieces. Add a library
-  only when it clearly removes more work than it adds.
+- `@/` imports. Add a library only when it clearly removes more work than it adds.
 
 ## Done means
 
@@ -60,12 +64,6 @@ and `.agents/skills`.
 
 | When the task is | Use |
 | --- | --- |
-| Shaping or rewriting a case study's story and copy | `shape-case-study` |
-| Building or animating a case study demo | `build-case-study-demo` |
-| A live visual for a Work card | `build-project-card` |
-| A case study visual for a slide, social post or other fixed format | `export-visual` |
-| A diagram, illustration or other graphic | `make-brand-graphic` |
-| A 1200x630 share card | `make-share-card` |
 | Publishing an Unknown Arts article | `publish-article` |
 | Checking a change before Patrick sees it, or reviewing an area for cleanup | `review-change` |
 | Finishing a piece of work | `wrap-up` |

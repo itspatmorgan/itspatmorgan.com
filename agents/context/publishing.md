@@ -27,8 +27,10 @@ pnpm sync-writing -- --title "Article Title" --theme AI --with-art
   `.env.example`). The script reads `10 Writing/03 Published/`, falling back to
   `Newsletters/`. `OBSIDIAN_NEWSLETTERS_DIR` names an exact source folder and
   wins over the vault root. Shell values win over `.env.local`.
-- Untargeted `pnpm sync-writing` re-syncs every article. It's maintenance, not
-  publishing; preview it with `node scripts/sync-writing.mjs --dry-run`.
+- Untargeted `pnpm sync-writing` adds `website: true` articles the site doesn't
+  have yet and keeps the ones it has, since those are edited here after they
+  land (tags, links, what the homepage features). To bring one up to date with
+  the vault on purpose, sync it by `--title` or `--slug` with `--overwrite`.
 - Source notes can start with a blank line before the H1; the article's only
   H1 comes from `WritingLayout`.
 - Articles may have no `image`.
@@ -69,7 +71,7 @@ Article art is drawn by the kit's pattern engine. An article's `visual` names
 its pattern, seed and any settings changed from their designed values; the page
 draws it live, following light and dark, and its caption links to Pattern
 Engine in Studio with the article's art loaded. The pattern families per theme
-are `themeFamilies` in `packages/kit/src/pattern-engine/visual.ts`.
+are `themeFamilies` in UADS's `kit/src/pattern-engine/visual.ts`.
 
 `pnpm generate:writing-art` gives articles without art their theme's default
 and draws each share image, the art's dark still, at

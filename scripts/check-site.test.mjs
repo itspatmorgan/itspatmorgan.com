@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { checkSite, localUrls } from './check-site.mjs';
+import { checkSite, essayCountProblems, KEPT, localUrls, metaProblems, missingAddresses, strayMarkdown } from './check-site.mjs';
 
 const head = (image = 'https://itspatmorgan.com/images/share/home.jpg') =>
   `<title>Page</title><meta name="description" content="About the page"><meta property="og:image" content="${image}">`;
@@ -73,4 +73,38 @@ test('a link a _redirects rule catches resolves', () => {
   });
   writeFileSync(join(dist, '_redirects'), '# moved\n/lab /studio 301\n/lab/pixel-wave https://studio.example.com/w 301\n/old/* /new 301\n');
   assert.deepEqual(checkSite(dist).problems, ['/index.html: broken local link /labs']);
+});
+
+test('every address the site served stays a page or a redirect, essays included', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'check-site-'));
+  const writing = mkdtempSync(join(tmpdir(), 'check-site-writing-'));
+  writeFileSync(join(writing, 'an-essay.md'), '---\ntitle: An essay\n---\n');
+  writeFileSync(join(writing, 'a-draft.md'), '---\ntitle: A draft\ndraft: true\n---\n');
+  assert.ok(missingAddresses(dist, writing).some(p => p.startsWith('/writing/an-essay:')));
+  assert.ok(!missingAddresses(dist, writing).some(p => p.startsWith('/writing/a-draft:')));
+  // A page or a redirect keeps an address.
+  writeFileSync(join(dist, 'index.html'), '');
+  writeFileSync(join(dist, '_redirects'), [...KEPT.filter(p => p !== '/'), '/writing/rss.xml', '/sitemap.xml', '/robots.txt', '/principles', '/writing/an-essay'].map(p => `${p} / 301`).join('\n'));
+  assert.deepEqual(missingAddresses(dist, writing), []);
+});
+
+test('the Writing page must count every published essay', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'check-site-'));
+  mkdirSync(join(dist, 'writing'));
+  writeFileSync(join(dist, 'writing/index.html'), '<button aria-pressed="true">All<!-- --> <span class="n">0</span></button>');
+  assert.deepEqual(essayCountProblems(dist, 3), ['/writing: lists 0 essays, but the collection has 3']);
+  writeFileSync(join(dist, 'writing/index.html'), '<button aria-pressed="true">All<!-- --> <span class="n">3</span></button>');
+  assert.deepEqual(essayCountProblems(dist, 3), []);
+});
+
+test('flags a picture with no address', () => {
+  const head = '<title>T</title><meta name="description" content="d"><meta property="og:image" content="/i.jpg">';
+  assert.deepEqual(metaProblems(`${head}<img src="/a.webp" alt=""><img alt="" src="https://media.example/b.webp">`), []);
+  assert.deepEqual(metaProblems(`${head}<img alt="" class="x"><img src="" alt="">`), ['2 <img> with no src']);
+});
+
+test('finds Markdown an essay shows as typed, and lets intended asterisks be', () => {
+  const page = (/** @type {string} */ body) => `<article><astro-slot>${body}</astro-slot></article>`;
+  assert.deepEqual(strayMarkdown(page('<p><strong>Bold</strong> and <em>italic</em>, and why give a f**k, *ahem*.</p><pre><code>**kept**</code></pre>')), []);
+  assert.deepEqual(strayMarkdown(page('<p>**Set your mind</p><blockquote><p>*"What we need</p></blockquote><p>see [this](https://x.y)</p>')), ['**Set your mind', '*"What we need', 'see [this](https://x.y)']);
 });

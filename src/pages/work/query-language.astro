@@ -1,53 +1,8 @@
 ---
-import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
-import Slide from '@/components/case-study/Slide.astro';
-import { getCaseStudy } from '@/lib/case-study';
-import QueryBuilderDemo from '@itspatmorgan/kit/query-builder/QueryBuilderDemo';
-import QuerySearchBlank from '@itspatmorgan/kit/query-builder/QuerySearchBlank';
-import FigmaFlow from '@itspatmorgan/kit/query-builder/FigmaFlow';
-import QuerySentence from '@itspatmorgan/kit/query-builder/QuerySentence';
-import QueryNaturalLanguage from '@itspatmorgan/kit/query-builder/QueryNaturalLanguage';
-import '@itspatmorgan/kit/case-study/case-study.css';
-import '@itspatmorgan/kit/query-builder/query-builder.css';
-
-const { project, slide } = await getCaseStudy('query-language');
+import Page from '@/layouts/Page.astro';
+import View from '@/site/case-studies/query-language';
 ---
 
-<CaseStudyLayout project={project}>
-  <QueryBuilderDemo slot="hero" client:load />
-
-  <Slide {...slide('problem')}>
-    <QuerySearchBlank client:visible />
-  </Slide>
-
-  <Slide {...slide('insight')}>
-    <QuerySentence client:visible />
-  </Slide>
-
-  <Slide {...slide('explore')}>
-    <FigmaFlow sequence="select" client:visible />
-  </Slide>
-
-  <Slide {...slide('filtering')}>
-    <FigmaFlow sequence="filter" client:visible />
-  </Slide>
-
-  <Slide {...slide('relationships')}>
-    <FigmaFlow sequence="direction" client:visible />
-  </Slide>
-
-  <Slide {...slide('outcome')}>
-    <figure class="qb-days" aria-label="Average days from data integration to a first custom query: 21 before the builder, 1 after">
-      <div class="qb-days-row"><span class="qb-days-label">Before</span><span class="qb-days-track" aria-hidden="true">{Array.from({ length: 21 }, () => <i />)}</span><span class="qb-days-value">21 days</span></div>
-      <div class="qb-days-row qb-days-after"><span class="qb-days-label">After</span><span class="qb-days-track" aria-hidden="true">{Array.from({ length: 21 }, (_, day) => <i class={day ? 'qb-day-saved' : undefined} />)}</span><span class="qb-days-value">1 day</span></div>
-    </figure>
-    <blockquote class="qb-quote">
-      <p>“The real gap between them and J1 is around ease of use… We really like the query builder for that exact reason.”</p>
-      <footer>Genesis, shared by JupiterOne’s CRO</footer>
-    </blockquote>
-  </Slide>
-
-  <Slide {...slide('today')}>
-    <QueryNaturalLanguage client:visible />
-  </Slide>
-</CaseStudyLayout>
+<Page title="Making a complex query language approachable" description="At JupiterOne, I designed a visual query builder that taught J1QL as customers used it." image="/images/share/work-query-language.jpg">
+  <View client:load />
+</Page>

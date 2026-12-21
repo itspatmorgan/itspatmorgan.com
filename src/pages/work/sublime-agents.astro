@@ -1,43 +1,8 @@
 ---
-import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
-import Slide from '@/components/case-study/Slide.astro';
-import { getCaseStudy } from '@/lib/case-study';
-import HeroRule from '@itspatmorgan/kit/sublime/HeroRule';
-import MessageDetail from '@itspatmorgan/kit/sublime/MessageDetail';
-import JobReview from '@itspatmorgan/kit/sublime/JobReview';
-import AutoAccepted from '@itspatmorgan/kit/sublime/AutoAccepted';
-import AutomationConfig from '@itspatmorgan/kit/sublime/AutomationConfig';
-import AdeJobs from '@itspatmorgan/kit/sublime/AdeJobs';
-import '@itspatmorgan/kit/case-study/case-study.css';
-import '@itspatmorgan/kit/sublime/sublime.css';
-
-const { project, slide } = await getCaseStudy('sublime-agents');
+import Page from '@/layouts/Page.astro';
+import View from '@/site/case-studies/sublime-agents';
 ---
 
-<CaseStudyLayout project={project} product="sb">
-  <HeroRule slot="hero" client:load />
-
-  <Slide {...slide('problem')}>
-    <MessageDetail variant="gap" client:visible />
-  </Slide>
-
-  <Slide {...slide('bet')}>
-    <JobReview client:visible />
-  </Slide>
-
-  <Slide {...slide('handoff')}>
-    <MessageDetail variant="handoff" client:visible />
-  </Slide>
-
-  <Slide {...slide('evidence')}>
-    <AutoAccepted client:visible />
-  </Slide>
-
-  <Slide {...slide('limits')}>
-    <AutomationConfig client:visible />
-  </Slide>
-
-  <Slide {...slide('outcome')}>
-    <AdeJobs client:visible />
-  </Slide>
-</CaseStudyLayout>
+<Page title="Giving a security agent the right amount of control" description="I lead design for ADÉ, Sublime’s agent that writes detection rules to address missed threats." image="/images/share/work-sublime-agents.jpg">
+  <View client:load />
+</Page>
