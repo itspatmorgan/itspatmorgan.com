@@ -12,7 +12,8 @@
  * Strips Obsidian-only fields (created, website), slugifies the title,
  * and writes to src/content/writing/<slug>.md.
  *
- * Idempotent — skips files whose content hasn't changed.
+ * Idempotent — skips files whose content hasn't changed, and keeps articles already on the site
+ * (edited there after they land) unless --overwrite names one with --title or --slug.
  * Fails loudly if required fields (title, description, publishedDate) are missing.
  */
 
@@ -74,7 +75,7 @@ const OBSIDIAN_ONLY = new Set(['created', 'website', 'author']);
 const REQUIRED = ['title', 'description', 'publishedDate'];
 const WEBSITE_OWNED = ['theme', 'visual', 'image'];
 
-let synced = 0, skipped = 0, errors = 0;
+let synced = 0, skipped = 0, kept = 0, errors = 0;
 let syncedSlug = null;
 
 function parseArgs(argv) {
@@ -118,6 +119,7 @@ Options:
   --theme <theme>     Assign the website writing theme during targeted sync.
   --with-art          Generate deterministic visual metadata and feature image for the target.
   --overwrite         Allow targeted sync to update an existing website article.
+                      Without it, a sync only adds articles the site doesn't have.
   --archive           Import every other issue (not featured). Existing files
                       are kept unless --overwrite is also given.
   --dry-run           Show what would change without writing files.
@@ -473,9 +475,11 @@ function syncFile(filePath, fileName) {
     return slug;
   }
 
-  if ((TARGET || ARCHIVE) && outputExists && !OVERWRITE) {
-    if (ARCHIVE) {
-      skipped++;
+  // An article on the site is edited there after it lands (tags, links, what the homepage features), so a sync adds new
+  // articles and leaves existing ones as they are; --overwrite (with --title or --slug, or --archive) replaces one on purpose.
+  if (outputExists && !OVERWRITE) {
+    if (!TARGET) {
+      kept++;
       return slug;
     }
     console.error(`  ERROR: ${fileName} — ${slug}.md already exists. Re-run with --overwrite to update it.`);
@@ -589,5 +593,5 @@ if (missingImages.length > 0) {
   console.log(`\n${missingImages.length} story image${missingImages.length === 1 ? '' : 's'} couldn't be fetched and were left out:`);
   for (const line of missingImages) console.log(`  ${line}`);
 }
-console.log(`\nDone. ${synced} synced, ${skipped} unchanged, ${errors} errors.`);
+console.log(`\nDone. ${synced} synced, ${skipped} unchanged, ${kept} kept as edited on the site, ${errors} errors.`);
 if (errors > 0) process.exit(1);
