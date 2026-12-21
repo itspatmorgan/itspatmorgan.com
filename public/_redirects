@@ -9,7 +9,6 @@
 # The Studio feed showed work from Patrick's studio; the studio itself is the place now. (Open question.)
 /studio               https://studio.itspatmorgan.com 302
 # The link in his LinkedIn and X bios. Home leads to everything it did. (Open question: a page of its own?)
-/links                / 302
 
 # The Lab became Studio: each experiment lives on in Patrick's own Design Studio.
 /lab/pattern-engine   https://studio.itspatmorgan.com/prototypes/vjwrvf5t8z1cbwy3/artifacts/tc3b4fm8y98jv6nx 301

@@ -1,16 +1,10 @@
 ---
 import Page from '@/layouts/Page.astro';
+import View from '@/site/not-found';
 ---
 
 <Page title="Page not found" description="This page could not be found." noindex>
-  <main class="mx-auto max-w-[34rem] px-6 py-32 font-serif">
-    <h1 class="text-[2.375rem] leading-[1.06]">Page not found</h1>
-    <p class="mt-5 text-[1.1875rem] leading-[1.6] text-muted-foreground">This page could not be found. You can return home or open Design Studio.</p>
-    <nav aria-label="Recovery links" class="mt-8 flex gap-6 font-sans text-[15px]">
-      <a href="/" class="underline underline-offset-4">Home</a>
-      <a href="/design-studio-demo/" class="underline underline-offset-4">Design Studio demo</a>
-    </nav>
-  </main>
+  <View client:load />
   <script is:inline>
       (() => {
         const demo = '/design-studio-demo/';

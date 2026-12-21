@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { checkSite, KEPT, localUrls, missingAddresses } from './check-site.mjs';
+import { checkSite, essayCountProblems, KEPT, localUrls, missingAddresses } from './check-site.mjs';
 
 const head = (image = 'https://itspatmorgan.com/images/share/home.jpg') =>
   `<title>Page</title><meta name="description" content="About the page"><meta property="og:image" content="${image}">`;
@@ -86,4 +86,13 @@ test('every address the site served stays a page or a redirect, essays included'
   writeFileSync(join(dist, 'index.html'), '');
   writeFileSync(join(dist, '_redirects'), [...KEPT.filter(p => p !== '/'), '/writing/rss.xml', '/sitemap.xml', '/robots.txt', '/principles', '/writing/an-essay'].map(p => `${p} / 301`).join('\n'));
   assert.deepEqual(missingAddresses(dist, writing), []);
+});
+
+test('the Writing page must count every published essay', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'check-site-'));
+  mkdirSync(join(dist, 'writing'));
+  writeFileSync(join(dist, 'writing/index.html'), '<button aria-pressed="true">All<!-- --> <span class="n">0</span></button>');
+  assert.deepEqual(essayCountProblems(dist, 3), ['/writing: lists 0 essays, but the collection has 3']);
+  writeFileSync(join(dist, 'writing/index.html'), '<button aria-pressed="true">All<!-- --> <span class="n">3</span></button>');
+  assert.deepEqual(essayCountProblems(dist, 3), []);
 });

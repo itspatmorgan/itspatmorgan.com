@@ -21,8 +21,13 @@ only when that pin moves. `src/site/` holds the prototype's pages as the site
 runs them; `src/pages/` gives each an address.
 
 To change how something looks or works, change it in the studio: UADS for a
-part, the prototype for a page. Then bring it here: move the pin to the
-studio's commit, and copy a changed page from the prototype into `src/site/`.
+part, the prototype for a page, the New site project in Visuals for a picture
+(share cards, figures). Then bring it here: move the pin to the studio's
+commit, and run `pnpm studio:pull`, which copies the prototype's pages into
+`src/site/` as the site runs them (UADS as installed, pictures as addresses,
+the site's own `Link`). It leaves the site's own files alone: how it links,
+its shell, an essay's page and where its essays come from
+(`scripts/studio.mjs` lists them).
 Words on pages live in those page files; essays live in `src/content/writing`.
 
 ## Stack
@@ -46,7 +51,8 @@ Words on pages live in those page files; essays live in `src/content/writing`.
 | Parts, drawings, demos | UADS, installed in `node_modules/@unknown-arts/uads` |
 | Pictures and films from the studio | Its public media shelf (`scripts/hosted-media.mjs`) |
 | Essays | `src/content/writing/`, synced from Obsidian (see `publishing.md`) |
-| The essay list the Writing page draws | UADS's `components/essay-timeline/essays.ts`; `scripts/essays.test.mjs` keeps it in step with the essays here |
+| The essay list every page draws (Writing, the timeline, an essay's neighbors) | The essays collection, read by `scripts/essays.mjs` into `virtual:essays` and handed to UADS's `EssaysProvider` in `src/site/_components/site.tsx`. The site publishes it at `/writing/essays.json`, which the studio's pages read; `pnpm studio:essays` refreshes the studio's copy. `check:site` fails if Writing counts fewer than the collection has |
+| Share cards | The New site project in the studio's Visuals (`share-cards/<page>`), exported as JPEG into `public/images/share/` |
 | Redirects | `public/_redirects` |
 | Feed and sitemap | `src/pages/writing/rss.xml.ts`, `src/pages/sitemap.xml.ts`, `public/robots.txt` |
 
@@ -70,5 +76,7 @@ the studio with `pnpm media release <path>`.
 | `/writing`, `/writing/<slug>` | Every Unknown Arts essay, at the addresses they've always had |
 | `/principles` | 50 principles for makers |
 | `/about`, `/colophon` | About, and how the site is made |
+| `/links` | Where the bios point: what to see first, in one column |
+| `/writing/essays.json` | Every published essay, for the studio |
 | `/writing/rss.xml`, `/sitemap.xml`, `/robots.txt` | For readers and search engines |
 | `/design-studio-demo/` | A build of Design Studio, added by CI; its deep links load through `404.astro` |

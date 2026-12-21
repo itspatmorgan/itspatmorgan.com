@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from './_components/link';
 import { Button, button } from '@unknown-arts/uads/components/button';
-import { EssayTimeline, everyEssay, monthOf } from '@unknown-arts/uads/components/essay-timeline';
+import { EssayTimeline, monthOf, useEssays } from '@unknown-arts/uads/components/essay-timeline';
 import { FeatherFall } from '@unknown-arts/uads/components/feather-fall';
 import { Detail, Details } from '@unknown-arts/uads/components/figure';
 import { FirstFeather } from '@unknown-arts/uads/components/first-feather';
@@ -164,11 +164,11 @@ function Fifty() {
   );
 }
 
-// The ones to begin with.
-const picks = beginWith.map(slug => everyEssay.findIndex(e => e.slug === slug)).filter(i => i >= 0);
-
 /** Every essay on a timeline, and under it the ones to begin with. */
 function Essays() {
+  const everyEssay = useEssays();
+  // The ones to begin with.
+  const picks = beginWith.map(slug => everyEssay.findIndex(e => e.slug === slug)).filter(i => i >= 0);
   return (
     <div>
       <figure>
@@ -191,6 +191,7 @@ function Essays() {
 }
 
 function Writing() {
+  const everyEssay = useEssays();
   return (
     // Each of these ends in a list, so they stand as far apart as the projects do.
     <div className="[--item:var(--apart)]">

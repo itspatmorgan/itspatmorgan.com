@@ -13,6 +13,7 @@
  * (such as the old /lab pages, now in Studio) counts as resolving.
  */
 
+import { readEssays } from './essays.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, resolve } from 'path';
 
@@ -111,11 +112,19 @@ export function missingAddresses(dist, writing = 'src/content/writing') {
   return [...KEPT, ...ADDED, ...essays].filter(path => !resolves(dist, path) && !redirected(sources, path)).map(path => `${path}: an address the site serves is gone`);
 }
 
+/** Whether the Writing page, as built, counts every published essay: it's drawn from the collection, so none should be missing. */
+export function essayCountProblems(dist, published) {
+  const file = join(dist, 'writing/index.html');
+  if (!existsSync(file)) return ['/writing: not built'];
+  const shown = readFileSync(file, 'utf8').match(/>All(?:<!-- -->)?\s*<span[^>]*>(\d+)</)?.[1];
+  return Number(shown) === published ? [] : [`/writing: lists ${shown ?? 'no'} essays, but the collection has ${published}`];
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dist = resolve(process.argv[2] ?? 'dist');
   const checked = checkSite(dist);
   const { skipStudio } = checked;
-  const problems = [...checked.problems, ...missingAddresses(dist)];
+  const problems = [...checked.problems, ...missingAddresses(dist), ...essayCountProblems(dist, readEssays().length)];
   if (skipStudio) console.log(`Skipped links into ${STUDIO_DEMO}; CI adds the demo after the build.`);
   if (problems.length) {
     console.error(problems.join('\n'));

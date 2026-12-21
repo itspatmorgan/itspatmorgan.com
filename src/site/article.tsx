@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { Article } from '@unknown-arts/uads/components/article';
-import { EssayArt, everyEssay, monthOf } from '@unknown-arts/uads/components/essay-timeline';
+import { EssayArt, monthOf, useEssays } from '@unknown-arts/uads/components/essay-timeline';
 import { Opens } from '@unknown-arts/uads/components/opens';
 import { visualSearch } from '@unknown-arts/uads/components/pattern-engine';
 import { useDark } from '@unknown-arts/uads/components/theme-hooks';
@@ -12,6 +12,7 @@ import { Site } from './_components/site';
 // An essay's page: its words, drawn as the prototype's article view draws them, ending with the essays on either side of it.
 
 function Beside({ at }: { at: number }) {
+  const everyEssay = useEssays();
   const root = useRef<HTMLElement>(null);
   const dark = useDark(root);
   return (
@@ -33,11 +34,13 @@ function Beside({ at }: { at: number }) {
   );
 }
 
-export default function EssayPage({ slug, published, children }: { slug: string; /** Where it was first published. */ published: { name: string; url: string }; children?: ReactNode }) {
+type Props = { slug: string; /** Where it was first published. */ published: { name: string; url: string }; children?: ReactNode };
+
+function Essay({ slug, published, children }: Props) {
+  const everyEssay = useEssays();
   const at = everyEssay.findIndex(e => e.slug === slug);
   const essay = everyEssay[at];
   return (
-    <Site in="writing">
       <Article
         essay={essay}
         opens={visual => <Opens name="Pattern Engine" label="Open in Pattern Engine" {...PATTERNS(visualSearch(visual, { article: essay.slug }))} />}
@@ -46,6 +49,13 @@ export default function EssayPage({ slug, published, children }: { slug: string;
       >
         {children}
       </Article>
+  );
+}
+
+export default function EssayPage(props: Props) {
+  return (
+    <Site in="writing">
+      <Essay {...props} />
     </Site>
   );
 }

@@ -16,7 +16,9 @@
     "image": "node scripts/image.mjs",
     "test": "node --test 'scripts/*.test.mjs'",
     "sync-writing": "node scripts/sync-writing.mjs",
-    "generate:writing-art": "node scripts/generate-writing-art.mjs"
+    "generate:writing-art": "node scripts/generate-writing-art.mjs",
+    "studio:pull": "node scripts/studio.mjs pull",
+    "studio:essays": "node scripts/studio.mjs essays"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",
@@ -25,7 +27,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@unknown-arts/uads": "github:itspatmorgan/pm-studio#6bff389871b4947626e00c564121a41e3b37bd6c&path:/src/systems/uads",
+    "@unknown-arts/uads": "github:itspatmorgan/pm-studio#84bcd5cb1cda989d8bdc5da8f8e71cf7b3379baf&path:/src/systems/uads",
     "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

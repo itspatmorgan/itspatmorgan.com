@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
+import { essays } from './scripts/essays.mjs';
 import hostedMedia from './scripts/hosted-media.mjs';
 
 /** Wraps <p><img title="Caption"></p> in <figure><img><figcaption>Caption</figcaption></figure> */
@@ -62,7 +63,7 @@ export default defineConfig({
     // Studio's preview bridge intentionally rejects cross-origin hosts.
     server: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
     preview: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
-    plugins: [hostedMedia(), tailwindcss()],
+    plugins: [hostedMedia(), essays(), tailwindcss()],
     // One React, whichever package asks for it.
     resolve: { dedupe: ['react', 'react-dom'] },
     // UADS and its two packages are TypeScript and CSS modules as written, so Vite compiles them with the site.

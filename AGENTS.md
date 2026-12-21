@@ -19,6 +19,8 @@ pnpm build        # writes dist/ (never edit dist/ by hand)
 pnpm check:site   # after a build: links, titles, descriptions, share images
 pnpm image <file>  # resize a new image and save it as WebP (share cards stay JPG)
 pnpm generate:writing-art --slug <slug>   # an essay's art and share image
+pnpm studio:pull   # bring the New site prototype's pages into src/site
+pnpm studio:essays # give the studio the site's essays
 ```
 
 Node 24 is pinned in `.mise.toml`, and pnpm 12 there and in `package.json` (pnpm 12 installs UADS's inner packages from GitHub).
