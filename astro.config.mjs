@@ -22,6 +22,8 @@ export default defineConfig({
   },
   integrations: [react(), mdx()],
   markdown: {
+    // Essays' code blocks are prompts and a few lines of plain text: UADS sets them, in its own colors, light or dark.
+    syntaxHighlight: false,
     // Keep the existing caption transform on the supported unified pipeline.
     processor: unified({ rehypePlugins: [rehypeFigure] }),
   },

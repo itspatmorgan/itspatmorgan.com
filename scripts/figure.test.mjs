@@ -22,3 +22,13 @@ test('leaves italics that are not under a picture, and a picture with none', asy
   assert.equal(await render('A para.\n\n*Just italics.*'), '<p>A para.</p>\n<p><em>Just italics.</em></p>');
   assert.equal(await render('<img src="a.webp" alt="">\n\nPlain.'), '<img src="a.webp" alt="">\n<p>Plain.</p>');
 });
+
+test('takes a lone picture out of its paragraph', async () => {
+  assert.equal(await render('![b](b.webp)\n\nNext.'), '<img src="b.webp" alt="b">\n<p>Next.</p>');
+});
+
+test('marks a long quote, or one with a list, as a passage, and leaves a short one', async () => {
+  assert.equal(await render('> A short line.\n>\n> Someone'), '<blockquote>\n<p>A short line.</p>\n<p>Someone</p>\n</blockquote>');
+  assert.match(await render(`> ${'word '.repeat(80)}`), /^<blockquote data-passage="">/);
+  assert.match(await render('> Steps:\n>\n> - one\n> - two'), /^<blockquote data-passage="">/);
+});
