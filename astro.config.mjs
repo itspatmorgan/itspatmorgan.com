@@ -7,40 +7,7 @@ import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import { essays } from './scripts/essays.mjs';
 import hostedMedia from './scripts/hosted-media.mjs';
-
-/** Wraps <p><img title="Caption"></p> in <figure><img><figcaption>Caption</figcaption></figure> */
-function rehypeFigure() {
-  return (/** @type {any} */ tree) => {
-    /** @param {any} node */
-    function walk(node) {
-      if (!node.children) return;
-      for (let i = 0; i < node.children.length; i++) {
-        const child = node.children[i];
-        if (child.tagName === 'p') {
-          const real = child.children.filter((/** @type {any} */ n) => n.type !== 'text' || n.value.trim() !== '');
-          if (real.length === 1 && real[0].tagName === 'img') {
-            const img = real[0];
-            const title = img.properties?.title;
-            if (title) {
-              delete img.properties.title;
-              node.children[i] = {
-                type: 'element',
-                tagName: 'figure',
-                properties: {},
-                children: [
-                  img,
-                  { type: 'element', tagName: 'figcaption', properties: {}, children: [{ type: 'text', value: title }] },
-                ],
-              };
-            }
-          }
-        }
-        walk(child);
-      }
-    }
-    walk(tree);
-  };
-}
+import { rehypeFigure } from './scripts/figure.mjs';
 
 // https://astro.build/config
 export default defineConfig({
