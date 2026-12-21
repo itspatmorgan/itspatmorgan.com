@@ -1,0 +1,82 @@
+---
+// Every page: its metadata, the theme before first paint, and the page itself, drawn with UADS's Paper look.
+import '../styles/global.css';
+import { site } from '@/data/site';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The share image, 1200 × 630. Pages without their own use the home page's. */
+  image?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image, canonicalUrl, noindex = false, type = 'website' } = Astro.props;
+const pageTitle = title ?? site.title;
+const pageDescription = description ?? site.description;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, site.url).toString();
+const ogImageUrl = new URL(image ?? '/images/share/home.jpg', site.url);
+// X, LinkedIn and Slack cache a share image by its address, so a redrawn card carries a version from its contents.
+const ogImageFile = join(process.cwd(), 'public', decodeURI(ogImageUrl.pathname));
+if (ogImageUrl.origin === new URL(site.url).origin && existsSync(ogImageFile))
+  ogImageUrl.searchParams.set('v', createHash('sha256').update(readFileSync(ogImageFile)).digest('hex').slice(0, 8));
+const ogImage = ogImageUrl.toString();
+---
+
+<!doctype html>
+<html lang="en" class="paper-theme" data-color-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="Patrick Morgan — Writing" href="/writing/rss.xml" />
+    <title>{pageTitle}</title>
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.xHandle} />
+    <meta name="twitter:creator" content={site.xHandle} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      (() => {
+        // Light or dark before the first paint: a saved choice, else the system's, followed live until a choice is made. The
+        // shell's switch changes data-color-mode; that change is saved here.
+        const root = document.documentElement;
+        const read = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const apply = dark => { root.dataset.colorMode = dark ? 'dark' : 'light'; root.style.colorScheme = dark ? 'dark' : 'light'; };
+        const saved = read();
+        apply(saved ? saved === 'dark' : system.matches);
+        let applying = false;
+        system.addEventListener('change', e => { if (!read()) { applying = true; apply(e.matches); } });
+        new MutationObserver(() => {
+          if (applying) { applying = false; return; }
+          try { localStorage.setItem('theme', root.dataset.colorMode); } catch {}
+        }).observe(root, { attributes: true, attributeFilter: ['data-color-mode'] });
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

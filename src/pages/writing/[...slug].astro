@@ -1,29 +1,24 @@
 ---
-import { getCollection, render } from "astro:content";
-import WritingLayout from "@/layouts/WritingLayout.astro";
+import { getCollection, render } from 'astro:content';
+import Page from '@/layouts/Page.astro';
+import EssayPage from '@/site/article';
 
 export async function getStaticPaths() {
-  const posts = await getCollection("writing", ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, publishedDate, theme, visual, image, canonicalUrl, crossPost } = post.data;
+const { title, description, image, canonicalUrl, crossPost } = post.data;
+// Unknown Arts on Substack stays each essay's canonical home; an interview first ran in someone else's newsletter.
+const published = crossPost
+  ? { name: crossPost.publication, url: crossPost.url }
+  : { name: 'Unknown Arts', url: canonicalUrl ?? 'https://www.unknownarts.com' };
 ---
 
-<WritingLayout
-  title={title}
-  description={description}
-  publishedDate={publishedDate}
-  theme={theme}
-  visual={visual}
-  image={image}
-  canonicalUrl={canonicalUrl}
-  crossPost={crossPost}
->
-  <Content />
-</WritingLayout>
+<Page title={title} description={description} image={image} canonicalUrl={canonicalUrl} type="article">
+  <EssayPage client:load slug={post.id} published={published}>
+    <Content />
+  </EssayPage>
+</Page>

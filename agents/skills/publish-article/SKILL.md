@@ -40,9 +40,13 @@ can't reach it: run this on his machine, or ask him to.
    pnpm check && pnpm build && pnpm check:site
    ```
 
-6. Open a pull request. Mention that the Writing share card
-   (`public/images/share/writing.jpg`) lists recent titles and may want a
-   refresh with the make-share-card skill.
+6. Add the essay to UADS's list in the studio
+   (`components/essay-timeline/essays.ts` in pm-studio): its date, address,
+   title, description, the pattern and seed from its `visual`, its theme and
+   whether it's featured. The Writing page and each essay's neighbors are
+   drawn from that list, and `scripts/essays.test.mjs` fails until it matches.
+   Move the site's UADS pin to that commit.
+7. Open a pull request.
 
 ## Guardrails
 

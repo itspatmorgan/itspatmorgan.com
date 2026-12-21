@@ -17,6 +17,16 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, resolve } from 'path';
 
 const SITE = 'https://itspatmorgan.com';
+
+/** Every address the site served before the redesign (v1, commit c29a77f), besides its essays. Each must still be a page or a
+ * redirect, since links to them are out in the world. The essays' addresses come from src/content/writing. */
+export const KEPT = [
+  '/', '/about', '/colophon', '/community', '/design-studio', '/design-studio/agent.txt', '/links', '/studio', '/style-guide',
+  '/work', '/work/sublime-agents', '/work/query-language', '/work/design-studio', '/work/expansion', '/writing',
+  '/lab', '/lab/pattern-engine', '/lab/pixel-wave', '/lab/pixel-mark',
+];
+/** What the redesign adds, for readers and search engines. */
+export const ADDED = ['/writing/rss.xml', '/sitemap.xml', '/robots.txt', '/principles'];
 const STUDIO_DEMO = '/design-studio-demo/';
 
 export function pagesIn(dir) {
@@ -92,14 +102,25 @@ export function checkSite(dist) {
   return { problems, skipStudio };
 }
 
+/** The addresses the site served (KEPT, each essay in `writing`) and adds (ADDED) that this build no longer has. */
+export function missingAddresses(dist, writing = 'src/content/writing') {
+  const sources = redirectSources(dist);
+  const essays = existsSync(writing)
+    ? readdirSync(writing).filter(f => /\.mdx?$/.test(f) && !/^draft:\s*true/m.test(readFileSync(join(writing, f), 'utf8'))).map(f => `/writing/${f.replace(/\.mdx?$/, '')}`)
+    : [];
+  return [...KEPT, ...ADDED, ...essays].filter(path => !resolves(dist, path) && !redirected(sources, path)).map(path => `${path}: an address the site serves is gone`);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dist = resolve(process.argv[2] ?? 'dist');
-  const { problems, skipStudio } = checkSite(dist);
+  const checked = checkSite(dist);
+  const { skipStudio } = checked;
+  const problems = [...checked.problems, ...missingAddresses(dist)];
   if (skipStudio) console.log(`Skipped links into ${STUDIO_DEMO}; CI adds the demo after the build.`);
   if (problems.length) {
     console.error(problems.join('\n'));
     console.error(`\n${problems.length} problem(s) in ${dist}`);
     process.exit(1);
   }
-  console.log(`Checked ${pagesIn(dist).length} pages in ${relative(process.cwd(), dist) || '.'}: no broken links or missing metadata.`);
+  console.log(`Checked ${pagesIn(dist).length} pages in ${relative(process.cwd(), dist) || '.'}: no broken links or missing metadata, and every address it served is kept.`);
 }

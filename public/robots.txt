@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /design-studio-demo/
+
+Sitemap: https://itspatmorgan.com/sitemap.xml

@@ -69,7 +69,7 @@ Article art is drawn by the kit's pattern engine. An article's `visual` names
 its pattern, seed and any settings changed from their designed values; the page
 draws it live, following light and dark, and its caption links to Pattern
 Engine in Studio with the article's art loaded. The pattern families per theme
-are `themeFamilies` in `packages/kit/src/pattern-engine/visual.ts`.
+are `themeFamilies` in UADS's `kit/src/pattern-engine/visual.ts`.
 
 `pnpm generate:writing-art` gives articles without art their theme's default
 and draws each share image, the art's dark still, at

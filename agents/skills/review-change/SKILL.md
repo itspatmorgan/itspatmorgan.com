@@ -38,12 +38,9 @@ loop").
    blank first frames, snaps, and phone zooms that are fast or back to back. Add `--square` for product pages whose phone visuals share
    a square frame, and `--scenes 2,4` to limit the motion pass. Production is
    the default "before"; a new page has none.
-4. **Look at the motion.** Open the sheets and read them against
-   `agents/context/motion.md`: poster frames complete, one change per step, the
-   loop seam, the payoff hold and phone framing. For a camera move or
-   transition that needs a closer look, run
-   `node scripts/frame-check.mjs --url <page> --slides <ids>` for contact sheets
-   every 250ms. The script flags candidates; you decide which are real.
+4. **Look at the motion.** Open the sheets: poster frames complete, one change
+   per step, the loop seam, the payoff hold and phone framing. Motion is UADS's,
+   so a fix belongs in the studio.
 5. **Read it.** Every headline, line and caption against the copy rules: one
    point, plain and specific, sentence case, one line where the rules say one
    line, no text overflowing its box.
@@ -81,7 +78,7 @@ for wrap-up.
 ## Mode 2: an area
 
 When asked for a maintenance or refactor pass, review one focused slice rather
-than the whole repository: routes, content and schemas, scripts, the Studio feed, shared
+than the whole repository: routes, content and schemas, scripts, shared
 components, agent docs, or CI. Look for dead code, duplication, rules that only
 live in docs but could be checks, and anything that makes the next change
 harder. Report ranked findings with the scope and verification for each, and

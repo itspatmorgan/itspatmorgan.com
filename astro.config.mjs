@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
+import hostedMedia from './scripts/hosted-media.mjs';
 
 /** Wraps <p><img title="Caption"></p> in <figure><img><figcaption>Caption</figcaption></figure> */
 function rehypeFigure() {
@@ -40,19 +41,6 @@ function rehypeFigure() {
   };
 }
 
-/** The visual library (src/visuals): case study scenes drawn for slides and social posts, at /visuals. It is a working tool, so it
- *  exists only under `astro dev` and never reaches the built site. */
-function visualLibrary() {
-  return {
-    name: 'visual-library',
-    hooks: {
-      'astro:config:setup': (/** @type {any} */ { command, injectRoute }) => {
-        if (command === 'dev') injectRoute({ pattern: '/visuals', entrypoint: './src/visuals/VisualsPage.astro' });
-      },
-    },
-  };
-}
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://itspatmorgan.com',
@@ -64,7 +52,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  integrations: [react(), mdx(), visualLibrary()],
+  integrations: [react(), mdx()],
   markdown: {
     // Keep the existing caption transform on the supported unified pipeline.
     processor: unified({ rehypePlugins: [rehypeFigure] }),
@@ -74,10 +62,15 @@ export default defineConfig({
     // Studio's preview bridge intentionally rejects cross-origin hosts.
     server: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
     preview: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
-    plugins: [tailwindcss()],
+    plugins: [hostedMedia(), tailwindcss()],
+    // One React, whichever package asks for it.
+    resolve: { dedupe: ['react', 'react-dom'] },
+    // UADS and its two packages are TypeScript and CSS modules as written, so Vite compiles them with the site.
+    ssr: { noExternal: ['@unknown-arts/uads', '@unknown-arts/kit', '@itspatmorgan/personal'] },
     optimizeDeps: {
-      // Pre-bundle the client-only tool's imports before its first visit.
-      include: ['html-to-image', '@hugeicons/react', '@hugeicons/core-free-icons'],
+      exclude: ['@unknown-arts/uads', '@unknown-arts/kit', '@itspatmorgan/personal'],
+      // What they use from npm is bundled ahead as usual (some of it is CommonJS).
+      include: ['@base-ui/react/dialog', '@base-ui/react/popover', '@base-ui/react/tooltip', '@hugeicons/react', '@hugeicons/core-free-icons', 'motion/react', 'cn'].map(p => `@unknown-arts/uads > ${p}`),
     },
   },
 });

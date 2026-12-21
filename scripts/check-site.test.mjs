@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { checkSite, localUrls } from './check-site.mjs';
+import { checkSite, KEPT, localUrls, missingAddresses } from './check-site.mjs';
 
 const head = (image = 'https://itspatmorgan.com/images/share/home.jpg') =>
   `<title>Page</title><meta name="description" content="About the page"><meta property="og:image" content="${image}">`;
@@ -73,4 +73,17 @@ test('a link a _redirects rule catches resolves', () => {
   });
   writeFileSync(join(dist, '_redirects'), '# moved\n/lab /studio 301\n/lab/pixel-wave https://studio.example.com/w 301\n/old/* /new 301\n');
   assert.deepEqual(checkSite(dist).problems, ['/index.html: broken local link /labs']);
+});
+
+test('every address the site served stays a page or a redirect, essays included', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'check-site-'));
+  const writing = mkdtempSync(join(tmpdir(), 'check-site-writing-'));
+  writeFileSync(join(writing, 'an-essay.md'), '---\ntitle: An essay\n---\n');
+  writeFileSync(join(writing, 'a-draft.md'), '---\ntitle: A draft\ndraft: true\n---\n');
+  assert.ok(missingAddresses(dist, writing).some(p => p.startsWith('/writing/an-essay:')));
+  assert.ok(!missingAddresses(dist, writing).some(p => p.startsWith('/writing/a-draft:')));
+  // A page or a redirect keeps an address.
+  writeFileSync(join(dist, 'index.html'), '');
+  writeFileSync(join(dist, '_redirects'), [...KEPT.filter(p => p !== '/'), '/writing/rss.xml', '/sitemap.xml', '/robots.txt', '/principles', '/writing/an-essay'].map(p => `${p} / 301`).join('\n'));
+  assert.deepEqual(missingAddresses(dist, writing), []);
 });
