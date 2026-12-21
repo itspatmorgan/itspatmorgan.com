@@ -1,10 +1,10 @@
 # itspatmorgan.com
 
-Source for [itspatmorgan.com](https://itspatmorgan.com), Patrick Morgan's portfolio. Built with [Astro](https://astro.build), Tailwind CSS and shadcn/ui.
+Source for [itspatmorgan.com](https://itspatmorgan.com), Patrick Morgan's portfolio. Built with [Astro](https://astro.build) from UADS, the design system in [Patrick's studio](https://github.com/itspatmorgan/pm-studio).
 
 ## Development
 
-Requires Node 24 and pnpm 10 (versions pinned in `.mise.toml`).
+Requires Node 24 and pnpm 12 (versions pinned in `.mise.toml`).
 
 ```bash
 pnpm install

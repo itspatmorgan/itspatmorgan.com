@@ -21,7 +21,7 @@ pnpm image <file>  # resize a new image and save it as WebP (share cards stay JP
 pnpm generate:writing-art --slug <slug>   # an essay's art and share image
 ```
 
-Node 24 is pinned in `.mise.toml`; pnpm 12 in `package.json` (pnpm 12 installs UADS's inner packages from GitHub).
+Node 24 is pinned in `.mise.toml`, and pnpm 12 there and in `package.json` (pnpm 12 installs UADS's inner packages from GitHub).
 
 ## Before you start
 
