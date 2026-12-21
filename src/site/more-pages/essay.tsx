@@ -5,9 +5,9 @@ import { Opens } from '@unknown-arts/uads/components/opens';
 import { visualSearch } from '@unknown-arts/uads/components/pattern-engine';
 import { useDark } from '@unknown-arts/uads/components/theme-hooks';
 import { link, listed, Out, rowLink, small } from '@unknown-arts/uads/components/type';
-import { PATTERNS } from './_data/site';
-import { EssayLink } from './_components/essay-link';
-import { Site } from './_components/site';
+import { PATTERNS } from '../_data/site';
+import { EssayLink } from '../_components/essay-link';
+import { Site } from '../_components/site';
 
 // An essay's page: its words, drawn as the prototype's article view draws them, ending with the essays on either side of it.
 

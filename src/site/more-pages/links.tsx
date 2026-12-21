@@ -1,5 +1,5 @@
 import { Fragment, useRef, type ReactNode } from 'react';
-import { Link } from './_components/link';
+import { Link } from '../_components/link';
 import { EssayArt, useEssays } from '@unknown-arts/uads/components/essay-timeline';
 import { Mark } from '@unknown-arts/uads/components/mark';
 import { PrintedPortrait } from '@unknown-arts/uads/components/portrait';
@@ -8,13 +8,13 @@ import { useDark } from '@unknown-arts/uads/components/theme-hooks';
 import { body, heading, listed, name, nameLink, Out, serif } from '@unknown-arts/uads/components/type';
 import { Product, WorkCard } from '@unknown-arts/uads/components/work-card';
 import { GithubIcon, HugeiconsIcon } from '@unknown-arts/uads/libraries/icons';
-import { caseStudies } from './_data/case-studies';
-import { features, REPOSITORY } from './_data/site';
-import { EssayLink } from './_components/essay-link';
-import { Site } from './_components/site';
-import studioMark from './assets/design-studio.svg?url';
-import launch from './assets/launch-post.jpg?url';
-import banner from './assets/unknown-arts.webp?url';
+import { caseStudies } from '../_data/case-studies';
+import { features, REPOSITORY } from '../_data/site';
+import { EssayLink } from '../_components/essay-link';
+import { Site } from '../_components/site';
+import studioMark from '../assets/design-studio.svg?url';
+import launch from '../assets/launch-post.jpg?url';
+import banner from '../assets/unknown-arts.webp?url';
 
 // Where the LinkedIn and X bios point: the page a new visitor lands on. One narrow column, read on a phone, of what he'd have them see
 // first, Design Studio leading. Each part is a few ruled rows, a picture of where each goes beside its name, as the Work page lists talks.

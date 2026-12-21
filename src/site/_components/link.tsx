@@ -5,7 +5,8 @@ import type { ComponentProps } from 'react';
 export function href(to: string) {
   if (/^(https?:|mailto:|#|\/)/.test(to)) return to;
   if (to === 'home') return '/';
-  return `/${to.replace(/^case-studies\//, 'work/')}`;
+  // The pages outside the navigation are grouped in the prototype, and each is at the site's top level.
+  return `/${to.replace(/^case-studies\//, 'work/').replace(/^more-pages\//, '')}`;
 }
 
 export function Link({ to, ...props }: { to: string } & Omit<ComponentProps<'a'>, 'href'>) {

@@ -1,11 +1,11 @@
-import { Link } from './_components/link';
+import { Link } from '../_components/link';
 import { Caption } from '@unknown-arts/uads/components/figure';
 import { PassageDrawing, passages } from '@unknown-arts/uads/components/ovid';
 import { PageTitle } from '@unknown-arts/uads/components/page-title';
 import { COLUMNS, wide } from '@unknown-arts/uads/components/section';
 import { caption, listed, rowLink } from '@unknown-arts/uads/components/type';
 import { ArrowRight01Icon, HugeiconsIcon } from '@unknown-arts/uads/libraries/icons';
-import { Site } from './_components/site';
+import { Site } from '../_components/site';
 
 // The page for an address that leads nowhere. Beside the ways back is a part of Daedalus's story, as the pages about him end on one: the
 // labyrinth he built, with so many winding ways that he could hardly find the door again himself. It's framed on the paper a project's card

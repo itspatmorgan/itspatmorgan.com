@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Page from '@/layouts/Page.astro';
-import EssayPage from '@/site/article';
+import EssayPage from '@/site/more-pages/essay';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing', ({ data }) => !data.draft);
