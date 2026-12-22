@@ -27,7 +27,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@unknown-arts/uads": "github:itspatmorgan/pm-studio#8b4806e16a85590ea68b4658da391df2a58d79ec&path:/src/systems/uads",
+    "@unknown-arts/uads": "github:itspatmorgan/pm-studio#b225aba48ebb6755714f6f053c83509c62a6f77f&path:/src/systems/uads",
     "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
