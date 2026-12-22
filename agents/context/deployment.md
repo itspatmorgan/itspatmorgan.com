@@ -10,7 +10,12 @@ Pushes to `main`, manual dispatches and a daily schedule trigger
 from GitHub: the /design-studio header's star count, fetched with the workflow's
 own token. If GitHub doesn't answer, the page builds without the number.
 Design Studio's `Publish demo` workflow also dispatches it after successful source
-checks. The Studio repository owns the `WEBSITE_DEPLOY_TOKEN` secret: a fine-grained
+checks, and its `Publish release` workflow dispatches
+`.github/workflows/design-studio-release.yml` with the version it released: that
+workflow points the install prompts in `src/data/design-studio-agent.txt`,
+`src/site/_data/agent-guide.ts` and `src/site/_data/design-studio.ts` at the release,
+runs the checks and build, commits to `main` without a pull request (Patrick's
+choice), and dispatches Deploy. The Studio repository owns the `WEBSITE_DEPLOY_TOKEN` secret: a fine-grained
 token with Actions read/write access to this website repository only.
 
 The workflow builds Astro with its declared pnpm version, resolves the Studio
@@ -77,6 +82,8 @@ the audit output.
 - Pin actions to verified full commit SHAs, with version comments for review.
 - Keep build and PR jobs read-only and disable persisted checkout credentials.
 - Workflows default to `contents: read`; only the preview job may comment on pull requests (`pull-requests: write`).
+- Only the Design Studio release job may write: it commits the install prompts to `main`
+  (`contents: write`) and starts Deploy (`actions: write`), passing its token to that one push.
 - Keep portfolio checks independent of the separately built Studio application.
 
 Dependabot alerts, automatic security updates, secret scanning, and secret push
