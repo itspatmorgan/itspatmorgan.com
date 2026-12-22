@@ -1,0 +1,98 @@
+name: Design Studio release
+
+# Design Studio's Publish release workflow starts this once it has published a release, with its version.
+# It points the Design Studio install prompts at that release, checks the site, commits to main and
+# starts Deploy. Patrick chose to have this run without a pull request (2026-12-21): the only change
+# visitors see is the version number in the prompt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The released version, such as 0.7.2
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-studio-release
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    permissions:
+      # Commits the new prompts to main.
+      contents: write
+      # Starts Deploy, which a push made with this token doesn't trigger.
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check the release
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::\"$VERSION\" is not a version like 0.7.2."; exit 1; }
+          gh api "repos/itspatmorgan/design-studio/releases/tags/v$VERSION" --jq .tag_name >/dev/null \
+            || { echo "::error::Design Studio has no published release v$VERSION."; exit 1; }
+      - name: Point the install prompts at the release
+        id: prompts
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          files=(src/data/design-studio-agent.txt src/site/_data/agent-guide.ts src/site/_data/design-studio.ts)
+          sed -i -E \
+            -e "s#blob/v[0-9]+\.[0-9]+\.[0-9]+/src/platform/context/installing\.md#blob/v$VERSION/src/platform/context/installing.md#g" \
+            -e "s#from release v[0-9]+\.[0-9]+\.[0-9]+ using#from release v$VERSION using#g" \
+            "${files[@]}"
+          for f in "${files[@]}"; do
+            grep -q "blob/v$VERSION/src/platform/context/installing.md" "$f" \
+              || { echo "::error::$f no longer has the install prompt this workflow updates."; exit 1; }
+          done
+          if git diff --quiet; then
+            echo "The prompts already point at v$VERSION."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.prompts.outputs.changed == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.prompts.outputs.changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Check the site
+        if: steps.prompts.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm check
+          pnpm build
+          pnpm check:site
+      - name: Commit and deploy
+        if: steps.prompts.outputs.changed == 'true'
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/design-studio-agent.txt src/site/_data/agent-guide.ts src/site/_data/design-studio.ts
+          git commit -m "Point Design Studio install prompts at v$VERSION"
+          # Credentials are used for this push only; the build steps above ran without them.
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          gh workflow run deploy.yml --ref main
+          echo "Prompts now point at v$VERSION; Deploy started." >> "$GITHUB_STEP_SUMMARY"
