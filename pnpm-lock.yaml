@@ -192,8 +192,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
       '@unknown-arts/uads':
-        specifier: github:itspatmorgan/pm-studio#db8a890fc7e0719b6efc93c55fc8e7a5bea0883c&path:/src/systems/uads
-        version: '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/db8a890fc7e0719b6efc93c55fc8e7a5bea0883c#path:/src/systems/uads(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        specifier: github:itspatmorgan/pm-studio#1fe3c0bd17da2dd248e8dad96455a329fd5fc8b5&path:/src/systems/uads
+        version: '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/1fe3c0bd17da2dd248e8dad96455a329fd5fc8b5#path:/src/systems/uads(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -1305,8 +1305,8 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/db8a890fc7e0719b6efc93c55fc8e7a5bea0883c#path:/src/systems/uads':
-    resolution: {gitHosted: true, integrity: sha512-T932TM4CymWh+SpPnrSK3QaLzW8uLNwb1RTci1+PfrxItfE2xUd5GWWyOjjkIy238MeGjW91x+wU0+bkc363GQ==, path: /src/systems/uads, tarball: https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/db8a890fc7e0719b6efc93c55fc8e7a5bea0883c}
+  '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/1fe3c0bd17da2dd248e8dad96455a329fd5fc8b5#path:/src/systems/uads':
+    resolution: {gitHosted: true, integrity: sha512-4ivkEAV+kL/kEh2JE/tAPgequ9k+9HKWwJhBIFWezVAURK/jSTGWeqcQglWLyxx3jQh4+XQX9o3vJxBOc8f3Tw==, path: /src/systems/uads, tarball: https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/1fe3c0bd17da2dd248e8dad96455a329fd5fc8b5}
     version: 0.0.0
     peerDependencies:
       react: ^19.3.0
@@ -4075,7 +4075,7 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/db8a890fc7e0719b6efc93c55fc8e7a5bea0883c#path:/src/systems/uads(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@studio-system/h3km0jrgm7p9zny3@https://codeload.github.com/itspatmorgan/pm-studio/tar.gz/1fe3c0bd17da2dd248e8dad96455a329fd5fc8b5#path:/src/systems/uads(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fontsource-variable/geist': 5.3.1
