@@ -16,3 +16,6 @@ overrides:
 # svgo's css-select pins css-what 7, which has moderate advisories (nested selectors and raw delimiters, fixed in 8.1.0).
 # Drop once css-select depends on css-what 8.1.0 or later.
   css-what: ^8.1.0
+# svgo's css-select pins domutils 3, which has a high advisory (GHSA-42h4-gpjh-8xhf, CPU use on deep documents, fixed in 4.1.0).
+# Drop once css-select depends on domutils 4.1.0 or later.
+  domutils: ^4.1.0

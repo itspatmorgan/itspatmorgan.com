@@ -2,6 +2,12 @@
 # later decision isn't cached in browsers; 301 where it's settled. A query string carries over, so an article's Pattern
 # Engine settings still open.
 
+# Each case study is told on Work now, as a row of its slides; its long page was retired (2026-12-22).
+/work/sublime-agents  /work#sublime-agents 301
+/work/query-language  /work#query-language 301
+/work/design-studio   /work#design-studio 301
+/work/expansion       /work#expansion 301
+
 # Community became part of About; the style guide's system lives in Patrick's studio now.
 /community            /about 301
 /style-guide          / 301
