@@ -5,7 +5,7 @@ site on Cloudflare Workers. The repository is public and is part of the work, so
 treat it as production.
 
 The site is designed in Patrick's studio and assembled here: its parts come from
-UADS, installed at a pinned commit, and its pages from the studio's New site
+UADS, installed at a pinned commit, and its pages from the studio's itspatmorgan.com
 prototype. Change a design there, then bring it here. Read
 [architecture](agents/context/architecture.md) before changing anything visitors see.
 
@@ -19,7 +19,7 @@ pnpm build        # writes dist/ (never edit dist/ by hand)
 pnpm check:site   # after a build: links, titles, descriptions, share images
 pnpm image <file>  # resize a new image and save it as WebP (share cards stay JPG)
 pnpm generate:writing-art --slug <slug>   # an essay's art and share image
-pnpm studio:pull   # bring the New site prototype's pages into src/site
+pnpm studio:pull   # bring the itspatmorgan.com prototype's pages into src/site
 pnpm studio:essays # give the studio the site's essays
 ```
 
