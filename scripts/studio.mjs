@@ -1,4 +1,4 @@
-// Brings the site's pages from the New site prototype in Patrick's studio, and gives the prototype the site's essays.
+// Brings the site's pages from the itspatmorgan.com prototype in Patrick's studio, and gives the prototype the site's essays.
 //
 //   pnpm studio:pull     copy the prototype's pages into src/site, as the site runs them
 //   pnpm studio:essays   write the site's essays into UADS's personal package: the copy the studio draws with until it reads the published list
@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import path from 'node:path';
 import { readEssays } from './essays.mjs';
 
-const PROTOTYPE = 'src/prototypes/patrick/new-site';
+const PROTOTYPE = 'src/prototypes/patrick/itspatmorgan-com';
 const SITE = path.resolve('src/site');
 
 /** What stays in the studio: its canvases, documents and system sheets, the prototype's records, and the one essay it draws its words into. */
@@ -38,7 +38,7 @@ function filesIn(dir, base = dir) {
 
 function studioFolder(arg) {
   const folder = path.resolve(arg ?? process.env.PM_STUDIO ?? '../pm-studio');
-  if (!existsSync(path.join(folder, PROTOTYPE))) throw new Error(`No New site prototype in ${folder}: pass the studio's folder`);
+  if (!existsSync(path.join(folder, PROTOTYPE))) throw new Error(`No itspatmorgan.com prototype in ${folder}: pass the studio's folder`);
   return folder;
 }
 

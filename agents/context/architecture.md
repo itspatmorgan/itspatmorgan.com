@@ -12,7 +12,7 @@ studio.itspatmorgan.com), not here:
   every part a page is made of: type, sections, figures, the drawings, the case
   study demos (in its `personal/` package) and their shared code (its `kit/`
   package). Its first look, Paper, is this site.
-- **The New site prototype** ([its folder](https://github.com/itspatmorgan/pm-studio/tree/main/src/prototypes/patrick/new-site) there) is each
+- **The itspatmorgan.com prototype** ([its folder](https://github.com/itspatmorgan/pm-studio/tree/main/src/prototypes/patrick/itspatmorgan-com) there) is each
   page as it should be, built from UADS.
 
 The site installs UADS from GitHub at a pinned commit
@@ -21,7 +21,7 @@ only when that pin moves. `src/site/` holds the prototype's pages as the site
 runs them; `src/pages/` gives each an address.
 
 To change how something looks or works, change it in the studio: UADS for a
-part, the prototype for a page, the New site project in Visuals for a picture
+part, the prototype for a page, its visuals for a picture
 (share cards, figures). Then bring it here: move the pin to the studio's
 commit, and run `pnpm studio:pull`, which copies the prototype's pages into
 `src/site/` as the site runs them (UADS as installed, pictures as addresses,
@@ -45,14 +45,14 @@ Words on pages live in those page files; essays live in `src/content/writing`.
 
 | Area | Source of truth |
 | --- | --- |
-| A page's design and words | The New site prototype in the studio; here, `src/site/<page>.tsx` |
+| A page's design and words | The itspatmorgan.com prototype in the studio; here, `src/site/<page>.tsx` |
 | Addresses, titles, descriptions, share images | `src/pages/` |
 | Every page's head: metadata, theme before first paint | `src/layouts/Page.astro`, `src/data/site.ts` |
 | Parts, drawings, demos | UADS, installed in `node_modules/@unknown-arts/uads` |
 | Pictures and films from the studio | Its public media shelf (`scripts/hosted-media.mjs`) |
 | Essays | `src/content/writing/`, synced from Obsidian (see `publishing.md`) |
 | The essay list every page draws (Writing, the timeline, an essay's neighbors) | The essays collection, read by `scripts/essays.mjs` into `virtual:essays` and handed to UADS's `EssaysProvider` in `src/site/_components/site.tsx`. The site publishes it at `/writing/essays.json`, which the studio's pages read; `pnpm studio:essays` refreshes the studio's copy. `check:site` fails if Writing counts fewer than the collection has |
-| Share cards | The New site project in the studio's Visuals (`share-cards/<page>`), exported as JPEG into `public/images/share/` |
+| Share cards | The itspatmorgan.com prototype's visuals in the studio (`share-cards/<page>`), exported as JPEG into `public/images/share/` |
 | Redirects | `public/_redirects` |
 | Feed and sitemap | `src/pages/writing/rss.xml.ts`, `src/pages/sitemap.xml.ts`, `public/robots.txt` |
 

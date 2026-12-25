@@ -29,7 +29,7 @@ rename it casually.
 The four case studies are told on Work, each a row of its slides at
 `/work#<slug>` (their long pages were retired on 2026-12-22 and redirect there).
 Their words come from `src/site/_data/case-studies.ts` and their demos from
-`src/site/_data/decks.tsx`, both from the studio's New site prototype: change a
+`src/site/_data/decks.tsx`, both from the studio's itspatmorgan.com prototype: change a
 case study in the studio, then pull it here.
 
 ## Writing

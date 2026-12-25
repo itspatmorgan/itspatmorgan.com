@@ -1,6 +1,6 @@
 // The essays as UADS's parts take them, read from the essays collection (src/content/writing), newest first: when, its address, its
 // title and line, its art, its theme, and whether Patrick features it. The pages import them as `virtual:essays`, and the site
-// publishes the same list at /writing/essays.json, where the New site prototype in Patrick's studio reads it. Drafts are left out.
+// publishes the same list at /writing/essays.json, where the itspatmorgan.com prototype in Patrick's studio reads it. Drafts are left out.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
