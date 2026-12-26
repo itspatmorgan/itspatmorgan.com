@@ -23,7 +23,7 @@ export function Site({ in: current, view = current, children }: { in: Place; /**
   return (
     <UadsProvider link={siteLink}>
       <EssaysProvider essays={useWriting()}>
-        <SiteShell home="home" pages={pages} current={current} colophon="colophon" designed={DESIGNED[view]}>
+        <SiteShell home="home" pages={pages} current={current} colophon="colophon" tool="design-studio" designed={DESIGNED[view]}>
           {children}
         </SiteShell>
       </EssaysProvider>
