@@ -22,3 +22,9 @@
 /lab/pixel-mark       https://studio.itspatmorgan.com/systems/v4576ka1mbpbqdp1/components/logo 301
 /lab                  https://studio.itspatmorgan.com 302
 /lab/*                https://studio.itspatmorgan.com 302
+
+# The live demo was a sample studio (2026-12-25). Patrick's own studio is the example now; the sample's pages have no match in it.
+/design-studio-demo      https://studio.itspatmorgan.com 301
+/design-studio-demo/*    https://studio.itspatmorgan.com 301
+/design-studio-starter   https://studio.itspatmorgan.com 301
+/design-studio-starter/* https://studio.itspatmorgan.com 301

@@ -9,8 +9,7 @@ Pushes to `main`, manual dispatches and a daily schedule trigger
 `.github/workflows/deploy.yml`. The daily run refreshes numbers the build reads
 from GitHub: the /design-studio header's star count, fetched with the workflow's
 own token. If GitHub doesn't answer, the page builds without the number.
-Design Studio's `Publish demo` workflow also dispatches it after successful source
-checks, and its `Publish release` workflow dispatches
+Design Studio's `Publish release` workflow dispatches
 `.github/workflows/design-studio-release.yml` with the version it released: that
 workflow points the install prompts in `src/data/design-studio-agent.txt`,
 `src/site/_data/agent-guide.ts` and `src/site/_data/design-studio.ts` at the release,
@@ -18,18 +17,16 @@ runs the checks and build, commits to `main` without a pull request (Patrick's
 choice), and dispatches Deploy. The Studio repository owns the `WEBSITE_DEPLOY_TOKEN` secret: a fine-grained
 token with Actions read/write access to this website repository only.
 
-The workflow builds Astro with its declared pnpm version, resolves the Studio
-repository by permanent GitHub ID `1401250166`, and selects the latest successful
-`main` push of its `checks.yml` workflow. It checks out that exact source commit,
-builds with Studio's mise toolchain and `STUDIO_BASE_PATH=/design-studio-demo/`,
-then copies the result into `dist/design-studio-demo/`. These build steps live in
-`.github/actions/build-site/`, shared by production and previews. The combined
-output is deployed to the `itspatmorgan` Cloudflare Worker (static assets only,
-configured in `wrangler.jsonc`), which serves itspatmorgan.com and www as custom
-domains. Studio source stays in its own repository. Never rename the Worker:
-deploys and preview links depend on its name.
-A failed source run cannot replace the last passing demo. An absent passing run
-fails the website build rather than publishing an unverified source commit.
+The workflow builds Astro with its declared pnpm version. These build steps live in
+`.github/actions/build-site/`, shared by production and previews. The output is
+deployed to the `itspatmorgan` Cloudflare Worker (static assets only, configured in
+`wrangler.jsonc`), which serves itspatmorgan.com and www as custom domains. Never
+rename the Worker: deploys and preview links depend on its name.
+
+The site used to publish a sample Design Studio at `/design-studio-demo/`. Patrick's
+own studio replaced it, and `public/_redirects` sends its addresses, and those of
+`/design-studio-starter`, there. Design Studio's `Publish demo` workflow may still
+dispatch Deploy, which only rebuilds the site.
 
 Pull requests from this repository run `.github/workflows/preview.yml`: the same
 build, then `wrangler versions upload --preview-alias pr-<number>`, which leaves
@@ -45,15 +42,8 @@ Cloudflare Web Analytics runs with automatic setup on the itspatmorgan.com zone:
 Cloudflare injects its cookieless beacon at the edge, so the site has no analytics
 code. Don't add a manual beacon snippet, which would count visits twice.
 
-The root `404.html` supports direct demo URLs without redirecting their path and
-provides browser redirects from `/design-studio-starter/`. Cloudflare serves it
-for missing routes (`not_found_handling: "404-page"`) with HTTP 404. Other missing website paths retain the website's 404 page.
-
-Local `pnpm build` builds Astro alone. To preview the combined output, first build
-Studio in its own checkout with `STUDIO_BASE_PATH=/design-studio-demo/ pnpm build`,
-then run `node scripts/include-studio-demo.mjs /absolute/path/to/studio/dist` after
-the Astro build. A host must serve root `404.html` for missing routes. Local Vite
-preview continues to proxy the live demo for ordinary website development.
+Cloudflare serves the root `404.html` for missing routes (`not_found_handling: "404-page"`)
+with HTTP 404.
 
 ## Dependencies
 
@@ -84,7 +74,6 @@ the audit output.
 - Workflows default to `contents: read`; only the preview job may comment on pull requests (`pull-requests: write`).
 - Only the Design Studio release job may write: it commits the install prompts to `main`
   (`contents: write`) and starts Deploy (`actions: write`), passing its token to that one push.
-- Keep portfolio checks independent of the separately built Studio application.
 
 Dependabot alerts, automatic security updates, secret scanning, and secret push
 protection are repository settings rather than files in this checkout. Keep them

@@ -6,11 +6,8 @@
  *
  * Every page needs a title, a description and a share image that exists.
  * Every local link, image, video and stylesheet must resolve to a file in the
- * build. The Design Studio demo is added by CI after the Astro build, so a
- * local build skips links into it. The demo is a single-page app: its routes
- * (paths without a file extension) load through the root 404 page, so they
- * only need the demo to be there. A link that a rule in `_redirects` catches
- * (such as the old /lab pages, now in Studio) counts as resolving.
+ * build. A link that a rule in `_redirects` catches (such as the old /lab
+ * pages, now in Studio) counts as resolving.
  */
 
 import { readEssays } from './essays.mjs';
@@ -25,10 +22,10 @@ export const KEPT = [
   '/', '/about', '/colophon', '/community', '/design-studio', '/design-studio/agent.txt', '/links', '/studio', '/style-guide',
   '/work', '/work/sublime-agents', '/work/query-language', '/work/design-studio', '/work/expansion', '/writing',
   '/lab', '/lab/pattern-engine', '/lab/pixel-wave', '/lab/pixel-mark',
+  '/design-studio-demo/', '/design-studio-demo/prototypes/ccncfpcyaa1hvjts', '/design-studio-starter',
 ];
 /** What the redesign adds, for readers and search engines. */
 export const ADDED = ['/writing/rss.xml', '/sitemap.xml', '/robots.txt', '/principles'];
-const STUDIO_DEMO = '/design-studio-demo/';
 
 export function pagesIn(dir) {
   return readdirSync(dir, { recursive: true })
@@ -52,7 +49,6 @@ export function localUrls(html) {
 
 /** Whether a site path resolves to a file in the build, as the Worker serves it. */
 export function resolves(dist, path) {
-  if (path.startsWith(STUDIO_DEMO) && !/\.[a-z0-9]+$/i.test(path)) return existsSync(join(dist, STUDIO_DEMO, 'index.html'));
   const target = join(dist, path);
   if (existsSync(target) && statSync(target).isFile()) return true;
   return existsSync(join(target, 'index.html')) || existsSync(`${target.replace(/\/$/, '')}.html`);
@@ -88,7 +84,6 @@ export function metaProblems(html) {
 }
 
 export function checkSite(dist) {
-  const skipStudio = !existsSync(join(dist, STUDIO_DEMO));
   const problems = [];
   const sources = redirectSources(dist);
   for (const file of pagesIn(dist)) {
@@ -99,11 +94,10 @@ export function checkSite(dist) {
       for (const problem of metaProblems(html)) problems.push(`${page}: ${problem}`);
     }
     for (const url of new Set(localUrls(html))) {
-      if (skipStudio && url.startsWith(STUDIO_DEMO)) continue;
       if (!resolves(dist, url) && !redirected(sources, url)) problems.push(`${page}: broken local link ${url}`);
     }
   }
-  return { problems, skipStudio };
+  return { problems };
 }
 
 /** The addresses the site served (KEPT, each essay in `writing`) and adds (ADDED) that this build no longer has. */
@@ -148,9 +142,7 @@ export function strayMarkdownProblems(dist) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dist = resolve(process.argv[2] ?? 'dist');
   const checked = checkSite(dist);
-  const { skipStudio } = checked;
   const problems = [...checked.problems, ...missingAddresses(dist), ...essayCountProblems(dist, readEssays().length), ...strayMarkdownProblems(dist)];
-  if (skipStudio) console.log(`Skipped links into ${STUDIO_DEMO}; CI adds the demo after the build.`);
   if (problems.length) {
     console.error(problems.join('\n'));
     console.error(`\n${problems.length} problem(s) in ${dist}`);

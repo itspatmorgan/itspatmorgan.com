@@ -84,7 +84,7 @@ function Essay({ slug, published, children }: Props) {
 
 export default function EssayPage(props: Props) {
   return (
-    <Site in="writing">
+    <Site in="writing" view="essay">
       <Essay {...props} />
     </Site>
   );

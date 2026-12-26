@@ -1,5 +1,5 @@
-// Cloudflare Workers static hosting. CI builds dist/ (Astro plus the Design
-// Studio demo) and uploads it; there is no Worker script, only assets.
+// Cloudflare Workers static hosting. CI builds dist/ and uploads it; there is
+// no Worker script, only assets.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "itspatmorgan",

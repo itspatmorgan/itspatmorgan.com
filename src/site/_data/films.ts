@@ -10,8 +10,8 @@ import visuals from '../hosted-media/ds-visuals.mp4?url';
 import visualsStill from '../hosted-media/ds-visuals.jpg?url';
 import type { Place } from '@unknown-arts/uads/components/film';
 
-// Design Studio in use: a film for each of its four places, all on one prototype, Rua dos Azulejos. They're made in the Design Studio in
-// use project in Visuals, from takes and edits in films/home-*/. Home has a dark cut; the other three show the same film in both modes,
+// Design Studio in use: a film for each of its four places, all on one prototype, Rua dos Azulejos. They're visuals in the
+// Design Studio prototype's films/, made from takes and edits in films/home-*/. Home has a dark cut; the other three show the same film in both modes,
 // and Systems ends at night in the system's own dark colors.
 
 export const places: Place[] = [

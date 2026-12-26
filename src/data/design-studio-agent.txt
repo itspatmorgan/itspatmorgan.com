@@ -4,7 +4,7 @@ An open-source prototype sandbox for designers and product managers who build wi
 
 Product: Design Studio
 Source repository: https://github.com/itspatmorgan/design-studio
-Published Design Studio demo: https://itspatmorgan.com/design-studio-demo/
+A published Design Studio, its creator’s own: https://studio.itspatmorgan.com/
 License: MIT
 Creator: Patrick Morgan
 
@@ -49,13 +49,10 @@ Defaults are shaped by real product and marketing work. Bring your own component
 
 ## Create a Design Studio
 
-Set up a local Design Studio to create and edit with your agent. For a viewing example, explore the published demo:
-https://itspatmorgan.com/design-studio-demo/
+Set up a local Design Studio to create and edit with your agent. For a viewing example, explore the creator’s own published studio, where itspatmorgan.com was designed:
+https://studio.itspatmorgan.com/
 
-The Echo app sample includes a guided tour of connected artifacts:
-https://itspatmorgan.com/design-studio-demo/prototypes/ccncfpcyaa1hvjts
-
-The published demo is read-only for artifact editing, but its prototypes are interactive. Published Design Studios share designs for others to explore. Run a local copy to edit artifacts and build with your coding agent.
+It is read-only for artifact editing, but its prototypes are interactive. Published Design Studios share designs for others to explore. Run a local copy to edit artifacts and build with your coding agent.
 
 Follow one installation procedure, whether the person or their agent performs the steps:
 https://github.com/itspatmorgan/design-studio/blob/v0.7.1/src/platform/context/installing.md

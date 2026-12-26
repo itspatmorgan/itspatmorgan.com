@@ -11,8 +11,8 @@ import { readEssays } from './essays.mjs';
 const PROTOTYPE = 'src/prototypes/patrick/itspatmorgan-com';
 const SITE = path.resolve('src/site');
 
-/** What stays in the studio: its canvases, documents and system sheets, the prototype's records, and the one essay it draws its words into. */
-const STUDIO_ONLY = [/\.excalidraw$/, /\.md$/, /^system-sheets\//, /^meta\.json$/, /^_components\/sheet\.tsx$/, /^_data\/essays\//, /^assets\/how-i-rebuilt\//, /^assets\/photos\/(airport|hollywood)\.jpg$/, /^hosted-media\/(?!media\.json$)/];
+/** What stays in the studio: its canvases, documents, visuals and system sheets, the prototype's records, and the one essay it draws its words into. */
+const STUDIO_ONLY = [/\.excalidraw$/, /\.md$/, /^system-sheets\//, /^visuals\//, /^(meta|exports)\.json$/, /^_components\/sheet\.tsx$/, /^_data\/essays\//, /^assets\/how-i-rebuilt\//, /^assets\/photos\/(airport|hollywood)\.jpg$/, /^hosted-media\/(?!media\.json$)/];
 /** The site's own: how it links and where its essays come from, its addresses, and an essay's page, which takes its words from Astro. */
 const SITE_OWN = ['_components/link.tsx', '_components/site.tsx', '_components/essay-link.tsx', '_data/site.ts', '_data/writing.ts', 'more-pages/essay.tsx'];
 
