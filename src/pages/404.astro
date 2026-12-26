@@ -5,37 +5,4 @@ import View from '@/site/more-pages/page-not-found';
 
 <Page title="Page not found" description="This page could not be found." noindex>
   <View client:load />
-  <script is:inline>
-      (() => {
-        const demo = '/design-studio-demo/';
-        const previous = '/design-studio-starter';
-        const pathname = location.pathname;
-        if (pathname === previous || pathname.startsWith(previous + '/')) {
-          location.replace(demo + pathname.slice(previous.length).replace(/^\//, '') + location.search + location.hash);
-          return;
-        }
-        if (pathname === demo.slice(0, -1)) {
-          location.replace(demo + location.search + location.hash);
-          return;
-        }
-        // Only application routes receive the Studio entry document. Missing assets
-        // keep the website 404 page instead of executing the app inside an asset URL.
-        const route = pathname.slice(demo.length);
-        if (!pathname.startsWith(demo) || !/^(prototypes|systems|documentation)(\/|$)/.test(route)) return;
-        document.documentElement.style.visibility = 'hidden';
-        fetch(demo + 'index.html', { cache: 'no-cache' })
-          .then(response => {
-            if (!response.ok) throw new Error('Demo unavailable');
-            return response.text();
-          })
-          .then(html => {
-            // Preserve the requested URL so Studio's history router opens that artifact.
-            document.open();
-            document.write(html);
-            document.close();
-            document.documentElement.style.visibility = '';
-          })
-          .catch(() => { document.documentElement.style.visibility = ''; });
-      })();
-    </script>
 </Page>

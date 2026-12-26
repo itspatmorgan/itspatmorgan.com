@@ -16,7 +16,7 @@ and links to its neighbors instead of repeating them.
 | `context/motion.md` | Every motion rule: routes, scenes, cards, phones | Anything that moves |
 | `context/assets.md` | Images, share cards, favicons, embeds | Adding or changing images |
 | `context/publishing.md` | Writing sync and editorial art | Publishing an article |
-| `context/deployment.md` | Builds, previews, the Studio demo, security | CI, hosting or dependencies |
+| `context/deployment.md` | Builds, previews, security | CI, hosting or dependencies |
 | `skills/<name>/SKILL.md` | Procedures for recurring jobs, in the [Agent Skills](https://agentskills.io) format | The task matches a skill |
 
 ## Skills

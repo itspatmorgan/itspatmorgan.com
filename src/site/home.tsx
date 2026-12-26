@@ -7,10 +7,11 @@ import { Detail, Details } from '@unknown-arts/uads/components/figure';
 import { FirstFeather } from '@unknown-arts/uads/components/first-feather';
 import { Films, Loop } from '@unknown-arts/uads/components/film';
 import { Cast, trim } from '@unknown-arts/uads/components/hatch';
+import { ChoosingARecord, ListeningRoom, MixingTheRoom, RoomLayers, type RecordId } from '@unknown-arts/uads/components/listening-room';
 import { Opens } from '@unknown-arts/uads/components/opens';
 import { Passage } from '@unknown-arts/uads/components/ovid';
 import { PatternField } from '@unknown-arts/uads/components/pattern-field';
-import { InLockup, InRail, InTab, PixelField } from '@unknown-arts/uads/components/pixel-field';
+import { InBraille, InLockup, InRail, markSearch, PixelField } from '@unknown-arts/uads/components/pixel-field';
 import { PrintedPortrait } from '@unknown-arts/uads/components/portrait';
 import { PrincipleDrawing, principles } from '@unknown-arts/uads/components/principle-drawing';
 import { COLUMNS, Item, Section, wide } from '@unknown-arts/uads/components/section';
@@ -19,7 +20,7 @@ import { House, Street, Wall } from '@unknown-arts/uads/components/street';
 import { useReduced } from '@unknown-arts/uads/components/theme-hooks';
 import { caption, heading, link, listed, Out, rowLink, serif, small, statement } from '@unknown-arts/uads/components/type';
 import { places } from './_data/films';
-import { beginWith, BREAKDOWN, epigraph, features, MARK, MIXER, MY_STUDIO, PATTERNS, STREET } from './_data/site';
+import { beginWith, BREAKDOWN, epigraph, features, MARK, MIXER, MY_STUDIO, PATTERNS, ROOM, ROOM_LAYERS, ROOM_MADE, RUA_MADE, STREET } from './_data/site';
 import { Career } from './_components/career';
 import { EssayLink } from './_components/essay-link';
 import { GitHub } from './_components/github';
@@ -69,7 +70,7 @@ function Studio() {
     <div className={`${wide} mt-(--under)`}>
       <div className={`${COLUMNS} items-end`}>
         <div className="md:col-span-7">
-          <p className={`${heading} [text-box:trim-end_cap_alphabetic]`}>The prototyping tool I built for my team, now open source</p>
+          <p className={`${heading} [text-box:trim-end_cap_alphabetic]`}>I designed this site with my own <span className="whitespace-nowrap">open-source</span> design tool</p>
         </div>
         <div className="md:col-span-4 md:col-start-9">
           {/* It stands on the last line of the words, and ends where the film does. */}
@@ -103,6 +104,7 @@ function Rua() {
     <Item
       first
       name="Rua dos Azulejos"
+      action={<Opens name="Rua dos Azulejos, in my studio" label="See how it was made" apart {...RUA_MADE} />}
       figure={
         <>
           <Street now={real} hour={hour} onHour={setHour} opens={<Opens name="Rua dos Azulejos" label="Visit the street" {...STREET} />} />
@@ -114,7 +116,30 @@ function Rua() {
         </>
       }
     >
-      An interactive Lisbon street I made to explore Google’s AI models. Nano Banana 3 painted the houses and tiles, and Gemini 4 Neon helped build the first versions.
+      An interactive Lisbon street I made to explore Google’s AI models. Nano Banana 3 painted its houses and tiles.
+    </Item>
+  );
+}
+
+/** The room his music plays in, silent here, with a record to put on. Under it, how it's made. */
+function Room() {
+  const [record, setRecord] = useState<RecordId | null>(null);
+  return (
+    <Item
+      name="Unknown Arts Listening Room"
+      action={<Opens name="Unknown Arts Listening Room, in my studio" label="See how it was made" apart {...ROOM_MADE} />}
+      figure={
+        <>
+          <ListeningRoom record={record} onRecord={setRecord} opens={<Opens name="Unknown Arts Listening Room" label="Enter the room" {...ROOM} />} />
+          <Details>
+            <Detail name="Choosing a record to play"><ChoosingARecord /></Detail>
+            <Detail name="A painting, lit in code"><Opens name="The room, taken apart" {...ROOM_LAYERS}><RoomLayers /></Opens></Detail>
+            <Detail name="Mixing changes the room"><MixingTheRoom /></Detail>
+          </Details>
+        </>
+      }
+    >
+      A music player I designed as a place. It’s a Nano Banana painting lit by code, and each instrument runs part of the room.
     </Item>
   );
 }
@@ -133,16 +158,16 @@ function Mark() {
       name="Pixel Mark"
       figure={
         <>
-          <PixelField opens={<Opens name="Pixel Mark" label="Open the workbench" {...MARK} />} />
+          <PixelField opens={(mark, made) => <Opens name="Pixel Mark" label="Open the workbench" {...MARK(markSearch(mark, made))} />} />
           <Details>
-            <Detail name="In a browser’s tab"><InTab /></Detail>
-            <Detail name="Beside my name"><InLockup /></Detail>
+            <Detail name="Two letters in braille"><InBraille /></Detail>
+            <Detail name="Beside their names"><InLockup /></Detail>
             <Detail name="As a sidebar’s control"><InRail /></Detail>
           </Details>
         </>
       }
     >
-      My own logo, which I designed and animated. Inspired by the letter P in braille: four dots that hold together at any size, in any style.
+      The logos I designed and animated for myself and Design Studio. Each is a letter in braille, made of four shapes.
     </Item>
   );
 }
@@ -246,6 +271,7 @@ export default function Home() {
         {/* Each project has its pictures, so they stand further apart than things in a part usually do. */}
         <div className="[--item:var(--apart)]">
           <Rua />
+          <Room />
           <Patterns />
           <Mark />
         </div>

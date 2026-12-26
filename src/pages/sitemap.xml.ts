@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/data/site';
 
-// Every page a search engine should know: the site's own and each essay. The Design Studio demo and redirects are left out.
+// Every page a search engine should know: the site's own and each essay. Redirects are left out.
 const pages = ['/', '/work', '/work/sublime-agents', '/work/query-language', '/work/design-studio', '/work/expansion', '/design-studio', '/writing', '/principles', '/about', '/colophon', '/links'];
 
 export const GET: APIRoute = async () => {

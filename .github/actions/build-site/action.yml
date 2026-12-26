@@ -1,5 +1,5 @@
 name: Build site
-description: Build the Astro website, include the latest passing Design Studio demo in dist/, and check the output for broken links and missing page metadata.
+description: Build the Astro website and check the output for broken links and missing page metadata.
 
 runs:
   using: composite
@@ -21,39 +21,6 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
       run: pnpm build
 
-    - name: Select the latest passing Design Studio source
-      id: studio
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-        script: |
-          const selectSource = require('./scripts/select-studio-source.cjs');
-          await selectSource({ github, core });
-    - name: Checkout Design Studio at the tested commit
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        repository: ${{ steps.studio.outputs.repository }}
-        ref: ${{ steps.studio.outputs.sha }}
-        path: studio-source
-        fetch-depth: 0
-        persist-credentials: false
-    - uses: jdx/mise-action@8418fedb1110381a0d3ba51a7a415d7c1b884550 # v5
-      with:
-        working_directory: studio-source
-    - name: Install Studio dependencies
-      shell: bash
-      working-directory: studio-source
-      run: mise exec -- pnpm install --frozen-lockfile
-    - name: Build the demo for its public path
-      shell: bash
-      working-directory: studio-source
-      env:
-        STUDIO_BASE_PATH: /design-studio-demo/
-      run: |
-        mise exec -- pnpm build
-        mise exec -- pnpm build:inspect
-    - name: Include the demo in the website output
-      shell: bash
-      run: node scripts/include-studio-demo.mjs studio-source/dist
     - name: Check links and page metadata
       shell: bash
       run: pnpm check:site

@@ -79,4 +79,3 @@ the studio with `pnpm media release <path>`.
 | `/links` | Where the bios point: what to see first, in one column |
 | `/writing/essays.json` | Every published essay, for the studio |
 | `/writing/rss.xml`, `/sitemap.xml`, `/robots.txt` | For readers and search engines |
-| `/design-studio-demo/` | A build of Design Studio, added by CI; its deep links load through `404.astro` |

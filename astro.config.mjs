@@ -28,10 +28,6 @@ export default defineConfig({
     processor: unified({ rehypePlugins: [rehypeFigure] }),
   },
   vite: {
-    // Serve the deployed demo under the same origin in local development.
-    // Studio's preview bridge intentionally rejects cross-origin hosts.
-    server: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
-    preview: { proxy: { '/design-studio-demo/': { target: 'https://itspatmorgan.com', changeOrigin: true } } },
     plugins: [hostedMedia(), essays(), tailwindcss()],
     // One React, whichever package asks for it.
     resolve: { dedupe: ['react', 'react-dom'] },
