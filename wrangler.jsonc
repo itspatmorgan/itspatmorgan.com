@@ -7,7 +7,6 @@
   "assets": {
     "directory": "./dist",
     // Serve the root 404.html for missing routes, as GitHub Pages does.
-    // Its inline script loads Studio for direct demo URLs.
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

@@ -104,7 +104,7 @@ export function checkSite(dist) {
 export function missingAddresses(dist, writing = 'src/content/writing') {
   const sources = redirectSources(dist);
   const essays = existsSync(writing)
-    ? readdirSync(writing).filter(f => /\.mdx?$/.test(f) && !/^draft:\s*true/m.test(readFileSync(join(writing, f), 'utf8'))).map(f => `/writing/${f.replace(/\.mdx?$/, '')}`)
+    ? readdirSync(writing).filter(f => /\.md$/.test(f) && !/^draft:\s*true/m.test(readFileSync(join(writing, f), 'utf8'))).map(f => `/writing/${f.replace(/\.md$/, '')}`)
     : [];
   return [...KEPT, ...ADDED, ...essays].filter(path => !resolves(dist, path) && !redirected(sources, path)).map(path => `${path}: an address the site serves is gone`);
 }

@@ -29,6 +29,20 @@ detail, and never replaces an essay that's already here.
 - `--featured` puts it under Featured on the Writing page. Those are Patrick's
   picks, so ask.
 
+The file's details, all checked by `src/content.config.ts`:
+
+```yaml
+title: "Article Title"
+description: "Short description"
+publishedDate: 2026-02-22
+theme: "AI"
+tags: ["tag1", "tag2"]
+visual: { version: 2, pattern: contours, seed: 44 }  # written by generate:writing-art
+image: "/images/writing/article-slug/feature.jpg"
+canonicalUrl: "https://www.unknownarts.com/p/article-slug"
+featured: true  # only Patrick's picks
+```
+
 ## Editorial art
 
 Article art is drawn by UADS's pattern engine. An article's `visual` names

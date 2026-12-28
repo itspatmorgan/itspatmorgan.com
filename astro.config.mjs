@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import { essays } from './scripts/essays.mjs';
 import hostedMedia from './scripts/hosted-media.mjs';
@@ -20,7 +19,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  integrations: [react(), mdx()],
+  integrations: [react()],
   markdown: {
     // Essays' code blocks are prompts and a few lines of plain text: UADS sets them, in its own colors, light or dark.
     syntaxHighlight: false,
