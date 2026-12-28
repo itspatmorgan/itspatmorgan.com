@@ -16,7 +16,7 @@ function markdownFiles(dir) {
   });
 }
 
-const docs = [path.join(root, 'AGENTS.md'), ...markdownFiles(path.join(root, 'agents'))];
+const docs = [path.join(root, 'AGENTS.md'), path.join(root, 'README.md'), ...markdownFiles(path.join(root, 'agents'))];
 const skills = readdirSync(skillsDir, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
 
 function frontmatter(file) {
@@ -55,8 +55,8 @@ test('Claude and other agents load the same instructions and skills', () => {
   }
 });
 
-// Paths in backticks that start at a repository root folder, and relative Markdown links, must exist. Placeholders and
-// globs (`<slug>`, `*`, `{md,mdx}`) are skipped.
+// Paths in backticks that start at a repository root folder, a document named in backticks (from the root or beside the one
+// that names it), and relative Markdown links must exist, in tables too. Placeholders and globs (`<slug>`, `*`) are skipped.
 const rooted = /^(src|scripts|agents|public|\.github)\//;
 const placeholder = /[<>*{}]|\.\.\./;
 
@@ -65,8 +65,9 @@ test('every repository path the agent docs mention exists', () => {
   for (const file of docs) {
     const text = readFileSync(file, 'utf8');
     for (const [, ref] of text.matchAll(/`([^`\s]+)`/g)) {
-      if (!rooted.test(ref) || placeholder.test(ref)) continue;
-      if (!existsSync(path.join(root, ref.replace(/[.,:;)]+$/, '')))) missing.push(`${path.relative(root, file)}: ${ref}`);
+      if (placeholder.test(ref) || !(rooted.test(ref) || ref.endsWith('.md'))) continue;
+      const target = ref.replace(/[.,:;)]+$/, '');
+      if (![root, path.dirname(file)].some(from => existsSync(path.join(from, target)))) missing.push(`${path.relative(root, file)}: ${ref}`);
     }
     for (const [, ref] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^(https?:|mailto:|#)/.test(ref) || placeholder.test(ref)) continue;

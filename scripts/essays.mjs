@@ -11,14 +11,14 @@ const themeOf = name => THEMES.find(t => t.toLowerCase() === String(name ?? '').
 /** Every published essay in `dir`, newest first. Fails on one without art, since every essay's page draws it. */
 export function readEssays(dir = COLLECTION) {
   const essays = [];
-  for (const file of readdirSync(dir).filter(f => /\.mdx?$/.test(f))) {
+  for (const file of readdirSync(dir).filter(f => /\.md$/.test(f))) {
     const match = readFileSync(path.join(dir, file), 'utf8').match(/^---\n([\s\S]*?)\n---/);
     if (!match) throw new Error(`${file} has no frontmatter`);
     const data = YAML.parse(match[1]);
     if (data.draft) continue;
-    if (!data.visual?.pattern || !data.visual?.seed) throw new Error(`${file} has no art: give it a visual (pnpm generate:writing-art --slug ${file.replace(/\.mdx?$/, '')})`);
+    if (!data.visual?.pattern || !data.visual?.seed) throw new Error(`${file} has no art: give it a visual (pnpm generate:writing-art --slug ${file.replace(/\.md$/, '')})`);
     const date = data.publishedDate instanceof Date ? data.publishedDate.toISOString().slice(0, 10) : String(data.publishedDate).slice(0, 10);
-    essays.push({ date, slug: file.replace(/\.mdx?$/, ''), title: data.title, about: data.description, pattern: data.visual.pattern, seed: data.visual.seed, theme: themeOf(data.theme), featured: !!data.featured });
+    essays.push({ date, slug: file.replace(/\.md$/, ''), title: data.title, about: data.description, pattern: data.visual.pattern, seed: data.visual.seed, theme: themeOf(data.theme), featured: !!data.featured });
   }
   return essays.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

@@ -1,20 +1,16 @@
-// Review sheets for a change: what a page looked like before and after, and the checks a person would otherwise do by eye.
-// The review-change skill runs it; the rules it checks are in agents/context/motion.md and agents/principles/design.md.
+// Before and after sheets for a change to what visitors see, and the checks a person would otherwise do by eye. The
+// bring-design-over skill runs it.
 //
-//   node scripts/review.mjs --pages /work/sublime-agents,/design-studio [--after http://localhost:4321]
-//                           [--before https://itspatmorgan.com] [--out review] [--motion] [--scenes 1,3] [--square] [--duration 10000]
+//   node scripts/review.mjs --pages /work,/design-studio [--after http://localhost:4321]
+//                           [--before https://itspatmorgan.com] [--out review] [--square]
 //
-// For each page it saves, under <out>/<page>/:
-//   compare-<theme>-<width>.png  before and after side by side, in light and dark at 1300px and 390px. Demos show their final frame
-//                                (reduced motion), so the two sides differ only where the change does.
-//   posters.png                  with --motion: each scene's first frame (as it scrolls in) beside its resting frame.
-//   snaps/                       with --motion: frame pairs where a scene changed a lot in a single frame with stillness either side.
-// and prints a report (also saved as <out>/report.md): horizontal overflow, clipped text, all-caps text, orphaned last words,
-// captions that wrap at desktop width, console errors, phone stage shapes (with --square, any phone stage that isn't square is
-// flagged), and with --motion poster frames that are blank, possible snaps, and phone zooms that are fast or frequent.
-// A stage is a `.cs-stage` (the scene player's frame) or any element marked `data-stage`.
+// For each page it saves <out>/<page>/compare-<theme>-<width>.png: before and after side by side, in light and dark at 1300px and
+// 390px, with motion reduced so the two sides differ only where the change does. It prints a report (also <out>/report.md):
+// horizontal overflow, clipped text, all-caps text, orphaned last words, captions that wrap at desktop width, console errors, and
+// with --square, phone stages that aren't square. A stage is a `.cs-stage` (the scene player's frame) or anything marked `data-stage`.
 //
 // Start `pnpm dev` or `pnpm preview` first, or pass a PR preview link as --after. Keep the output out of the repository.
+// It uses Playwright's Chromium, or the one CHROMIUM_PATH points at.
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -27,15 +23,13 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, arg, i, all
   return pairs;
 }, []));
 if (!args.pages) {
-  console.error('Usage: node scripts/review.mjs --pages /path,/other [--after url] [--before url] [--out dir] [--motion] [--square]');
+  console.error('Usage: node scripts/review.mjs --pages /path,/other [--after url] [--before url] [--out dir] [--square]');
   process.exit(1);
 }
 const pages = args.pages.split(',');
 const after = (args.after ?? 'http://localhost:4321').replace(/\/$/, '');
 const before = args.before === 'none' ? null : (args.before ?? 'https://itspatmorgan.com').replace(/\/$/, '');
 const out = path.resolve(args.out ?? 'review');
-const duration = Number(args.duration ?? 10000);
-const scenes = args.scenes ? new Set(args.scenes.split(',').map(Number)) : null;
 const widths = [1300, 390];
 const themes = ['light', 'dark'];
 // Findings, merged when the same one shows up in several themes or widths: "text clipped in …" → ["1300px light", "390px dark"].
@@ -46,7 +40,7 @@ const note = (page, line, where = '') => {
   if (where) findings.get(key).push(where);
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   for (const route of pages) {
     const dir = path.join(out, route.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
@@ -65,7 +59,6 @@ try {
         await sideBySide(shots, path.join(dir, `compare-${theme}-${width}.png`), width);
       }
     }
-    if (args.motion) await motion(route, dir);
   }
 } finally {
   await browser.close();
@@ -154,138 +147,9 @@ async function audit(page, route, width, theme) {
   }
 }
 
-/** Poster frames and single-frame snaps for each scene on the page, at both widths, in light. */
-async function motion(route, dir) {
-  const posters = [];
-  for (const width of widths) {
-    const live = await open(after + route, { width, theme: 'light', reduced: false });
-    const rest = await open(after + route, { width, theme: 'light', reduced: true });
-    if (!live || !rest) continue;
-    const count = await live.locator('.cs-stage, [data-stage]').count();
-    for (let i = 0; i < count; i++) {
-      if (scenes && !scenes.has(i + 1)) continue;
-      const name = `${width}px scene ${i + 1}`;
-      // Reload so the scene hasn't been seen yet; scrolling it into view starts it from its first frame. Screenshots clip the
-      // viewport rather than the element, since a stage that is always moving never counts as "stable".
-      await live.reload({ waitUntil: 'load' });
-      const shoot = await framer(live, i);
-      const first = await shoot();
-      await sampleZoom(live, i);
-      const frames = [first];
-      const started = Date.now();
-      while (Date.now() - started < duration) frames.push(await shoot());
-      if (width <= 640) for (const z of await zooms(live)) note(route, `${name}: ${z}`);
-      const still = await (await framer(rest, i))().catch(() => null);
-      posters.push({ name, first: first.toString('base64'), rest: still?.toString('base64') ?? null });
-      const diffs = await compare(frames.map(f => f.toString('base64')));
-      if (diffs.blank[0]) note(route, `${name}: the first frame is nearly empty`);
-      // A snap: a big change between two frames, with the stage still just before and just after.
-      for (let f = 2; f < diffs.change.length - 1; f++) {
-        if (diffs.change[f] > .04 && diffs.change[f - 1] < .004 && diffs.change[f + 1] < .004) {
-          const snaps = path.join(dir, 'snaps');
-          await mkdir(snaps, { recursive: true });
-          const file = path.join(snaps, `${width}-scene${i + 1}-frame${f}.png`);
-          await sideBySide([frames[f - 1].toString('base64'), frames[f].toString('base64')], file, width);
-          note(route, `${name}: possible snap around frame ${f} (${Math.round(diffs.change[f] * 100)}% of the stage changed at once), see ${path.relative(out, file)}`);
-        }
-      }
-    }
-    await live.close(); await rest.close();
-  }
-  if (posters.length) await posterSheet(posters, path.join(dir, 'posters.png'));
-}
-
-/** Scrolls stage `i` to the middle of the viewport and returns a function that screenshots it. */
-async function framer(page, i) {
-  // Scroll the stage in, then wait for its island to hydrate (Astro drops the `ssr` attribute), so the first frame is the
-  // scene's own first frame and the box is measured after any layout the island sets up.
-  await page.evaluate(i => document.querySelectorAll('.cs-stage, [data-stage]')[i].scrollIntoView({ block: 'center' }), i);
-  await page.waitForFunction(i => !document.querySelectorAll('.cs-stage, [data-stage]')[i].closest('astro-island[ssr]'), i, { timeout: 5000 }).catch(() => {});
-  await page.waitForTimeout(400); // let an entrance fade finish; a scene that opens empty still shows as empty
-  const box = await page.evaluate(i => {
-    const el = document.querySelectorAll('.cs-stage, [data-stage]')[i];
-    el.scrollIntoView({ block: 'center' });
-    const r = el.getBoundingClientRect();
-    return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, innerWidth), height: Math.min(r.height, innerHeight) };
-  }, i);
-  return () => page.screenshot({ clip: box, animations: 'allow' });
-}
-
-/** Records the on-screen scale of stage `i`'s content every animation frame, so camera moves can be timed. The scale is the content's
- *  drawn width over its layout width, which includes every transform above it (the camera, the phone crop). */
-async function sampleZoom(page, i) {
-  await page.evaluate(i => {
-    const stage = document.querySelectorAll('.cs-stage, [data-stage]')[i];
-    const el = stage.querySelector('.cs-camera') ?? stage.querySelector('.cs-native') ?? stage.firstElementChild;
-    window.__zoom = [];
-    if (!el || !el.offsetWidth) return;
-    const start = performance.now();
-    requestAnimationFrame(function tick(now) {
-      if (el.offsetWidth) window.__zoom.push([now - start, el.getBoundingClientRect().width / el.offsetWidth]);
-      requestAnimationFrame(tick);
-    });
-  }, i);
-}
-
-/** Phone camera moves that break the motion rules: a zoom quicker than the camera's own minimum, or zooms coming back to back. */
-async function zooms(page) {
-  const samples = await page.evaluate(() => window.__zoom ?? []);
-  const moves = [];
-  let move = null;
-  for (let k = 1; k < samples.length; k++) {
-    const [t, s] = samples[k], changing = Math.abs(Math.log(s / samples[k - 1][1])) > .0005;
-    if (changing && !move) move = { start: samples[k - 1][0], from: samples[k - 1][1] };
-    if (!changing && move) { moves.push({ ...move, end: t, to: s }); move = null; }
-  }
-  // Only real zooms count (the scale changes by a tenth or more), not a settle or a pan.
-  const real = moves.filter(m => Math.abs(Math.log(m.to / m.from)) > Math.log(1.1));
-  const found = [];
-  for (const m of real) {
-    const ms = Math.round(m.end - m.start);
-    if (ms < 450) found.push(`zoom from ${m.from.toFixed(2)}× to ${m.to.toFixed(2)}× at ${(m.start / 1000).toFixed(1)}s takes ${ms}ms (fast zooms disorient; keep camera moves slow)`);
-  }
-  for (let k = 1; k < real.length; k++) {
-    if (real[k].start - real[k - 1].end < 2000) found.push(`zooms at ${(real[k - 1].start / 1000).toFixed(1)}s and ${(real[k].start / 1000).toFixed(1)}s come less than 2s apart (prefer few, slow camera moves)`);
-  }
-  return found;
-}
-
-/** For a run of frames: the share of pixels that changed between each frame and the one before, and which frames are nearly blank. */
-async function compare(frames) {
-  const page = await browser.newPage();
-  const result = await page.evaluate(async list => {
-    const load = src => new Promise(done => { const img = new Image(); img.onload = () => done(img); img.src = `data:image/png;base64,${src}`; });
-    const pixels = img => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
-    const change = [0], blank = [];
-    let previous = null;
-    for (const src of list) {
-      const data = pixels(await load(src));
-      let varied = 0, moved = 0;
-      for (let p = 0; p < data.length; p += 16) {
-        if (Math.abs(data[p] - data[0]) + Math.abs(data[p + 1] - data[1]) + Math.abs(data[p + 2] - data[2]) > 24) varied++;
-        if (previous && Math.abs(data[p] - previous[p]) + Math.abs(data[p + 1] - previous[p + 1]) + Math.abs(data[p + 2] - previous[p + 2]) > 24) moved++;
-      }
-      const total = data.length / 16;
-      if (previous) change.push(moved / total);
-      blank.push(varied / total < .01);
-      previous = data;
-    }
-    return { change, blank };
-  }, frames);
-  await page.close();
-  return result;
-}
-
 async function sideBySide([left, right], file, width) {
   const cell = (src, label) => `<figure style="margin:0;flex:1"><figcaption style="padding:0 0 8px">${label}</figcaption>${src ? `<img style="width:100%;display:block" src="data:image/png;base64,${src}">` : '<p>Not available</p>'}</figure>`;
   await render(`<div style="display:flex;gap:24px">${cell(left, 'Before')}${cell(right, 'After')}</div>`, file, width <= 640 ? 900 : 2000);
-}
-
-async function posterSheet(posters, file) {
-  const img = src => (src ? `<img style="width:100%;display:block" src="data:image/png;base64,${src}">` : '<p>Not available</p>');
-  await render(`<div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;align-items:start">
-    <b></b><b>First frame</b><b>Resting frame</b>
-    ${posters.map(p => `<span>${p.name}</span>${img(p.first)}${img(p.rest)}`).join('')}</div>`, file, 1800);
 }
 
 async function render(body, file, width) {

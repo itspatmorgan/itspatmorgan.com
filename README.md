@@ -21,4 +21,4 @@ The site runs on Cloudflare Workers. GitHub Actions deploys `main` on every push
 ## Docs
 
 - [AGENTS.md](AGENTS.md): working guide for coding agents
-- [agents/](agents/README.md): audience, principles, how the site works, and agent skills
+- [agents/](agents): how the site works, and skills for the jobs that recur

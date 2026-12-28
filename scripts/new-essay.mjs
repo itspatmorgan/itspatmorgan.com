@@ -29,11 +29,11 @@ const ISSUE = /https?:\/\/(?:www\.)?(?:unknownarts\.com|unknownarts\.co|betterby
 /** Each issue's name in its newsletter address, to its slug here. */
 export function issues(dir = WRITING) {
   const found = new Map();
-  for (const file of readdirSync(dir).filter(f => /\.mdx?$/.test(f))) {
+  for (const file of readdirSync(dir).filter(f => /\.md$/.test(f))) {
     const data = YAML.parse(readFileSync(path.join(dir, file), 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
     for (const url of [data.canonicalUrl, data.crossPost?.unknownArtsUrl]) {
       const [match] = String(url ?? '').matchAll(ISSUE);
-      if (match) found.set(match[1], file.replace(/\.mdx?$/, ''));
+      if (match) found.set(match[1], file.replace(/\.md$/, ''));
     }
   }
   return found;

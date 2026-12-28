@@ -19,7 +19,7 @@ URLs with the current mark so external references cannot fetch retired branding.
 | Path | Purpose |
 | --- | --- |
 | `/images/writing/<slug>/` | Essay pictures, and each essay's generated `feature.jpg` |
-| `/images/share/*.jpg` | 1200x630 share cards for pages and case studies |
+| `/images/share/*.jpg` | 1200x630 share cards for pages |
 
 Pictures on the pages themselves come with UADS or from the studio's media shelf (see `architecture.md`).
 
@@ -37,7 +37,3 @@ title and line, and the drawing or product the page itself shows. To change one,
 ```bash
 node src/modules/visuals/node/export.ts patrick/itspatmorgan-com/visuals/share-cards/<page> --save --type jpeg   # in pm-studio
 ```
-
-## Related Files
-
-- `public/images/`

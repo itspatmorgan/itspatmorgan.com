@@ -22,11 +22,6 @@ deployed to the `itspatmorgan` Cloudflare Worker (static assets only, configured
 `wrangler.jsonc`), which serves itspatmorgan.com and www as custom domains. Never
 rename the Worker: deploys and preview links depend on its name.
 
-The site used to publish a sample Design Studio at `/design-studio-demo/`. Patrick's
-own studio replaced it, and `public/_redirects` sends its addresses, and those of
-`/design-studio-starter`, there. Design Studio's `Publish demo` workflow may still
-dispatch Deploy, which only rebuilds the site.
-
 Pull requests from this repository run `.github/workflows/preview.yml`: the same
 build, then `wrangler versions upload --preview-alias pr-<number>`, which leaves
 production untouched and comments a stable `pr-<number>-itspatmorgan.<subdomain>.workers.dev`
@@ -53,18 +48,6 @@ with HTTP 404.
 - Dependabot proposes weekly npm and GitHub Actions updates. Review and validate
   these changes before merging; dependency updates are not automatically merged.
 - Do not force incompatible transitive dependency versions solely to clear audit counts.
-
-## Advisory triage
-
-Reviewed October 23, 2026: the refreshed lockfile has one low-severity advisory,
-[GHSA-g7r4-m6w7-qqqr](https://github.com/advisories/GHSA-g7r4-m6w7-qqqr),
-in esbuild 0.27.3 through Vite. It concerns esbuild's development server on Windows;
-the published portfolio contains static files and runs no esbuild server. Local
-macOS development and Ubuntu CI do not meet its platform condition. The fix is
-esbuild 0.28.1; retain Vite's compatible dependency range until upstream adopts it.
-Do not expose a development server to untrusted networks. Reassess this entry when
-updating Astro/Vite or changing development platforms. No advisory is hidden from
-the audit output.
 
 ## GitHub Actions
 
