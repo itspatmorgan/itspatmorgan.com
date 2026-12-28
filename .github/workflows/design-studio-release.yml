@@ -48,15 +48,10 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          files=(src/data/design-studio-agent.txt src/site/_data/agent-guide.ts src/site/_data/design-studio.ts)
-          sed -i -E \
-            -e "s#blob/v[0-9]+\.[0-9]+\.[0-9]+/src/platform/context/installing\.md#blob/v$VERSION/src/platform/context/installing.md#g" \
-            -e "s#from release v[0-9]+\.[0-9]+\.[0-9]+ using#from release v$VERSION using#g" \
-            "${files[@]}"
-          for f in "${files[@]}"; do
-            grep -q "blob/v$VERSION/src/platform/context/installing.md" "$f" \
-              || { echo "::error::$f no longer has the install prompt this workflow updates."; exit 1; }
-          done
+          file=src/site/_data/release.ts
+          sed -i -E "s#RELEASE = 'v[0-9]+\.[0-9]+\.[0-9]+'#RELEASE = 'v$VERSION'#" "$file"
+          grep -q "RELEASE = 'v$VERSION'" "$file" \
+            || { echo "::error::$file no longer has the release this workflow updates."; exit 1; }
           if git diff --quiet; then
             echo "The prompts already point at v$VERSION."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -90,7 +85,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/design-studio-agent.txt src/site/_data/agent-guide.ts src/site/_data/design-studio.ts
+          git add src/site/_data/release.ts
           git commit -m "Point Design Studio install prompts at v$VERSION"
           # Credentials are used for this push only; the build steps above ran without them.
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

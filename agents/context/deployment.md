@@ -11,9 +11,8 @@ from GitHub: the /design-studio header's star count, fetched with the workflow's
 own token. If GitHub doesn't answer, the page builds without the number.
 Design Studio's `Publish release` workflow dispatches
 `.github/workflows/design-studio-release.yml` with the version it released: that
-workflow points the install prompts in `src/data/design-studio-agent.txt`,
-`src/site/_data/agent-guide.ts` and `src/site/_data/design-studio.ts` at the release,
-runs the checks and build, commits to `main` without a pull request (Patrick's
+workflow sets the release in `src/site/_data/release.ts`, which the install prompts and
+the agent guide (`src/data/design-studio-agent.txt`) both read, runs the checks and build, commits to `main` without a pull request (Patrick's
 choice), and dispatches Deploy. The Studio repository owns the `WEBSITE_DEPLOY_TOKEN` secret: a fine-grained
 token with Actions read/write access to this website repository only.
 
