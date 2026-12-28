@@ -1,5 +1,5 @@
 {
-  "commit": "91545c77096091f1767fb8b6f92494ccb4f67d34",
+  "commit": "d33e47457b5447bbe350f0db040a9d7568f31838",
   "files": {
     "_components/career.tsx": "7a7c650ea389fd67",
     "_components/github.tsx": "8b541c98e1c90ba1",
@@ -37,7 +37,7 @@
     "more-pages/colophon.tsx": "502cca24572241ff",
     "more-pages/links.tsx": "fb9c566a98d1cc2c",
     "more-pages/page-not-found.tsx": "2909cda08404dc42",
-    "principles.tsx": "8a1ee37068ae785c",
+    "principles.tsx": "d5f0cd9cbf75edee",
     "work.tsx": "02ae6e3de23fd1e8",
     "writing.tsx": "283012f3bb35bd03"
   }
