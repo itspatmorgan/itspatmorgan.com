@@ -15,7 +15,7 @@
     "check:site": "node scripts/check-site.mjs",
     "image": "node scripts/image.mjs",
     "test": "node --test 'scripts/*.test.mjs'",
-    "sync-writing": "node scripts/sync-writing.mjs",
+    "essay": "node scripts/new-essay.mjs",
     "generate:writing-art": "node scripts/generate-writing-art.mjs",
     "studio:pull": "node scripts/studio.mjs pull",
     "studio:essays": "node scripts/studio.mjs essays"

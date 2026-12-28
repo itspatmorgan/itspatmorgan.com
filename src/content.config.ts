@@ -39,8 +39,7 @@ const writing = defineCollection({
       })
       .optional(),
     draft: z.boolean().default(false),
-    // Hand-picked articles, the homepage's entry point into the writing. Every article is on the
-    // Writing page; the rest of the back catalogue comes in with `sync-writing --archive`.
+    // Hand-picked articles, under Featured on the Writing page, which lists every article.
     featured: z.boolean().default(false),
   }),
 });
