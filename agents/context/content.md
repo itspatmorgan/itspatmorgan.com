@@ -51,9 +51,8 @@ canonicalUrl: "https://www.unknownarts.com/p/article-slug"
 draft: false
 ```
 
-Writing can be synced from the local Obsidian vault with `pnpm sync-writing`.
-The website owns `theme`, `visual`, and generated `image` frontmatter for
-writing. Obsidian sync preserves those fields.
+A new essay comes from Notion with `pnpm essay` (see `publishing.md`). Once it's
+here, this file is the original: edit it here.
 
 Use `theme` for broad reader-facing grouping, such as `AI`, `Design`, `Systems
 Thinking`, or `Creative Practice`. Use `tags` for lower-level metadata.

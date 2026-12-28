@@ -50,7 +50,7 @@ Words on pages live in those page files; essays live in `src/content/writing`.
 | Every page's head: metadata, theme before first paint | `src/layouts/Page.astro`, `src/data/site.ts` |
 | Parts, drawings, demos | UADS, installed in `node_modules/@unknown-arts/uads` |
 | Pictures and films from the studio | Its public media shelf (`scripts/hosted-media.mjs`) |
-| Essays | `src/content/writing/`, synced from Obsidian (see `publishing.md`) |
+| Essays | `src/content/writing/`. A new one is drafted in Notion; once it's here, this is the original (see `publishing.md`) |
 | The essay list every page draws (Writing, the timeline, an essay's neighbors) | The essays collection, read by `scripts/essays.mjs` into `virtual:essays` and handed to UADS's `EssaysProvider` in `src/site/_components/site.tsx`. The site publishes it at `/writing/essays.json`, which the studio's pages read; `pnpm studio:essays` refreshes the studio's copy. `check:site` fails if Writing counts fewer than the collection has |
 | Share cards | The itspatmorgan.com prototype's visuals in the studio (`share-cards/<page>`), exported as JPEG into `public/images/share/` |
 | Redirects | `public/_redirects` |

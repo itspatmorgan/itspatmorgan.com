@@ -12,7 +12,7 @@ pnpm dev      # http://localhost:4321
 pnpm build    # static build in dist/
 ```
 
-To sync articles from Obsidian, copy `.env.example` to `.env.local`, set your vault path, and run `pnpm sync-writing`.
+Essays are Markdown files in `src/content/writing`. A new one comes from Notion with `pnpm essay` ([how](agents/context/publishing.md)).
 
 ## Deployment
 

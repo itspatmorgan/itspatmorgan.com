@@ -18,6 +18,7 @@ pnpm test         # script tests and the agent docs check
 pnpm build        # writes dist/ (never edit dist/ by hand)
 pnpm check:site   # after a build: links, titles, descriptions, share images
 pnpm image <file>  # resize a new image and save it as WebP (share cards stay JPG)
+pnpm essay <text.md>   # add a finished essay from its text (use publish-article)
 pnpm generate:writing-art --slug <slug>   # an essay's art and share image
 pnpm studio:pull   # bring the itspatmorgan.com prototype's pages into src/site
 pnpm studio:essays # give the studio the site's essays
