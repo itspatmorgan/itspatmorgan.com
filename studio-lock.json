@@ -1,5 +1,5 @@
 {
-  "commit": "d33e47457b5447bbe350f0db040a9d7568f31838",
+  "commit": "e06190bdd2f0566e33cbd622ca0eb282d333bcdf",
   "files": {
     "_components/career.tsx": "7a7c650ea389fd67",
     "_components/github.tsx": "8b541c98e1c90ba1",
@@ -32,7 +32,7 @@
     "assets/sublime.svg": "22d94541d4d3659d",
     "assets/unknown-arts.webp": "c27f11b9d9cb3149",
     "design-studio.tsx": "7fbf9769b21b26c8",
-    "home.tsx": "d32b84d09aedc9b6",
+    "home.tsx": "3011977381d6709e",
     "hosted-media/media.json": "0c077a556e9848f8",
     "more-pages/colophon.tsx": "502cca24572241ff",
     "more-pages/links.tsx": "fb9c566a98d1cc2c",
