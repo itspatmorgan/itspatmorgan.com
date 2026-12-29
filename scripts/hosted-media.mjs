@@ -1,7 +1,7 @@
 // A Vite plugin: UADS's pictures and films, and the films the pages use (src/site/hosted-media), are kept by Patrick's studio in
 // hosted-media/ folders that hold only a manifest (media.json) here. Each file the site shows is released to the public shelf at
 // media.itspatmorgan.com, and its manifest entry names its address there (`released`). This makes an import of such a file that
-// address, and fails the build, naming the file, when it isn't released (run `pnpm media release <path>` in the studio).
+// address, and fails the build, naming the file, when it isn't released (run `pnpm shelf` in the studio, and merge it).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,7 +19,7 @@ export function releasedAddress(file) {
   if (!fs.existsSync(manifest)) return undefined;
   const entry = JSON.parse(fs.readFileSync(manifest, 'utf8')).files?.[name];
   if (!entry) throw new Error(`${file} isn't in its media.json.`);
-  if (!entry.released) throw new Error(`${file} isn't released to the public shelf: run pnpm media release in the studio.`);
+  if (!entry.released) throw new Error(`${file} isn't released to the public shelf: run pnpm shelf in the studio, and merge it.`);
   return entry.released;
 }
 

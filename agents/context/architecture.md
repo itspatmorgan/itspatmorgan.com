@@ -60,5 +60,5 @@ Git; each folder's `media.json` lists them, and a file released for a public
 site has its address on media.itspatmorgan.com there. `scripts/hosted-media.mjs`
 makes an import of such a file that address, and fails the build for one that
 isn't released. It also keeps a picture imported by UADS or `src/site/` an
-address rather than Astro's image object, as in the studio. Release a file from
-the studio with `pnpm media release <path>`.
+address rather than Astro's image object, as in the studio. Release a file by
+running `pnpm shelf` in the studio; merging there publishes it.
