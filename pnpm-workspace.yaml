@@ -7,9 +7,9 @@ allowBuilds:
 # `astro check` alongside @emnapi/core 1.x. Drop once both are on 2.x.
 overrides:
   '@emnapi/runtime': ^1.11.3
-# wrangler's miniflare pins ws 8.21.0, which has a high advisory (GHSA-37g9-w4hg-h9qr, fixed in 8.23.0). Drop once
-# miniflare depends on ws 8.23.0 or later.
-  ws: ^8.23.0
+# wrangler's miniflare pins ws 8.23.1, which has high advisories (GHSA-w7p6-25gg-jppr and three more, fixed in 8.23.4). Drop once
+# miniflare depends on ws 8.23.4 or later.
+  ws: ^8.23.4
 # hast-util-raw (through rehype-raw, used by Astro's Markdown) pins parse5 7, which has a high advisory (GHSA-wp8c-jm64-5g84, fixed
 # in 8.1.1). Drop once hast-util-raw depends on parse5 8.1.1 or later.
   parse5: ^8.1.1
