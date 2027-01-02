@@ -27,7 +27,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@unknown-arts/uads": "github:itspatmorgan/pm-studio#00a6050dee0f78a62942cc2621ceb95c6e8b0f3c&path:/src/systems/uads",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
